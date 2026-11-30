@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: summacura-com
+    runtime: static
+    buildCommand: python3 build.py
+    staticPublishPath: ./dist
+    domains:
+      - summacura.com
+      - www.summacura.com
+    headers:
+      - path: /*
+        name: X-Frame-Options
+        value: SAMEORIGIN
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: Strict-Transport-Security
+        value: max-age=31536000
