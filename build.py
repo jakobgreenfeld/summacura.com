@@ -731,8 +731,9 @@ nav.mast-nav a:hover, nav.mast-nav a.active { color: var(--ink); }
 .bottom nav a:hover { color: var(--ink); }
 
 @media (max-width: 920px) {
-  .editions-band { grid-template-columns: 1fr 1fr; row-gap: 40px; }
-  .ed-col:nth-child(3) { padding-left: 0; border-left: 0; }
+  .editions-band { grid-template-columns: 1fr 1fr; row-gap: 44px; }
+  .ed-col:nth-child(2n) { padding-right: 0; }
+  .ed-col:nth-child(2n+1) { padding-left: 0; border-left: 0; }
   .hero { grid-template-columns: 1fr; }
   .hero > div:last-child { max-width: 190px; }
   .lines li a { grid-template-columns: 52px 1fr; gap: 2px 12px; }
@@ -836,8 +837,8 @@ def build_home(data: dict) -> str:
         for r in lst["entries"][:6]:
             top_items.append(
                 f'<li><a href="/{esc(lst["slug"])}/{esc(r["slug"])}/">'
-                f'<u>N° {r["rank"]}</u>'
-                f'<span><b>{esc(r["name"])}</b><i>{esc(r["byline"])}</i></span>'
+                f'<u>N° {r["rank"]}</u> '
+                f'<span><b>{esc(r["name"])}</b> <i>{esc(r["byline"])}</i></span>'
                 f'</a></li>'
             )
         cols_html.append(
@@ -852,7 +853,6 @@ def build_home(data: dict) -> str:
             f'</div>'
         )
 
-    lead_lines = []
     search_index = []
     for lst in lists:
         for r in lst["entries"]:
@@ -864,15 +864,6 @@ def build_home(data: dict) -> str:
                     "list": lst["short"],
                     "href": f"/{lst['slug']}/{r['slug']}/",
                 }
-            )
-        for r in lst["entries"][:3]:
-            lead_lines.append(
-                f'<li><a href="/{esc(lst["slug"])}/{esc(r["slug"])}/">'
-                f'<u>N° {r["rank"]}</u>'
-                f'<span>{esc(r["name"])}</span>'
-                f'<i>{esc(r["byline"])}</i>'
-                f'<b class="caps">{esc(lst["short"])}</b>'
-                f'</a></li>'
             )
 
     return (
@@ -888,18 +879,13 @@ def build_home(data: dict) -> str:
     {"".join(cols_html)}
   </section>
 
-  <section class="lines">
-    <div class="search-strip">
-      <h2 class="caps">Leading Across the {esc(season)} Edition</h2>
-      <div class="find-box">
-        <input type="search" id="homeSearch" placeholder="Find a workshop, roastery, or press…" autocomplete="off" spellcheck="false">
-        <div class="find-results" id="homeResults"></div>
-      </div>
+  <div class="search-strip">
+    <span class="caps">Search All {total_ranked} Independent Makers</span>
+    <div class="find-box">
+      <input type="search" id="homeSearch" placeholder="Find a workshop, roastery, or press…" autocomplete="off" spellcheck="false">
+      <div class="find-results" id="homeResults"></div>
     </div>
-    <ol>
-      {"".join(lead_lines)}
-    </ol>
-  </section>
+  </div>
 
   <section class="doors" aria-label="More from Summa Cura">
     <a href="/eligibility/">
@@ -953,8 +939,8 @@ def build_lists_index(data: dict) -> str:
         n = len(lst["entries"])
         top_items = [
             f'<li><a href="/{esc(lst["slug"])}/{esc(r["slug"])}/">'
-            f'<u>N° {r["rank"]}</u>'
-            f'<span><b>{esc(r["name"])}</b><i>{esc(r["byline"])}</i></span>'
+            f'<u>N° {r["rank"]}</u> '
+            f'<span><b>{esc(r["name"])}</b> <i>{esc(r["byline"])}</i></span>'
             f'</a></li>'
             for r in lst["entries"][:5]
         ]
@@ -1163,9 +1149,9 @@ def build_entry_page(entry: dict, lst: dict, lists: list[dict], season: str) -> 
 
     neighbor_rows = "".join(
         f'<li><a href="/{esc(lst["slug"])}/{esc(nb["slug"])}/">'
-        f'<u>N° {nb["rank"]}</u>'
-        f'<span>{esc(nb["name"])}</span>'
-        f'<i>{esc(nb["byline"])}</i>'
+        f'<u>N° {nb["rank"]}</u> '
+        f'<span>{esc(nb["name"])}</span> '
+        f'<i>{esc(nb["byline"])}</i> '
         f'<b class="caps">{esc(nb["country"])}</b>'
         f'</a></li>'
         for nb in neighbors

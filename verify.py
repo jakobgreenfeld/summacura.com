@@ -27,6 +27,7 @@ BANNED_TERMS = (
     "Closed Workshops",
     "dead recommendation",
     "Past Masters",
+    "Leading Across",
 )
 
 
