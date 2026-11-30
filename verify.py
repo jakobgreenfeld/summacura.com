@@ -2,6 +2,7 @@
 """Verification checks for SUMMA CURA static site output."""
 
 import json
+import re
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -22,6 +23,11 @@ BANNED_TERMS = (
     "enshittification",
     "Non-Pay-to-Play",
     "NON-PAY-TO-PLAY",
+    "Yasakagama",
+    "Closed Workshops",
+    "dead recommendation",
+    "Past Masters",
+    "What to Watch Out For",
 )
 
 
@@ -29,6 +35,8 @@ def main() -> None:
     errors = []
     required_files = [
         DIST / "index.html",
+        DIST / "about" / "index.html",
+        DIST / "eligibility" / "index.html",
         DIST / "method" / "index.html",
         DIST / "badge.svg",
         DIST / "favicon.svg",
@@ -59,13 +67,29 @@ def main() -> None:
         if not p.exists():
             errors.append(f"Missing entry page: {p}")
 
-    for html_or_svg in list(DIST.rglob("*.html")) + list(DIST.rglob("*.svg")):
-        txt = html_or_svg.read_text(encoding="utf-8")
+    href_re = re.compile(r'href="(/[^"#?]*)"')
+    for html_file in DIST.rglob("*.html"):
+        txt = html_file.read_text(encoding="utf-8")
         for term in BANNED_TERMS:
             if term in txt:
-                errors.append(f"Banned term '{term}' found in {html_or_svg}")
+                errors.append(f"Banned term '{term}' found in {html_file}")
+        for m in href_re.finditer(txt):
+            rel = m.group(1)
+            if rel == "/":
+                target = DIST / "index.html"
+            elif rel.endswith("/"):
+                target = DIST / rel.lstrip("/") / "index.html"
+            else:
+                target = DIST / rel.lstrip("/")
+            if not target.exists():
+                errors.append(f"Broken internal link '{rel}' in {html_file}")
 
-    # Validate XML files
+    for svg_file in DIST.rglob("*.svg"):
+        txt = svg_file.read_text(encoding="utf-8")
+        for term in BANNED_TERMS:
+            if term in txt:
+                errors.append(f"Banned term '{term}' found in {svg_file}")
+
     for xml_file in (DIST / "sitemap.xml", DIST / "badge.svg", DIST / "favicon.svg"):
         try:
             ET.parse(xml_file)
@@ -79,7 +103,7 @@ def main() -> None:
 
     print(
         f"OK — verified {len(DATA['entries'])} entries, "
-        f"{len(DATA['categories'])} categories, XML/SVG, clean copy, and zero affiliate params."
+        f"{len(DATA['categories'])} categories, zero broken internal links, XML/SVG, and zero affiliate params."
     )
 
 
