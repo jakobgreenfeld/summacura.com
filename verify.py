@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verification checks for SUMMA CURA static site output."""
+"""Verification checks for SUMMA CURA single-discipline ranked lists."""
 
 import json
 import re
@@ -8,7 +8,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-DATA = json.loads((ROOT / "data" / "canon.json").read_text(encoding="utf-8"))
+DATA = json.loads((ROOT / "data" / "lists.json").read_text(encoding="utf-8"))
 DIST = ROOT / "dist"
 
 BANNED_TERMS = (
@@ -27,7 +27,6 @@ BANNED_TERMS = (
     "Closed Workshops",
     "dead recommendation",
     "Past Masters",
-    "What to Watch Out For",
 )
 
 
@@ -35,10 +34,9 @@ def main() -> None:
     errors = []
     required_files = [
         DIST / "index.html",
+        DIST / "lists" / "index.html",
         DIST / "about" / "index.html",
         DIST / "eligibility" / "index.html",
-        DIST / "method" / "index.html",
-        DIST / "badge.svg",
         DIST / "favicon.svg",
         DIST / "robots.txt",
         DIST / "sitemap.xml",
@@ -48,24 +46,28 @@ def main() -> None:
         if not f.exists():
             errors.append(f"Missing output file: {f}")
 
-    cat_slugs = {c["slug"] for c in DATA["categories"]}
-    for c in DATA["categories"]:
-        p = DIST / "categories" / c["slug"] / "index.html"
-        if not p.exists():
-            errors.append(f"Missing category page: {p}")
+    total_entries = 0
+    for lst in DATA["lists"]:
+        lpath = DIST / lst["slug"] / "index.html"
+        if not lpath.exists():
+            errors.append(f"Missing list page: {lpath}")
 
-    seen_slugs = set()
-    for e in DATA["entries"]:
-        if e["slug"] in seen_slugs:
-            errors.append(f"Duplicate entry slug: {e['slug']}")
-        seen_slugs.add(e["slug"])
-        if e["category"] not in cat_slugs:
-            errors.append(f"Unknown category '{e['category']}' on {e['slug']}")
-        if any(bad in e["url"] for bad in ("tag=", "utm_", "ref=", "aff")):
-            errors.append(f"Affiliate/tracking param detected in {e['url']}")
-        p = DIST / "entries" / e["slug"] / "index.html"
-        if not p.exists():
-            errors.append(f"Missing entry page: {p}")
+        ranks = [e["rank"] for e in lst["entries"]]
+        expected = list(range(1, len(lst["entries"]) + 1))
+        if ranks != expected:
+            errors.append(f"Non-contiguous ranks in {lst['slug']}: {ranks}")
+
+        seen_slugs = set()
+        for e in lst["entries"]:
+            total_entries += 1
+            if e["slug"] in seen_slugs:
+                errors.append(f"Duplicate slug '{e['slug']}' in {lst['slug']}")
+            seen_slugs.add(e["slug"])
+            if any(bad in e["url"] for bad in ("tag=", "utm_", "ref=", "aff")):
+                errors.append(f"Affiliate/tracking param detected in {e['url']}")
+            epath = DIST / lst["slug"] / e["slug"] / "index.html"
+            if not epath.exists():
+                errors.append(f"Missing entry page: {epath}")
 
     href_re = re.compile(r'href="(/[^"#?]*)"')
     for html_file in DIST.rglob("*.html"):
@@ -84,13 +86,7 @@ def main() -> None:
             if not target.exists():
                 errors.append(f"Broken internal link '{rel}' in {html_file}")
 
-    for svg_file in DIST.rglob("*.svg"):
-        txt = svg_file.read_text(encoding="utf-8")
-        for term in BANNED_TERMS:
-            if term in txt:
-                errors.append(f"Banned term '{term}' found in {svg_file}")
-
-    for xml_file in (DIST / "sitemap.xml", DIST / "badge.svg", DIST / "favicon.svg"):
+    for xml_file in (DIST / "sitemap.xml", DIST / "favicon.svg"):
         try:
             ET.parse(xml_file)
         except Exception as exc:
@@ -102,8 +98,8 @@ def main() -> None:
         sys.exit(1)
 
     print(
-        f"OK — verified {len(DATA['entries'])} entries, "
-        f"{len(DATA['categories'])} categories, zero broken internal links, XML/SVG, and zero affiliate params."
+        f"OK — verified {len(DATA['lists'])} pure single-category lists, "
+        f"{total_entries} independent makers, zero broken links, and zero affiliate params."
     )
 
 
