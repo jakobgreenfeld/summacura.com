@@ -1,16 +1,15 @@
-# SUMMA CURA (`summacura.com`)
+# summacura.com — SUMMA CURA
 
-**With the Highest Care.** The non-pay-to-play global standard for uncompromisingly crafted objects, single-ingredient provisions, workshops, independent print, and recorded music—ranked by where experienced practitioners stop upgrading.
+Static broadsheet & Guild Hallmark site for **SUMMA CURA** (*With the Highest Care*). Deployed on Render Static Sites (`python3 build.py`, publish directory: `dist`).
 
-## Build & Verify
+## Structure
+
+- `data/lists.json` — 4 single-discipline ranked editions (`watchmakers`, `shoemakers`, `coffee-roasters`, `literary-presses`), 15 verified independent makers per list.
+- `build.py` — Zero-dependency Python 3 compiler rendering `/`, `/lists/`, `/eligibility/`, `/about/`, list pages, maker pages, `sitemap.xml`, `robots.txt`, and `favicon.svg` into `./dist`.
+- `verify.py` — Validates ranks, links, XML/SVG syntax, copy rules, and zero affiliate parameters.
+
+## Commands
 
 ```bash
-python3 build.py
-python3 verify.py
+python3 build.py && python3 verify.py
 ```
-
-## Render Static Site Config (`render.yaml`)
-
-- **Build Command:** `python3 build.py`
-- **Publish Directory:** `./dist`
-- **Custom Domains:** `summacura.com`, `www.summacura.com`

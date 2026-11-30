@@ -28,6 +28,9 @@ BANNED_TERMS = (
     "dead recommendation",
     "Past Masters",
     "Leading Across",
+    "independent independent",
+    "never mixing",
+    "TOP 60",
 )
 
 

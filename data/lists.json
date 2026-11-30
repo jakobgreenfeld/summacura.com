@@ -5,8 +5,9 @@
       "slug": "watchmakers",
       "title": "The World’s 15 Best Independent Watchmakers",
       "short": "Independent Watchmakers",
+      "unit": "watchmakers",
       "medium": "Watchmaker",
-      "pillar": "Horology & Bench Craft",
+      "pillar": "Horology",
       "arc": "INDEPENDENT WATCHMAKERS",
       "scope": "Independent mechanical watch manufactures and bench ateliers operating outside luxury conglomerates.",
       "eligible": [
@@ -20,23 +21,25 @@
           "rank": 1,
           "slug": "fp-journe",
           "name": "F.P. Journe",
-          "byline": "François-Paul Journe · Geneva, Switzerland",
+          "byline": "Geneva, Switzerland",
           "country": "Switzerland",
           "founded": "Est. 1999",
           "craft": "Solid 18k rose-gold movements",
           "desc": "Signed Invenit et Fecit—invented and made—François-Paul Journe’s central Geneva manufacture builds fewer than a thousand mechanical watches a year, casting bridges and baseplates in solid 18k gold and making its own dials and cases.",
-          "url": "https://www.fpjourne.com/"
+          "url": "https://www.fpjourne.com/",
+          "place": "Geneva, Switzerland"
         },
         {
           "rank": 2,
           "slug": "kari-voutilainen",
           "name": "Voutilainen",
-          "byline": "Kari Voutilainen · Môtiers, Val-de-Travers, Switzerland",
+          "byline": "Môtiers, Val-de-Travers, Switzerland",
           "country": "Switzerland",
           "founded": "Est. 2002",
           "craft": "Engine-turned guilloché & direct-impulse escapement",
           "desc": "Working out of the Val-de-Travers with his own dial guilloché and case workshops, Finnish master Kari Voutilainen pairs a proprietary two-wheel direct-impulse escapement with some of the finest hand-angled German silver bridges in modern horology.",
-          "url": "https://www.voutilainen.ch/"
+          "url": "https://www.voutilainen.ch/",
+          "place": "Môtiers, Switzerland"
         },
         {
           "rank": 3,
@@ -47,7 +50,8 @@
           "founded": "Est. 1990",
           "craft": "In-house DUW calibers & Swing System escapement",
           "desc": "While many five-figure Swiss houses still buy third-party escapements, independent NOMOS spent a decade engineering its own Swing System in Saxony—putting up to 95% Glashütte movement provenance inside clean Deutscher Werkbund cases.",
-          "url": "https://nomos-glashuette.com/"
+          "url": "https://nomos-glashuette.com/",
+          "place": "Glashütte, Germany"
         },
         {
           "rank": 4,
@@ -58,7 +62,8 @@
           "founded": "Est. 2009",
           "craft": "Natural escapement & classic Geneva hand-finishing",
           "desc": "After thirty-seven years at Patek Philippe, Laurent Ferrier opened an independent atelier dedicated to understated 19th-century pocket-watch proportions concealing double-direct-impulse natural escapements and deep mirror-polished interior angles.",
-          "url": "https://laurentferrier.ch/"
+          "url": "https://laurentferrier.ch/",
+          "place": "Geneva, Switzerland"
         },
         {
           "rank": 5,
@@ -69,7 +74,8 @@
           "founded": "1828 · Independent Meylan family",
           "craft": "In-house Straumann hairsprings & fumé dials",
           "desc": "Family-run in Schaffhausen canton, Moser is one of the very few watchmakers on earth capable of rolling and coiling its own hairsprings and modular escapements in-house through its sister workshop Precision Engineering AG.",
-          "url": "https://www.h-moser.com/"
+          "url": "https://www.h-moser.com/",
+          "place": "Neuhausen, Switzerland"
         },
         {
           "rank": 6,
@@ -80,18 +86,20 @@
           "founded": "Est. 2001",
           "craft": "Daniels Method hand-built Co-Axial watches",
           "desc": "Sole apprentice to George Daniels, Roger Smith builds roughly fifteen to twenty watches a year on the Isle of Man using the full Daniels Method—machining, heat-treating, and hand-finishing nearly every wheel, lever, and frosted gilt plate under one roof.",
-          "url": "https://www.rwsmithwatches.com/"
+          "url": "https://www.rwsmithwatches.com/",
+          "place": "Isle of Man"
         },
         {
           "rank": 7,
           "slug": "groenefeld",
           "name": "Grönefeld",
-          "byline": "Bart & Tim Grönefeld · Oldenzaal, Netherlands",
+          "byline": "Oldenzaal, Netherlands",
           "country": "Netherlands",
           "founded": "Est. 2008",
           "craft": "Stainless steel bridges & dead-seconds mechanisms",
           "desc": "In their family workshop near the German border, brothers Bart and Tim Grönefeld bevel and mirror-polish stainless steel movement bridges—far harder to finish than brass or German silver—powering dead-seconds and constant-force calibers.",
-          "url": "https://www.groenefeld.com/"
+          "url": "https://www.groenefeld.com/",
+          "place": "Oldenzaal, Netherlands"
         },
         {
           "rank": 8,
@@ -102,7 +110,8 @@
           "founded": "Est. 2005",
           "craft": "Three-dimensional Legacy & Horological Machines",
           "desc": "Founded by Maximilian Büsser as an open collective crediting every independent watchmaker and finisher on the movement, MB&F’s Legacy Machines suspend oversized, slow-beating balance wheels above classical white lacquer dials.",
-          "url": "https://www.mbandf.com/"
+          "url": "https://www.mbandf.com/",
+          "place": "Geneva, Switzerland"
         },
         {
           "rank": 9,
@@ -113,29 +122,32 @@
           "founded": "Est. 2008",
           "craft": "Hand-annealed violet-brown steel hands & Saxon pillar movements",
           "desc": "Founded in Glashütte by watchmaker Christine Hutter, Moritz Grossmann builds wide-spaced German silver pillar movements and files ultra-slender steel hands in-house, annealing them over open heat to a signature brown-violet hue.",
-          "url": "https://en.grossmann-uhren.com/"
+          "url": "https://en.grossmann-uhren.com/",
+          "place": "Glashütte, Germany"
         },
         {
           "rank": 10,
           "slug": "dornblueth-und-sohn",
           "name": "D. Dornblüth & Sohn",
-          "byline": "Dirk Dornblüth · Kalbe (Milde), Germany",
+          "byline": "Kalbe (Milde), Saxony-Anhalt, Germany",
           "country": "Germany",
           "founded": "Est. 1999",
           "craft": "Marine chronometer calibers on historic manual lathes",
           "desc": "Started when Dirk Dornblüth built a caliber by hand for his watchmaker father Dieter’s sixtieth birthday, the quiet Saxony-Anhalt workshop finishes roughly 150 watches a year using foot-operated rose engines, gold chatons, and frosted three-quarter plates.",
-          "url": "https://www.dornblueth.com/"
+          "url": "https://www.dornblueth.com/",
+          "place": "Kalbe (Milde), Germany"
         },
         {
           "rank": 11,
           "slug": "habring2",
           "name": "Habring²",
-          "byline": "Maria Kristina & Richard Habring · Völkermarkt, Austria",
+          "byline": "Völkermarkt, Carinthia, Austria",
           "country": "Austria",
           "founded": "Est. 2004",
           "craft": "Modular split-seconds chronographs & dead-beat seconds",
           "desc": "After designing IWC’s landmark Doppelchronograph, Richard Habring and Maria Kristina Habring retreated to southern Austria to build fewer than two hundred mechanical chronographs and jumping-seconds watches a year with Austrian and German components.",
-          "url": "https://www.habring2.com/"
+          "url": "https://www.habring2.com/",
+          "place": "Völkermarkt, Austria"
         },
         {
           "rank": 12,
@@ -146,7 +158,8 @@
           "founded": "Est. 2010",
           "craft": "Orbital ROCS dial modules & oil-filled legibility",
           "desc": "Industrial designer Benoît Mintiens replaced conventional watch hands with coplanar revolving titanium discs—and in the Type 3, submerged the upper dial module in silicone oil to cancel light refraction across curved sapphire.",
-          "url": "https://ressencewatches.com/"
+          "url": "https://ressencewatches.com/",
+          "place": "Antwerp, Belgium"
         },
         {
           "rank": 13,
@@ -157,7 +170,8 @@
           "founded": "Est. 2001",
           "craft": "19th-century Dresden royal court movement architecture",
           "desc": "Working just outside Dresden, Lang & Heyne machines practically every wheel, pinion, bridge, and cathedral hand in-house, reviving open-gear Saxon pocket-watch cocks with diamond endstones and fired enamel dials.",
-          "url": "https://www.lang-und-heyne.de/en/"
+          "url": "https://www.lang-und-heyne.de/en/",
+          "place": "Dresden, Germany"
         },
         {
           "rank": 14,
@@ -168,18 +182,20 @@
           "founded": "Est. 2015",
           "craft": "Kiln-fired vitreous grand feu enamel dials",
           "desc": "Trained metalsmiths and jewelers in Glasgow hand-engrave silver dial blanks, sift powdered glass over the surface, and fire them repeatedly at over 800 °C—reviving translucent fume grand feu enameling alongside custom typography drawn from old Scottish Ordnance Survey maps.",
-          "url": "https://anordain.com/"
+          "url": "https://anordain.com/",
+          "place": "Glasgow, Scotland"
         },
         {
           "rank": 15,
           "slug": "laine-watches",
           "name": "Laine",
-          "byline": "Torsti Laine · Le Locle, Switzerland",
+          "byline": "Le Locle, Switzerland",
           "country": "Switzerland",
           "founded": "Est. 2015",
           "craft": "Triple-pattern manual guilloché & frosted bridges",
           "desc": "Finnish watchmaker and Lange Prize laureate Torsti Laine turns concentric grain-d’orge, basketweave, and flinqué dials on manual rose engines in Le Locle, pairing them with custom-engraved tungsten micro-rotors and mirror-polished steel cocks.",
-          "url": "https://www.lainewatches.com/"
+          "url": "https://www.lainewatches.com/",
+          "place": "Le Locle, Switzerland"
         }
       ]
     },
@@ -187,8 +203,9 @@
       "slug": "shoemakers",
       "title": "The World’s 15 Best Welted Shoemakers",
       "short": "Welted Shoemakers",
+      "unit": "shoemakers",
       "medium": "Shoemaker",
-      "pillar": "Apparel & Leathercraft",
+      "pillar": "Footwear",
       "arc": "WELTED SHOEMAKERS",
       "scope": "Independent workshops building Goodyear-, storm-, and hand-welted leather shoes and boots designed to be resoled for decades.",
       "eligible": [
@@ -206,7 +223,8 @@
           "founded": "Est. 1890",
           "craft": "Hand-sewn boar’s-bristle apron toes & oak-bark soles",
           "desc": "Turning out roughly 350 pairs a week in Northampton, Edward Green clicks unblemished French calfskin by hand, sews Dover split-toe seams with a real pig’s bristle rather than a steel needle, and finishes soles tanned for nine months in oak-bark liquor.",
-          "url": "https://www.edwardgreen.com/"
+          "url": "https://www.edwardgreen.com/",
+          "place": "Northampton, England"
         },
         {
           "rank": 2,
@@ -217,7 +235,8 @@
           "founded": "Est. 1879",
           "craft": "8-week Goodyear & storm-welted Northampton benchmaking",
           "desc": "Still managed by the fourth and fifth generations of the founding family in its Grade II-listed Perry Street factory, Crockett & Jones puts every pair through more than 200 operations and rebuilds worn soles years later on the exact original wooden last.",
-          "url": "https://www.crockettandjones.com/"
+          "url": "https://www.crockettandjones.com/",
+          "place": "Northampton, England"
         },
         {
           "rank": 3,
@@ -228,7 +247,8 @@
           "founded": "Est. 1884",
           "craft": "Horween shell cordovan & tempered steel-shank Goodyear welt",
           "desc": "The last survivor of New England’s original 19th-century dress-shoe factories, family-owned Alden still works closely with Chicago’s Horween tannery to shape vegetable-tanned shell cordovan loafers and Indy boots over tempered steel shanks.",
-          "url": "https://www.aldenshoe.com/"
+          "url": "https://www.aldenshoe.com/",
+          "place": "Middleborough, USA"
         },
         {
           "rank": 4,
@@ -239,18 +259,20 @@
           "founded": "Est. 2006",
           "craft": "Fiddle-back bevelled waists & West End bespoke lasts",
           "desc": "Tony Gaziano and Dean Girling brought London West End bespoke lastmaking—tight, sculpted fiddle-back waists, close-trimmed heels, and oak-bark leather soles—into their own small Northamptonshire bench-made workshop.",
-          "url": "https://www.gazianogirling.com/"
+          "url": "https://www.gazianogirling.com/",
+          "place": "Kettering, England"
         },
         {
           "rank": 5,
           "slug": "carmina-shoemaker",
           "name": "Carmina Shoemaker",
-          "byline": "Albaladejo Family · Inca, Mallorca, Spain",
+          "byline": "Inca, Mallorca, Spain",
           "country": "Spain",
           "founded": "1866 · Carmina est. 1997",
           "craft": "Mallorcan Goodyear-welted calfskin & shell cordovan",
-          "desc": "Run by the Albaladejo family on Mallorca, Carmina combines fourth-generation Spanish lastmaking with closed-channel JR Rendenbach and bark-tanned leather soles, French box calf, and custom makeups built without middlemen.",
-          "url": "https://www.carminashoemaker.com/"
+          "desc": "Run by the Albaladejo family on Mallorca, Carmina combines fourth-generation Spanish lastmaking with closed-channel bark-tanned leather soles, French box calf, and Horween shell cordovan built without middlemen.",
+          "url": "https://www.carminashoemaker.com/",
+          "place": "Mallorca, Spain"
         },
         {
           "rank": 6,
@@ -261,18 +283,20 @@
           "founded": "Est. 1931",
           "craft": "200-step stitchdown & channeled-insole service boots",
           "desc": "Founded by Ed Viberg to build caulked logging boots for Pacific Northwest timber crews, third-generation Viberg builds heavy stitchdown and Goodyear-welted boots in Victoria using thick brass tacks, leather heel counters, and European horsebutt.",
-          "url": "https://viberg.com/"
+          "url": "https://viberg.com/",
+          "place": "Victoria, Canada"
         },
         {
           "rank": 7,
           "slug": "vass-shoes",
           "name": "Vass Shoes",
-          "byline": "László & Éva Vass · Budapest, Hungary",
+          "byline": "Budapest, Hungary",
           "country": "Hungary",
           "founded": "Est. 1978",
           "craft": "100% traditional hand-welted Austro-Hungarian shoemaking",
           "desc": "Unlike factory Goodyear welting that glues a canvas rib to the insole, László Vass’s Budapest workshop carves a holdfast channel directly into thick leather insoles and hand-welts every pair with waxed linen thread and wooden pegs.",
-          "url": "https://vass-shoes.com/"
+          "url": "https://vass-shoes.com/",
+          "place": "Budapest, Hungary"
         },
         {
           "rank": 8,
@@ -283,7 +307,8 @@
           "founded": "Est. 1829",
           "craft": "Heavy storm-welted Stow country boots & Bourton brogues",
           "desc": "England’s oldest established shoemaker still owned by its founding family lineage, Tricker’s originated the heavy country brogue boot—sealing thick calfskin uppers against wet mud and heather with high storm welts and double soles.",
-          "url": "https://trickers.com/"
+          "url": "https://trickers.com/",
+          "place": "Northampton, England"
         },
         {
           "rank": 9,
@@ -294,7 +319,8 @@
           "founded": "Est. 2012",
           "craft": "Japanese storm-welted engineer & combat boots",
           "desc": "Built in small Japanese workshops using Shinki Hikaku horsebutt and Horween Chromexcel, John Lofgren re-engineered mid-century American engineer and M-43 service boots with dress-shoe stitch density, Japanese steel shanks, and zero corner-cutting.",
-          "url": "https://johnlofgren.com/"
+          "url": "https://johnlofgren.com/",
+          "place": "Sendai, Japan"
         },
         {
           "rank": 10,
@@ -305,7 +331,8 @@
           "founded": "Est. 2007",
           "craft": "Hand-welted boots shaped by lifelong boot repairers",
           "desc": "Born inside Tokyo’s Brass cobbler shop after repairing thousands of failed factory boots, Minoru Matsuura’s team hand-lasts and hand-welts tightly waisted engineer and Jodhpur boots over custom-carved lasts that hug the arch.",
-          "url": "https://www.brass-tokyo.co.jp/"
+          "url": "https://www.brass-tokyo.co.jp/",
+          "place": "Tokyo, Japan"
         },
         {
           "rank": 11,
@@ -316,7 +343,8 @@
           "founded": "Est. 1886",
           "craft": "End-to-end Desborough clicking, closing, lasting & finishing",
           "desc": "Bought back into independent family ownership from Prada by cousins Jonathan and William Church in 2009, Cheaney performs every stage from raw leather clicking to final treeing inside its original 1896 red-brick Desborough factory.",
-          "url": "https://www.cheaney.co.uk/"
+          "url": "https://www.cheaney.co.uk/",
+          "place": "Desborough, England"
         },
         {
           "rank": 12,
@@ -327,40 +355,44 @@
           "founded": "Est. 1964",
           "craft": "All-leather stitchdown wildland-firefighter & heritage boots",
           "desc": "Originally built so wildland smokejumpers could stand on hot forest-fire ground without synthetic midsoles melting, Nicks shapes 7–8 oz leather uppers over high-arch lasts using thick vegetable-tanned midsoles, McKay stitching, and solid brass screws.",
-          "url": "https://nicksboots.com/"
+          "url": "https://nicksboots.com/",
+          "place": "Spokane, USA"
         },
         {
           "rank": 13,
           "slug": "tlb-mallorca",
           "name": "TLB Mallorca",
-          "byline": "Toni Llobera Barceló · Inca, Mallorca, Spain",
+          "byline": "Inca, Mallorca, Spain",
           "country": "Spain",
           "founded": "Est. 2017",
           "craft": "Artista line closed-channel narrow-waist Goodyear welting",
           "desc": "In Inca’s shoemaking quarter, second-generation shoemaker Toni Llobera’s Artista range pairs Annonay French calfskin with bevelled leather waists, real leather heel stiffeners, and close-trimmed soles rarely seen below bespoke pricing.",
-          "url": "https://www.tlbmallorca.com/"
+          "url": "https://www.tlbmallorca.com/",
+          "place": "Mallorca, Spain"
         },
         {
           "rank": 14,
           "slug": "sanders-and-sanders",
           "name": "Sanders & Sanders",
-          "byline": "Spencer Road, Rushden, Northamptonshire, England",
+          "byline": "Rushden, Northamptonshire, England",
           "country": "United Kingdom",
           "founded": "Est. 1873",
           "craft": "Fourth-generation English Goodyear-welted & crepe-soled boots",
-          "desc": "Run by the fourth generation of the Sanders family on Spencer Road since 1873, the Rushden factory turns out tank-like English country brogues, military officer shoes, and high-walled chukka boots built for foul weather.",
-          "url": "https://www.sanders-uk.com/"
+          "desc": "Run by the fourth generation of the Sanders family on Spencer Road since 1873, the Rushden factory produces heavy Goodyear-welted English country brogues, military officer shoes, and high-walled crepe chukka boots built for wet weather.",
+          "url": "https://www.sanders-uk.com/",
+          "place": "Rushden, England"
         },
         {
           "rank": 15,
           "slug": "grant-stone",
           "name": "Grant Stone",
-          "byline": "Wyatt Gilmore · Xiamen Island Workshop",
+          "byline": "Wyatt Gilmore · Michigan & Xiamen Island",
           "country": "United States",
           "founded": "Est. 2016",
           "craft": "Full vegetable-tanned leather insoles, welts & heel stacks",
           "desc": "Founded by third-generation shoe-industry veteran Wyatt Gilmore, Grant Stone replaces every hidden synthetic shortcut—fiberboard insoles, plastic welts, foam fillers—with thick vegetable-tanned leather, cork, steel shanks, and European and Horween hides.",
-          "url": "https://www.grantstoneshoes.com/"
+          "url": "https://www.grantstoneshoes.com/",
+          "place": "Michigan, USA"
         }
       ]
     },
@@ -368,9 +400,10 @@
       "slug": "coffee-roasters",
       "title": "The World’s 15 Best Specialty Coffee Roasters",
       "short": "Specialty Coffee Roasters",
+      "unit": "roasteries",
       "medium": "Roastery",
-      "pillar": "Provisions & Roasting",
-      "arc": "SPECIALTY COFFEE ROASTERS",
+      "pillar": "Roasting",
+      "arc": "COFFEE ROASTERS",
       "scope": "Independent roasteries sourcing traceable single-estate harvests and roasting to preserve origin clarity.",
       "eligible": [
         "Whole-bean specialty coffee roasting is the core craft of the business, with farm- or lot-level harvest traceability.",
@@ -388,18 +421,20 @@
           "founded": "Est. 2007",
           "craft": "Decade-long farm partnerships & full FOB price transparency",
           "desc": "Rather than chasing dozens of fleeting auction lots each season, World Barista Champion Tim Wendelboe buys harvests year after year from the same small group of named growers—funding organic soil regeneration and publishing every farm-gate price paid.",
-          "url": "https://timwendelboe.no/"
+          "url": "https://timwendelboe.no/",
+          "place": "Oslo, Norway"
         },
         {
           "rank": 2,
           "slug": "sey-coffee",
           "name": "Sey Coffee",
-          "byline": "Bushwick, Brooklyn, New York, USA",
+          "byline": "Bushwick, Brooklyn, New York",
           "country": "United States",
           "founded": "Est. 2017",
           "craft": "Clean washed high-altitude micro-lots roasted on Loring",
           "desc": "Roasting in a sunlit Bushwick loft, Lance Schnorenberg and Tobin Polk focus almost exclusively on clean, field-ripened washed coffees from high-elevation smallholders in Colombia, Ecuador, Kenya, and Ethiopia—roasted lightly for sweetness and clarity.",
-          "url": "https://www.seycoffee.com/"
+          "url": "https://www.seycoffee.com/",
+          "place": "Brooklyn, USA"
         },
         {
           "rank": 3,
@@ -410,7 +445,8 @@
           "founded": "Est. 2007",
           "craft": "100% Direct Trade pioneer & Certified B-Corp cooperative",
           "desc": "Co-founded in Copenhagen by Klaus Thomsen, Peter Dupont, and Casper Engel Rasmussen, Coffee Collective pioneered printing exact farmer prices right on the bag and visiting every producing partner annually.",
-          "url": "https://coffeecollective.dk/"
+          "url": "https://coffeecollective.dk/",
+          "place": "Copenhagen, Denmark"
         },
         {
           "rank": 4,
@@ -421,73 +457,80 @@
           "founded": "Est. 2012",
           "craft": "Nordic light-roast terroir & single-varietal micro-lots",
           "desc": "Started in a small Aarhus shop by Esben Piper and now roasting on the Copenhagen waterfront, La Cabra pairs strict Nordic roast restraint with transparent cultivar-level sourcing across Central America and East Africa.",
-          "url": "https://lacabra.com/"
+          "url": "https://lacabra.com/",
+          "place": "Copenhagen, Denmark"
         },
         {
           "rank": 5,
           "slug": "manhattan-coffee-roasters",
           "name": "Manhattan Coffee Roasters",
-          "byline": "Esther Maasdam & Ben Morrow · Rotterdam, Netherlands",
+          "byline": "Rotterdam, Netherlands",
           "country": "Netherlands",
           "founded": "Est. 2017",
           "craft": "Competition-grade varietal separations & experimental lots",
           "desc": "Founded on Rotterdam’s harbor by competition veterans Esther Maasdam and Ben Morrow, Manhattan works directly with experimental producers like El Paraíso and Letty Bermudez while keeping clean daily washed classics.",
-          "url": "https://manhattancoffeeroasters.com/"
+          "url": "https://manhattancoffeeroasters.com/",
+          "place": "Rotterdam, Netherlands"
         },
         {
           "rank": 6,
           "slug": "april-coffee",
           "name": "April Coffee Roasters",
-          "byline": "Patrik Rolf · Copenhagen, Denmark",
+          "byline": "Copenhagen, Denmark",
           "country": "Denmark",
           "founded": "Est. 2016",
           "craft": "Small-batch Loring & IMF roasting calibrated for clean extraction",
           "desc": "Swedish roaster and World Brewers Cup runner-up Patrik Rolf treats Copenhagen’s April as a methodical roasting studio—profiling tiny green-coffee lots specifically for unhurried pour-over and low-pressure espresso.",
-          "url": "https://www.aprilcoffeeroasters.com/"
+          "url": "https://www.aprilcoffeeroasters.com/",
+          "place": "Copenhagen, Denmark"
         },
         {
           "rank": 7,
           "slug": "dak-coffee-roasters",
           "name": "DAK Coffee Roasters",
-          "byline": "Louis-Philippe Boucher · Amsterdam, Netherlands",
+          "byline": "Amsterdam, Netherlands",
           "country": "Netherlands",
           "founded": "Est. 2019",
           "craft": "Vibrant single-farm filter & espresso micro-lots",
           "desc": "From its Amsterdam roastery, DAK sources intensely aromatic small-holder lots—both pristine washed Ethiopians and clean controlled fermentations from Colombia—without masking green quality behind roast smoke.",
-          "url": "https://www.dakcoffeeroasters.com/"
+          "url": "https://www.dakcoffeeroasters.com/",
+          "place": "Amsterdam, Netherlands"
         },
         {
           "rank": 8,
           "slug": "drop-coffee",
           "name": "Drop Coffee Roasters",
-          "byline": "Joanna Alm · Stockholm, Sweden",
+          "byline": "Stockholm, Sweden",
           "country": "Sweden",
           "founded": "Est. 2009",
           "craft": "Clean, non-funky washed coffees & Swedish roasting competitions",
           "desc": "Multi-time Swedish Roasting Champion Joanna Alm refuses over-fermented novelty processing, roasting exclusively clean, sweet, acid-driven lots from long-term farm partners like Bolivia’s Rodriguez family and El Salvador’s Los Pirineos.",
-          "url": "https://www.dropcoffee.com/"
+          "url": "https://www.dropcoffee.com/",
+          "place": "Stockholm, Sweden"
         },
         {
           "rank": 9,
           "slug": "friedhats",
           "name": "Friedhats",
-          "byline": "Lex Wenneker & Dylan Sedgwick · Amsterdam, Netherlands",
+          "byline": "Amsterdam, Netherlands",
           "country": "Netherlands",
           "founded": "Est. 2018",
           "craft": "Loring-roasted micro-lots in reusable bottle packaging",
-          "desc": "Co-founded by three-time Dutch Barista Champion Lex Wenneker, Amsterdam’s Friedhats pairs playful apothecary-bottle packaging with deadly serious sourcing and omni-capable light roast profiles.",
-          "url": "https://friedhats.com/"
+          "desc": "Co-founded by three-time Dutch Barista Champion Lex Wenneker, Amsterdam’s Friedhats roasts single-farm washed and natural lots on a Loring and ships beans in reusable 100% recycled HDPE bottles.",
+          "url": "https://friedhats.com/",
+          "place": "Amsterdam, Netherlands"
         },
         {
           "rank": 10,
           "slug": "square-mile-coffee",
           "name": "Square Mile Coffee Roasters",
-          "byline": "Anette Moldvaer & James Hoffmann · London, England",
+          "byline": "East London, England",
           "country": "United Kingdom",
           "founded": "Est. 2008",
           "craft": "Batch-tested East London specialty roasting & QC lab",
           "desc": "Co-founded in East London by Anette Moldvaer and James Hoffmann, Square Mile subjects every production batch to rigorous refractometer, moisture, and color-track quality control—anchoring UK specialty coffee for nearly two decades.",
-          "url": "https://shop.squaremilecoffee.com/"
+          "url": "https://shop.squaremilecoffee.com/",
+          "place": "London, England"
         },
         {
           "rank": 11,
@@ -498,51 +541,56 @@
           "founded": "Est. 2015",
           "craft": "100% deep-frozen green coffee archive",
           "desc": "Unlike roasteries whose green beans slowly fade in warm burlap sacks six months past harvest, Lancaster’s Passenger vacuum-seals and freezes every single pound of incoming green coffee at sub-zero temperatures to lock in fresh-crop vitality year-round.",
-          "url": "https://passengercoffee.com/"
+          "url": "https://passengercoffee.com/",
+          "place": "Lancaster, USA"
         },
         {
           "rank": 12,
           "slug": "five-elephant",
           "name": "Five Elephant",
-          "byline": "Kris Schackman · Kreuzberg, Berlin, Germany",
+          "byline": "Kreuzberg, Berlin, Germany",
           "country": "Germany",
           "founded": "Est. 2010",
           "craft": "Transparent Berlin light roasting & direct East African sourcing",
           "desc": "Pioneering Berlin’s modern specialty scene from Reichenberger Straße, Five Elephant builds multi-year sourcing relationships in Kenya, Ethiopia, and Brazil, roasting cleanly for sweet, tea-like filter cups.",
-          "url": "https://www.fiveelephant.com/"
+          "url": "https://www.fiveelephant.com/",
+          "place": "Berlin, Germany"
         },
         {
           "rank": 13,
           "slug": "prodigal",
           "name": "Prodigal",
-          "byline": "Scott Rao & Mark Michaelson · Boulder, Colorado, USA",
+          "byline": "Boulder, Colorado, USA",
           "country": "United States",
           "founded": "Est. 2022",
           "craft": "Telemetry-driven small-batch washed filter roasting",
           "desc": "Founded by roasting author and consultant Scott Rao alongside Mark Michaelson, Prodigal buys tiny, ultra-clean washed lots and roasts them in Boulder with obsessive curve control and blind cupping verification.",
-          "url": "https://getprodigal.com/"
+          "url": "https://getprodigal.com/",
+          "place": "Boulder, USA"
         },
         {
           "rank": 14,
           "slug": "gardelli",
           "name": "Gardelli Specialty Coffees",
-          "byline": "Rubens Gardelli · Forlì, Emilia-Romagna, Italy",
+          "byline": "Forlì, Emilia-Romagna, Italy",
           "country": "Italy",
           "founded": "Est. 2014",
           "craft": "88+ point micro-lots roasted in rural Emilia-Romagna",
           "desc": "In the homeland of dark espresso blends, World Coffee Roasting Champion Rubens Gardelli scores and roasts exclusively high-scoring single-farm lots on modified drums in Forlì, numbering every bag by hand.",
-          "url": "https://shop.gardellicoffees.com/"
+          "url": "https://shop.gardellicoffees.com/",
+          "place": "Forlì, Italy"
         },
         {
           "rank": 15,
           "slug": "nomad-coffee",
           "name": "Nomad Coffee",
-          "byline": "Jordi Mestre · Poblenou, Barcelona, Spain",
+          "byline": "Poblenou, Barcelona, Spain",
           "country": "Spain",
           "founded": "Est. 2014",
           "craft": "Seasonal Mediterranean filter & espresso roasting",
           "desc": "Grown from a London street cart into Barcelona’s benchmark roastery in Poblenou, Jordi Mestre’s team roasts clean seasonal single-origins with strict freshness windows and honest producer credit.",
-          "url": "https://nomadcoffee.es/"
+          "url": "https://nomadcoffee.es/",
+          "place": "Barcelona, Spain"
         }
       ]
     },
@@ -550,9 +598,10 @@
       "slug": "literary-presses",
       "title": "The World’s 15 Best Independent Literary Presses",
       "short": "Literary Presses",
+      "unit": "publishers",
       "medium": "Publisher",
-      "pillar": "Paper & Print",
-      "arc": "INDEPENDENT LITERARY PRESSES",
+      "pillar": "Publishing",
+      "arc": "LITERARY PRESSES",
       "scope": "Independent publishing houses dedicated to enduring fiction, essays, poetry, and world literature in translation.",
       "eligible": [
         "Literary fiction, essays, poetry, or literature in translation is the core catalog of the house, published in physical print editions.",
@@ -565,12 +614,13 @@
           "rank": 1,
           "slug": "fitzcarraldo-editions",
           "name": "Fitzcarraldo Editions",
-          "byline": "Jacques Testard · Deptford, London, England",
+          "byline": "Deptford, London, England",
           "country": "United Kingdom",
           "founded": "Est. 2014",
           "craft": "French-flapped Klein Blue & white editions set in custom serif",
           "desc": "With a five-person Deptford office, zero cover blurbs, and zero stock-photo jackets, Jacques Testard’s press backs ambitious fiction and essays conglomerates pass over—seeing four of its authors (Tokarczuk, Ernaux, Fosse, Alexievich) win the Nobel Prize inside one decade.",
-          "url": "https://fitzcarraldoeditions.com/"
+          "url": "https://fitzcarraldoeditions.com/",
+          "place": "London, England"
         },
         {
           "rank": 2,
@@ -581,29 +631,32 @@
           "founded": "Est. 1936",
           "craft": "Avant-garde international literature & black-and-white jackets",
           "desc": "Founded by twenty-two-year-old James Laughlin on Ezra Pound’s advice to publish writers commercial houses wouldn’t touch, New Directions brought Borges, Bolaño, Sebald, Clarice Lispector, Anne Carson, and László Krasznahorkai to English readers.",
-          "url": "https://www.ndbooks.com/"
+          "url": "https://www.ndbooks.com/",
+          "place": "New York, USA"
         },
         {
           "rank": 3,
           "slug": "nyrb-classics",
           "name": "NYRB Classics",
-          "byline": "Edwin Frank · New York, USA",
+          "byline": "New York, USA",
           "country": "United States",
           "founded": "Est. 1999",
           "craft": "Rediscovered 20th-century masterpieces in color-banded spines",
           "desc": "Edited since day one by Edwin Frank, NYRB Classics rescued John Williams’s Stoner, Vasily Grossman’s Life and Fate, Tove Jansson, and Patrick Leigh Fermor from out-of-print obscurity—turning its matte color-framed spines into a reader’s trust mark.",
-          "url": "https://www.nyrb.com/collections/classics"
+          "url": "https://www.nyrb.com/collections/classics",
+          "place": "New York, USA"
         },
         {
           "rank": 4,
           "slug": "archipelago-books",
           "name": "Archipelago Books",
-          "byline": "Jill Schoolman · Brooklyn, New York, USA",
+          "byline": "Brooklyn, New York, USA",
           "country": "United States",
           "founded": "Est. 2003",
           "craft": "Square-format sewn paperbacks of world literature in translation",
           "desc": "Founded as a nonprofit in Brooklyn to counter the tiny fraction of translated books published in America, Jill Schoolman’s press prints tactile, French-flapped editions from more than forty languages—including Karl Ove Knausgård and Mircea Cărtărescu.",
-          "url": "https://archipelagobooks.org/"
+          "url": "https://archipelagobooks.org/",
+          "place": "Brooklyn, USA"
         },
         {
           "rank": 5,
@@ -614,7 +667,8 @@
           "founded": "Est. 1929",
           "craft": "Independent British poetry, drama & literary fiction",
           "desc": "Shaped early on by poetry editor T.S. Eliot and typographer Berthold Wolpe, Faber remains one of the last major literary houses in London never absorbed into a media conglomerate—home to Seamus Heaney, Kazuo Ishiguro, Samuel Beckett, and Sally Rooney.",
-          "url": "https://www.faber.co.uk/"
+          "url": "https://www.faber.co.uk/",
+          "place": "London, England"
         },
         {
           "rank": 6,
@@ -625,18 +679,20 @@
           "founded": "Est. 1974",
           "craft": "Nonprofit literary essays, poetry & boundary-pushing fiction",
           "desc": "Begun on a hand letterpress in Port Townsend before settling in Minneapolis, nonprofit Graywolf has championed Claudia Rankine’s Citizen, Maggie Nelson’s The Argonauts, Percival Everett, and Natalie Diaz long before mainstream acclaim.",
-          "url": "https://www.graywolfpress.org/"
+          "url": "https://www.graywolfpress.org/",
+          "place": "Minneapolis, USA"
         },
         {
           "rank": 7,
           "slug": "europa-editions",
           "name": "Europa Editions",
-          "byline": "Sandro Ferri & Sandra Ozzola · Rome & New York",
+          "byline": "Rome & New York",
           "country": "United States",
           "founded": "Est. 2005",
           "craft": "Heavy cream paperbacks bridging European & English letters",
           "desc": "Founded by Italian publishers Sandro Ferri and Sandra Ozzola of Edizioni E/O, Europa Editions introduced Elena Ferrante’s Neapolitan novels and Muriel Barbery to the English-speaking world in uniform rough-cut paperbacks.",
-          "url": "https://www.europaeditions.com/"
+          "url": "https://www.europaeditions.com/",
+          "place": "New York & Rome"
         },
         {
           "rank": 8,
@@ -647,18 +703,20 @@
           "founded": "Est. 1997",
           "craft": "Pocket European novellas & Japanese crime and literary classics",
           "desc": "Started in London to bring Stefan Zweig, Antal Szerb, and Central European gems back into English in pocket-sized French-flapped editions, Pushkin has grown into a vital home for international storytelling.",
-          "url": "https://pushkinpress.com/"
+          "url": "https://pushkinpress.com/",
+          "place": "London, England"
         },
         {
           "rank": 9,
           "slug": "charco-press",
           "name": "Charco Press",
-          "byline": "Carolina Orloff & Samuel McDowell · Edinburgh, Scotland",
+          "byline": "Edinburgh, Scotland",
           "country": "United Kingdom",
           "founded": "Est. 2016",
           "craft": "Contemporary Latin American literature in translation",
           "desc": "From Edinburgh, Charco scouts fearless living voices across Argentina, Chile, Peru, Colombia, and Mexico—publishing Selva Almada, Claudia Piñeiro, and Ariana Harwicz alongside original Spanish-language editions.",
-          "url": "https://charcopress.com/"
+          "url": "https://charcopress.com/",
+          "place": "Edinburgh, Scotland"
         },
         {
           "rank": 10,
@@ -668,30 +726,33 @@
           "country": "United States",
           "founded": "1972 · Coffee House est. 1984",
           "craft": "Letterpress-rooted nonprofit publishing adventurous prose",
-          "desc": "Evolved from Allan Kornblum’s fine-print Toothpaste Press, Minneapolis nonprofit Coffee House treats books as collaborations between writers and readers—launching Valeria Luiselli, Samanta Schweblin’s early English work, and Kao Kalia Yang.",
-          "url": "https://coffeehousepress.org/"
+          "desc": "Evolved from Allan Kornblum’s fine-print Toothpaste Press, Minneapolis nonprofit Coffee House treats books as collaborations between writers and readers—championing Valeria Luiselli, Karen Tei Yamashita, and Kao Kalia Yang.",
+          "url": "https://coffeehousepress.org/",
+          "place": "Minneapolis, USA"
         },
         {
           "rank": 11,
           "slug": "and-other-stories",
           "name": "And Other Stories",
-          "byline": "Stefan Tobler · Sheffield, England",
+          "byline": "Sheffield, England",
           "country": "United Kingdom",
           "founded": "Est. 2010",
           "craft": "Reader-subscribed nonprofit press outside London",
           "desc": "Based in Sheffield and funded directly by annual reader subscriptions rather than conglomerate advances, And Other Stories involves reading groups of translators and editors to find books like Yuri Herrera’s Signs Preceding the End of the World.",
-          "url": "https://www.andotherstories.org/"
+          "url": "https://www.andotherstories.org/",
+          "place": "Sheffield, England"
         },
         {
           "rank": 12,
           "slug": "transit-books",
           "name": "Transit Books",
-          "byline": "Ashley Nelson Levy & Adam Z. Levy · Oakland, California, USA",
+          "byline": "Oakland, California, USA",
           "country": "United States",
           "founded": "Est. 2015",
           "craft": "Compact international essays & fiction in sewn French flaps",
-          "desc": "Run out of the Bay Area as a tiny nonprofit house, Transit publishes roughly ten jewel-like international books a year—including Kehlmann, Chris Kraus’s Undermajordomo companions, and slim philosophical monographs.",
-          "url": "https://www.transitbooks.org/"
+          "desc": "Run out of the Bay Area as a small nonprofit house, Transit publishes roughly ten international books a year in sewn French-flapped editions—including Hanne Ørstavik’s Love and Jonas Eika’s After the Sun.",
+          "url": "https://www.transitbooks.org/",
+          "place": "Oakland, USA"
         },
         {
           "rank": 13,
@@ -702,7 +763,8 @@
           "founded": "Est. 2015",
           "craft": "Translator-led press focused on Asian & African languages",
           "desc": "Founded in London with translator royalties and cover credit at the center of the house, Tilted Axis brings contemporary writing from Korean, Thai, Bengali, Indonesian, and Uzbek—including International Booker winner Tomb of Sand’s UK edition.",
-          "url": "https://www.tiltedaxispress.com/"
+          "url": "https://www.tiltedaxispress.com/",
+          "place": "London, England"
         },
         {
           "rank": 14,
@@ -713,18 +775,20 @@
           "founded": "Est. 2013",
           "craft": "Dedicated translation house of the Center for the Art of Translation",
           "desc": "Operating out of San Francisco’s nonprofit Center for the Art of Translation, Two Lines publishes only literature translated into English—pairing contemporary Francophone, Arabic, and East Asian fiction with its bilingual Calico series.",
-          "url": "https://twolinespress.com/"
+          "url": "https://twolinespress.com/",
+          "place": "San Francisco, USA"
         },
         {
           "rank": 15,
           "slug": "dorothy-project",
           "name": "Dorothy, a publishing project",
-          "byline": "Danielle Dutton & Martin Riker · St. Louis, Missouri, USA",
+          "byline": "St. Louis, Missouri, USA",
           "country": "United States",
           "founded": "Est. 2010",
           "craft": "Two small-format books released simultaneously each autumn",
           "desc": "Every autumn since 2010, novelist Danielle Dutton and Martin Riker have released exactly two pocket-sized books at a time—discovering Leonora Carrington’s Complete Stories, Renee Gladman, and Nathalie Léger for a devoted cult readership.",
-          "url": "https://dorothyproject.com/"
+          "url": "https://dorothyproject.com/",
+          "place": "St. Louis, USA"
         }
       ]
     }
