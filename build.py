@@ -131,7 +131,7 @@ a:hover {
   color: var(--ink-muted);
 }
 .brand-deck {
-  max-width: 680px;
+  max-width: 660px;
   margin: 18px auto 0;
   font-size: 0.98rem;
   color: var(--ink-muted);
@@ -268,7 +268,7 @@ a:hover {
   color: var(--terracotta);
   font-weight: 600;
 }
-.entry-verdict {
+.entry-subkind {
   font-size: 0.72rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -301,14 +301,14 @@ a:hover {
   font-weight: 600;
 }
 
-.constraint-box {
+.craft-box {
   background: var(--bg);
   border-left: 3px solid var(--brass);
   padding: 12px 16px;
   margin-bottom: 16px;
   font-size: 0.9rem;
 }
-.constraint-label {
+.craft-label {
   display: block;
   font-size: 0.69rem;
   letter-spacing: 0.09em;
@@ -323,39 +323,6 @@ a:hover {
   color: var(--ink);
   line-height: 1.68;
   margin-bottom: 20px;
-}
-
-.upgrade-bar {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding: 11px 14px;
-  background: var(--surface-alt);
-  border: 1px solid var(--rule);
-  font-size: 0.82rem;
-  margin-bottom: 18px;
-}
-.upgrade-tag {
-  font-size: 0.68rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  font-weight: 700;
-  color: var(--ink-muted);
-  margin-right: 4px;
-}
-.up-step {
-  color: var(--ink-muted);
-  text-decoration: line-through;
-  text-decoration-color: var(--rule-strong);
-}
-.up-arrow {
-  color: var(--terracotta);
-  font-weight: 600;
-}
-.up-final {
-  color: var(--forest);
-  font-weight: 700;
 }
 
 .entry-footer {
@@ -379,7 +346,7 @@ a:hover {
   color: var(--ink);
 }
 
-/* Compact Sheet View */
+/* Table View */
 .sheet-table-wrap {
   display: none;
   padding: 28px 0 48px;
@@ -415,7 +382,7 @@ body.mode-sheet .sheet-table-wrap { display: block; }
   background: #f4efe3;
 }
 
-/* Category Directory Strip & Past Masters */
+/* Category Directory Strip & Archive */
 .section-head {
   padding-top: 36px;
   border-top: 1px solid var(--ink);
@@ -543,7 +510,7 @@ body.mode-sheet .sheet-table-wrap { display: block; }
   background: var(--surface);
   border: 1px solid var(--rule);
   padding: 20px;
-  margin-top: 24px;
+  margin-top: 20px;
   display: flex;
   gap: 20px;
   align-items: center;
@@ -633,11 +600,11 @@ def nav_html(active: str = "index") -> str:
     return f"""
   <div class="topbar">
     <div class="wrap topbar-inner">
-      <span>Non-Pay-to-Play Global Craft Standard · Est. MMXXVI</span>
+      <span>Independent Guide to Things Made Properly</span>
       <nav class="topbar-nav">
-        <a href="/"{idx_cls}>The Canon</a>
+        <a href="/"{idx_cls}>Index</a>
         <a href="/#categories">Categories</a>
-        <a href="/method/"{met_cls}>Method &amp; Charter</a>
+        <a href="/method/"{met_cls}>How We Choose</a>
       </nav>
     </div>
   </div>
@@ -649,12 +616,12 @@ def footer_html() -> str:
   <footer>
     <div class="wrap footer-inner">
       <div>
-        <strong style="letter-spacing:0.14em;color:var(--ink);">SUMMA CURA</strong> — <em>With the Highest Care.</em><br>
-        Zero paid placements. Zero affiliate links. Zero application fees.
+        <strong style="letter-spacing:0.14em;color:var(--ink);">SUMMA CURA</strong> — <em>With the highest care.</em><br>
+        Independent · No ads, affiliate links, or paid placements.
       </div>
       <div>
-        <a href="/">Canon</a> &nbsp;·&nbsp;
-        <a href="/method/">Methodology &amp; Medallion</a> &nbsp;·&nbsp;
+        <a href="/">Index</a> &nbsp;·&nbsp;
+        <a href="/method/">How We Choose</a> &nbsp;·&nbsp;
         <a href="/sitemap.xml">Sitemap</a>
       </div>
     </div>
@@ -664,32 +631,28 @@ def footer_html() -> str:
 
 def render_card(entry: dict, cat_map: dict) -> str:
     cat = cat_map[entry["category"]]
+    search_blob = (
+        f"{entry['name']} {entry['maker']} {entry['location']} "
+        f"{entry['subkind']} {entry['how_its_made']}"
+    ).lower()
     return f"""
-    <article class="entry-card" data-cat="{esc(entry['category'])}" data-search="{esc((entry['name'] + ' ' + entry['maker'] + ' ' + entry['location'] + ' ' + entry['constraint'] + ' ' + entry['upgrade_from']).lower())}">
+    <article class="entry-card" data-cat="{esc(entry['category'])}" data-search="{esc(search_blob)}">
       <div class="entry-meta-top">
         <span class="entry-num">No. {esc(entry['id'])} · <a href="/categories/{esc(cat['slug'])}/">{esc(cat['short'])}</a></span>
-        <span class="entry-verdict">{esc(entry['verdict'])}</span>
+        <span class="entry-subkind">{esc(entry['subkind'])}</span>
       </div>
       <h2 class="entry-title"><a href="/entries/{esc(entry['slug'])}/">{esc(entry['name'])}</a></h2>
       <div class="entry-maker"><strong>{esc(entry['maker'])}</strong> · {esc(entry['location'])} · <span>{esc(entry['scale'])}</span></div>
-      <div class="constraint-box">
-        <span class="constraint-label">Uncompromising Constraint (Back of the Drawer)</span>
-        {esc(entry['constraint'])}
+      <div class="craft-box">
+        <span class="craft-label">How It’s Made</span>
+        {esc(entry['how_its_made'])}
       </div>
       <p class="entry-why">{esc(entry['why'])}</p>
-      <div class="upgrade-bar">
-        <span class="upgrade-tag">Upgrade Graph:</span>
-        <span class="up-step">{esc(entry['upgrade_from'])}</span>
-        <span class="up-arrow">→</span>
-        <span class="up-step">{esc(entry['upgrade_mid'])}</span>
-        <span class="up-arrow">→</span>
-        <span class="up-final">{esc(entry['upgrade_to'])}</span>
-      </div>
       <div class="entry-footer">
-        <span>{esc(entry['encounter'])} · Est. {esc(entry['year_founded'])}</span>
+        <span>{esc(entry['encounter'])} · {esc(entry['founded'])}</span>
         <div class="entry-links">
-          <a href="/entries/{esc(entry['slug'])}/">Craft Anatomy</a>
-          <a class="direct-link" href="{esc(entry['url'])}" target="_blank" rel="noopener">Visit Workshop ↗</a>
+          <a href="/entries/{esc(entry['slug'])}/">Read notes</a>
+          <a class="direct-link" href="{esc(entry['url'])}" target="_blank" rel="noopener">Website ↗</a>
         </div>
       </div>
     </article>
@@ -697,12 +660,12 @@ def render_card(entry: dict, cat_map: dict) -> str:
 
 
 def build_badge_svg() -> str:
-    return """<svg xmlns="http://www.w3.org/2000/svg" width="240" height="76" viewBox="0 0 240 76" role="img" aria-label="Summa Cura Reference Standard">
+    return """<svg xmlns="http://www.w3.org/2000/svg" width="240" height="76" viewBox="0 0 240 76" role="img" aria-label="Selected by Summa Cura">
   <rect x="1.5" y="1.5" width="237" height="73" rx="2" fill="#FAF8F3" stroke="#967D44" stroke-width="1.5"/>
   <rect x="5.5" y="5.5" width="229" height="65" rx="1" fill="none" stroke="#DCD4C4" stroke-width="1"/>
-  <text x="120" y="25" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="9.5" letter-spacing="2.6" fill="#2D4034">REFERENCE STANDARD</text>
+  <text x="120" y="25" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="9.5" letter-spacing="2.6" fill="#2D4034">SELECTED BY</text>
   <text x="120" y="46" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="bold" letter-spacing="4.2" fill="#1E1B17">SUMMA CURA</text>
-  <text x="120" y="61" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="8" letter-spacing="1.4" fill="#5D554A">NON-PAY-TO-PLAY · SUMMACURA.COM</text>
+  <text x="120" y="61" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="8.5" letter-spacing="1.8" fill="#5D554A">SUMMACURA.COM</text>
 </svg>
 """
 
@@ -731,14 +694,17 @@ def build_home(data: dict, cat_map: dict) -> str:
     rows_html = []
     for e in entries:
         cat = cat_map[e["category"]]
+        search_blob = (
+            f"{e['name']} {e['maker']} {e['location']} "
+            f"{e['subkind']} {e['how_its_made']}"
+        ).lower()
         rows_html.append(f"""
-        <tr data-cat="{esc(e['category'])}" data-search="{esc((e['name'] + ' ' + e['maker'] + ' ' + e['location'] + ' ' + e['constraint']).lower())}">
+        <tr data-cat="{esc(e['category'])}" data-search="{esc(search_blob)}">
           <td><span class="entry-num">{esc(e['id'])}</span></td>
           <td><strong><a href="/entries/{esc(e['slug'])}/">{esc(e['name'])}</a></strong><br><span style="color:var(--ink-muted);font-size:0.8rem;">{esc(e['maker'])} · {esc(e['location'])}</span></td>
           <td><a href="/categories/{esc(cat['slug'])}/">{esc(cat['short'])}</a></td>
-          <td>{esc(e['constraint'])}</td>
-          <td style="white-space:nowrap;"><span class="up-step">{esc(e['upgrade_from'])}</span> <span class="up-arrow">→</span> <span class="up-final">{esc(e['upgrade_to'])}</span></td>
-          <td style="white-space:nowrap;"><a class="direct-link" href="{esc(e['url'])}" target="_blank" rel="noopener">Direct ↗</a></td>
+          <td>{esc(e['how_its_made'])}</td>
+          <td style="white-space:nowrap;"><a class="direct-link" href="{esc(e['url'])}" target="_blank" rel="noopener">Website ↗</a></td>
         </tr>""")
 
     cat_cards = "".join(
@@ -750,7 +716,7 @@ def build_home(data: dict, cat_map: dict) -> str:
     json_ld = {
         "@context": "https://schema.org",
         "@type": "ItemList",
-        "name": "SUMMA CURA — Global Reference Standards in Craft",
+        "name": "SUMMA CURA — Independent Guide to Things Made Properly",
         "url": f"{SITE_URL}/",
         "numberOfItems": len(entries),
         "itemListElement": [
@@ -766,8 +732,8 @@ def build_home(data: dict, cat_map: dict) -> str:
 
     return (
         head_html(
-            "SUMMA CURA — Objects, Provisions & Works Made With the Highest Care",
-            "The non-pay-to-play index of uncompromisingly crafted objects, single-ingredient provisions, workshops, books, and recorded music—ranked by where experienced practitioners stop upgrading.",
+            "SUMMA CURA — Everyday Objects, Food, Books & Music Made With the Highest Care",
+            "An independent guide to everyday objects, single-estate food, books, and recorded music made without shortcuts—no ads, no affiliate links, no paid placements.",
             "/",
             json_ld,
         )
@@ -776,15 +742,16 @@ def build_home(data: dict, cat_map: dict) -> str:
   <header class="masthead">
     <div class="wrap">
       <a href="/" class="brand-mark">SUMMA CURA</a>
-      <div class="brand-latin">Latin: “With the Highest Care” — down to the unseen back of the drawer.</div>
+      <div class="brand-latin">Latin: “With the highest care.”</div>
       <p class="brand-deck">
-        Star ratings reward cheap convenience; affiliate lists reward commission margins.
-        <strong>Summa Cura</strong> maps the terminal works across objects, provisions, books, and recorded music—what obsessed practitioners upgrade <em>to</em>, and never upgrade away from.
+        An independent index of everyday objects, food, books, and recorded music made without shortcuts—by workshops, orchards, and publishers still doing the slow parts right.
       </p>
       <div class="independence-strip">
-        <span>✓ Zero Affiliate Links</span>
-        <span>✓ No Paid Placements or Applications</span>
-        <span>✓ Verified Liveness &amp; Ownership</span>
+        <span>No Ads</span>
+        <span>·</span>
+        <span>No Affiliate Links</span>
+        <span>·</span>
+        <span>No Paid Placements</span>
       </div>
     </div>
   </header>
@@ -795,10 +762,10 @@ def build_home(data: dict, cat_map: dict) -> str:
         {"".join(pills)}
       </div>
       <div class="toolbar-row">
-        <input type="search" id="searchBox" class="search-input" placeholder="Filter by maker, material, place, or what it replaces…">
+        <input type="search" id="searchBox" class="search-input" placeholder="Search by maker, place, or material…">
         <div class="view-toggle" role="group" aria-label="Display mode">
-          <button class="view-btn active" data-view="cards">Editorial Cards</button>
-          <button class="view-btn" data-view="sheet">Compact Sheet</button>
+          <button class="view-btn active" data-view="cards">Cards</button>
+          <button class="view-btn" data-view="sheet">Table</button>
         </div>
       </div>
     </section>
@@ -813,10 +780,9 @@ def build_home(data: dict, cat_map: dict) -> str:
           <tr>
             <th>No.</th>
             <th>Work &amp; Maker</th>
-            <th>Discipline</th>
-            <th>Uncompromising Constraint</th>
-            <th>Upgrade Terminal</th>
-            <th>Source</th>
+            <th>Category</th>
+            <th>How It’s Made</th>
+            <th>Link</th>
           </tr>
         </thead>
         <tbody id="sheetBody">
@@ -826,15 +792,15 @@ def build_home(data: dict, cat_map: dict) -> str:
     </section>
 
     <section id="categories" class="section-head">
-      <h2 class="section-title">Browse by Craft Discipline</h2>
-      <p class="section-sub">Dedicated category benchmarks and private-equity / enshittification watchlists.</p>
+      <h2 class="section-title">Browse by Category</h2>
+      <p class="section-sub">Eight areas of everyday craft, from single-estate food to tools, clothing, print, and recorded music.</p>
     </section>
     <div class="cat-cards">
       {cat_cards}
     </div>
 
-    <section class="archive-box" aria-label="Past Masters Archive">
-      <span class="archive-badge">Liveness Watchdog · Hall of Past Masters</span>
+    <section class="archive-box" aria-label="Closed Workshops Archive">
+      <span class="archive-badge">Archive · Closed Workshops</span>
       <h3>{esc(past['name'])} — {esc(past['maker'])} ({esc(past['years'])})</h3>
       <p>{esc(past['note'])}</p>
     </section>
@@ -898,7 +864,7 @@ def build_category_page(cat: dict, entries: list[dict], cat_map: dict) -> str:
     json_ld = {
         "@context": "https://schema.org",
         "@type": "ItemList",
-        "name": f"Best {cat['name']} — SUMMA CURA",
+        "name": f"{cat['name']} — SUMMA CURA",
         "url": f"{SITE_URL}{path}",
         "numberOfItems": len(cat_entries),
         "itemListElement": [
@@ -908,7 +874,7 @@ def build_category_page(cat: dict, entries: list[dict], cat_map: dict) -> str:
     }
     return (
         head_html(
-            f"{cat['name']} — Reference Craft Standards | SUMMA CURA",
+            f"{cat['name']} | SUMMA CURA",
             cat["description"],
             path,
             json_ld,
@@ -916,11 +882,11 @@ def build_category_page(cat: dict, entries: list[dict], cat_map: dict) -> str:
         + f"""<body>
   {nav_html()}
   <main class="wrap" style="padding-top:38px;">
-    <div class="breadcrumb"><a href="/">SUMMA CURA</a> &nbsp;/&nbsp; Discipline</div>
+    <div class="breadcrumb"><a href="/">SUMMA CURA</a> &nbsp;/&nbsp; Categories</div>
     <h1 style="font-family:var(--serif);font-size:clamp(2rem,4vw,2.8rem);line-height:1.15;">{esc(cat['name'])}</h1>
     <p style="max-width:720px;color:var(--ink-muted);margin-top:8px;font-size:1rem;">{esc(cat['description'])}</p>
     <div class="avoid-callout">
-      <strong>Slop &amp; Enshittification Watch</strong>
+      <strong>What to Watch Out For</strong>
       {esc(cat['avoid_note'])}
     </div>
     <section class="entries-grid" style="padding-top:8px;">
@@ -939,13 +905,13 @@ def build_entry_page(entry: dict, cat_map: dict) -> str:
     path = f"/entries/{entry['slug']}/"
     embed_snippet = (
         f'<a href="{SITE_URL}{path}" rel="noopener">'
-        f'<img src="{SITE_URL}/badge.svg" alt="Summa Cura Reference Standard — {esc(entry["maker"])}" width="240" height="76">'
+        f'<img src="{SITE_URL}/badge.svg" alt="Selected by Summa Cura — {esc(entry["maker"])}" width="240" height="76">'
         f"</a>"
     )
     return (
         head_html(
             f"{entry['name']} by {entry['maker']} | SUMMA CURA",
-            entry["constraint"],
+            entry["how_its_made"],
             path,
         )
         + f"""<body>
@@ -955,30 +921,28 @@ def build_entry_page(entry: dict, cat_map: dict) -> str:
       <a href="/">SUMMA CURA</a> &nbsp;/&nbsp;
       <a href="/categories/{esc(cat['slug'])}/">{esc(cat['short'])}</a> &nbsp;/&nbsp; No. {esc(entry['id'])}
     </div>
-    <span class="entry-verdict" style="display:inline-block;margin-bottom:12px;">{esc(entry['verdict'])}</span>
+    <span class="entry-subkind" style="display:inline-block;margin-bottom:12px;">{esc(entry['subkind'])}</span>
     <h1>{esc(entry['name'])}</h1>
     <p style="color:var(--ink-muted);font-size:1.05rem;"><strong>{esc(entry['maker'])}</strong> · {esc(entry['location'])}</p>
 
     <dl class="spec-dl">
-      <dt>Workshop Scale</dt>
-      <dd>{esc(entry['scale'])} (Est. {esc(entry['year_founded'])})</dd>
-      <dt>Hard Constraint</dt>
-      <dd>{esc(entry['constraint'])}</dd>
-      <dt>Upgrade Graph</dt>
-      <dd><span class="up-step">{esc(entry['upgrade_from'])}</span> → <span class="up-step">{esc(entry['upgrade_mid'])}</span> → <strong style="color:var(--forest);">{esc(entry['upgrade_to'])}</strong></dd>
-      <dt>How to Experience</dt>
+      <dt>Workshop &amp; Scale</dt>
+      <dd>{esc(entry['scale'])} ({esc(entry['founded'])})</dd>
+      <dt>How It’s Made</dt>
+      <dd>{esc(entry['how_its_made'])}</dd>
+      <dt>Where to Find It</dt>
       <dd>{esc(entry['encounter'])}</dd>
-      <dt>Direct Link</dt>
-      <dd><a class="direct-link" href="{esc(entry['url'])}" target="_blank" rel="noopener">{esc(entry['url'])} ↗</a> <span style="color:var(--ink-soft);font-size:0.8rem;">(0% affiliate)</span></dd>
+      <dt>Website</dt>
+      <dd><a class="direct-link" href="{esc(entry['url'])}" target="_blank" rel="noopener">{esc(entry['url'])} ↗</a></dd>
     </dl>
 
-    <h2>Why It Holds the Standard</h2>
+    <h2>Why It’s Here</h2>
     <p>{esc(entry['why'])}</p>
 
-    <h2>Official Workshop Medallion</h2>
-    <p>Listed makers may display the non-pay-to-play <strong>Summa Cura</strong> medallion without fee or license obligation. Usage never alters standing.</p>
+    <h2>Selected by Summa Cura</h2>
+    <p>Listed makers are welcome to display this badge on their site at no cost.</p>
     <div class="embed-box">
-      <img src="/badge.svg" alt="Summa Cura Medallion" width="220" height="70">
+      <img src="/badge.svg" alt="Selected by Summa Cura" width="220" height="70">
       <pre class="embed-code">{esc(embed_snippet)}</pre>
     </div>
   </main>
@@ -992,49 +956,42 @@ def build_entry_page(entry: dict, cat_map: dict) -> str:
 def build_method_page() -> str:
     return (
         head_html(
-            "Methodology & Charter | SUMMA CURA",
-            "How Summa Cura identifies terminal best-in-class craft using pairwise practitioner upgrade graphs, unseen-detail constraints, and strict non-pay-to-play rules.",
+            "How We Choose | SUMMA CURA",
+            "How Summa Cura selects everyday objects, food, books, and recorded music made without shortcuts—with no ads, affiliate links, or paid placements.",
             "/method/",
         )
         + f"""<body>
   {nav_html("method")}
   <main class="prose-wrap prose">
-    <div class="breadcrumb"><a href="/">SUMMA CURA</a> &nbsp;/&nbsp; Methodology &amp; Charter</div>
-    <h1>How We Identify Work Made <em>Summa Cura</em></h1>
+    <div class="breadcrumb"><a href="/">SUMMA CURA</a> &nbsp;/&nbsp; How We Choose</div>
+    <h1>How We Choose</h1>
     <p>
-      Standard product reviews are structurally broken. On mass marketplaces, a €15 disposable nonstick pan, a €22 paper-bleeding notebook, and a €4 jar of palm-oil hazelnut spread all carry <strong>4.7 to 4.8 stars</strong> across tens of thousands of reviews—because first-time buyers rate them in isolation before experiencing what lies beyond them. Meanwhile, commercial review sites optimize for forty-dollar affiliate conversion.
+      Online product ratings flatten almost everything. On large marketplaces, a disposable nonstick pan, a notebook whose paper bleeds through, and a jar of palm-oil hazelnut spread all sit around <strong>4.7 stars</strong> across thousands of reviews—mostly written the week the box arrived. Meanwhile, commercial review sites naturally gravitate toward products that pay high affiliate commissions on major retailers.
+    </p>
+    <p>
+      <strong>Summa Cura</strong> exists to catalog the opposite: things made with unusual care, by people who refuse to cut the slow or expensive parts of the work.
     </p>
 
-    <h2>1. The Directed Upgrade Graph</h2>
+    <h2>1. What Experienced People Keep Using</h2>
     <p>
-      Whenever an experienced practitioner has actually owned, used, or tasted <em>both</em> Product A and Product B, they leave a directed transition in the public record—across specialist forums, blind tastings (such as <em>Gambero Rosso</em>), luthier and watchmaker teardowns, and craft journals:
+      We look for the makers, tools, food, books, and records that obsessive cooks, bakers, watchmakers, tailors, and musicians eventually land on and stay with for years. Many of them are small family workshops, estates, or independent presses that don’t buy ads, don’t sell on Amazon, and don’t hire PR agencies.
     </p>
+
+    <h2>2. Concrete Materials and Process</h2>
+    <p>
+      A famous founding date on a label means very little once a brand changes hands and quietly cheapens how things are made. Every entry here is chosen for verifiable material and construction choices: single-ingredient orchard harvests, solid metal and repairable joinery, sewn bindings that open flat, in-house mechanical watch movements, or records cut straight from the original master tapes.
+    </p>
+
+    <h2>3. Why It Matters</h2>
+    <p>
+      Using well-made things every day—the pan you cook eggs in, the butter on the table, the notebook on your desk, the record spinning in the evening—quietly raises the bar for what you notice and care about in your own work. If a maker closed tomorrow and another supplier could replace them without anyone noticing, they don’t belong here.
+    </p>
+
+    <h2>4. Independence</h2>
     <ul>
-      <li><code>Moleskine</code> → <code>Leuchtturm1917</code> → <strong>Midori MD Paper</strong></li>
-      <li><code>PTFE Nonstick / Hybrid Pans</code> → <code>Matfer</code> → <strong>Darto One-Piece Carbon Steel</strong></li>
-      <li><code>Palm-Oil Spreads</code> → <code>Venchi / Novi</code> → <strong>Papa dei Boschi 100% Piemonte IGP</strong></li>
-      <li><code>Cemented Footwear / Outsourced Heritage Labels</code> → <strong>Crockett &amp; Jones / Dehen 1920</strong></li>
-    </ul>
-    <p>
-      Fitting a Bradley-Terry model over verified dual-experience transitions exposes mass-market hype immediately (high volume, >90% outbound defection to serious craft) and isolates <strong>Terminal Sinks</strong>: the works people land on and never upgrade away from. Time-slicing recent transitions also acts as an automatic radar when private equity acquires a heritage name and quietly hollows out its materials.
-    </p>
-
-    <h2>2. No Plywood on the Back of the Drawer</h2>
-    <p>
-      Every listed maker must pass a structural constraint check: what expensive, slow, or unscalable step do they refuse to optimize away, even where casual buyers will never look? Wide-spaced 100-year hazelnut trees; exposed Smyth-sewn mull spines; in-house escapements; all-analog tape-to-lacquer mastering; 1960 backwards compatibility.
-    </p>
-
-    <h2>3. On Surrounding Yourself With Craft</h2>
-    <p>
-      Surrounding yourself with uncompromisingly made things—the cup you drink coffee from, the pan you cook eggs in, the bread on the table, the book in your hand—quietly recalibrates what you tolerate in your own work. Moving slow and compounding beats moving fast and making disposable slop. If a workshop closed tomorrow and another supplier could step in seamlessly without anything specific vanishing from the world, it does not belong here.
-    </p>
-
-    <h2>4. Ironclad Independence Rules</h2>
-    <ul>
-      <li><strong>No paid placements or sponsorships:</strong> Inclusion cannot be bought at any price.</li>
-      <li><strong>Zero affiliate links:</strong> Every outbound link points straight to the workshop or primary purveyor without tracking parameters or commission cuts.</li>
-      <li><strong>No applications or entry fees:</strong> Workshops cannot self-nominate or pay for evaluation.</li>
-      <li><strong>Continuous liveness verification:</strong> Small workshops change when their human makers change; closed legends move to our <em>Hall of Past Masters</em> rather than rotting as dead recommendations.</li>
+      <li><strong>No affiliate links:</strong> Every outbound link goes straight to the maker, without referral tags or commission cuts.</li>
+      <li><strong>No paid placements or fees:</strong> Inclusion cannot be bought, and makers cannot pay to be reviewed or featured.</li>
+      <li><strong>Kept up to date:</strong> Workshops change when owners retire or sell to private equity. When a maker closes or cuts corners, we update the index rather than leaving stale recommendations online.</li>
     </ul>
   </main>
   {footer_html()}
@@ -1048,9 +1005,12 @@ def main() -> None:
     data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
     cat_map = {c["slug"]: c for c in data["categories"]}
 
-    if DIST.exists():
-        shutil.rmtree(DIST)
-    DIST.mkdir(parents=True)
+    DIST.mkdir(parents=True, exist_ok=True)
+    for child in DIST.iterdir():
+        if child.is_dir():
+            shutil.rmtree(child)
+        else:
+            child.unlink()
 
     # Core pages
     (DIST / "index.html").write_text(build_home(data, cat_map), encoding="utf-8")
@@ -1080,7 +1040,7 @@ def main() -> None:
     (DIST / "favicon.svg").write_text(build_favicon_svg(), encoding="utf-8")
     (DIST / "404.html").write_text(
         head_html("Page Not Found | SUMMA CURA", "Page not found.", "/404.html")
-        + f'<body>{nav_html()}<main class="prose-wrap prose"><h1>404 — Page Not Found</h1><p><a href="/">Return to the Summa Cura Canon →</a></p></main>{footer_html()}</body></html>',
+        + f'<body>{nav_html()}<main class="prose-wrap prose"><h1>404 — Page Not Found</h1><p><a href="/">Return to the Summa Cura Index →</a></p></main>{footer_html()}</body></html>',
         encoding="utf-8",
     )
     (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n", encoding="utf-8")

@@ -10,6 +10,20 @@ ROOT = Path(__file__).resolve().parent
 DATA = json.loads((ROOT / "data" / "canon.json").read_text(encoding="utf-8"))
 DIST = ROOT / "dist"
 
+BANNED_TERMS = (
+    "SummaCura",
+    "Upgrade Graph",
+    "Upgrade Terminal",
+    "MMXXVI",
+    "Back of the Drawer",
+    "back of the drawer",
+    "Bradley-Terry",
+    "Enshittification",
+    "enshittification",
+    "Non-Pay-to-Play",
+    "NON-PAY-TO-PLAY",
+)
+
 
 def main() -> None:
     errors = []
@@ -44,10 +58,12 @@ def main() -> None:
         p = DIST / "entries" / e["slug"] / "index.html"
         if not p.exists():
             errors.append(f"Missing entry page: {p}")
-        else:
-            txt = p.read_text(encoding="utf-8")
-            if "SummaCura" in txt:
-                errors.append(f"CamelCase 'SummaCura' found in {p}; always use spaced 'SUMMA CURA'")
+
+    for html_or_svg in list(DIST.rglob("*.html")) + list(DIST.rglob("*.svg")):
+        txt = html_or_svg.read_text(encoding="utf-8")
+        for term in BANNED_TERMS:
+            if term in txt:
+                errors.append(f"Banned term '{term}' found in {html_or_svg}")
 
     # Validate XML files
     for xml_file in (DIST / "sitemap.xml", DIST / "badge.svg", DIST / "favicon.svg"):
@@ -61,7 +77,10 @@ def main() -> None:
             print("ERROR:", err, file=sys.stderr)
         sys.exit(1)
 
-    print(f"OK — verified {len(DATA['entries'])} entries, {len(DATA['categories'])} categories, XML/SVG, and zero affiliate params.")
+    print(
+        f"OK — verified {len(DATA['entries'])} entries, "
+        f"{len(DATA['categories'])} categories, XML/SVG, clean copy, and zero affiliate params."
+    )
 
 
 if __name__ == "__main__":
