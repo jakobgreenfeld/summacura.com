@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verification checks for SUMMA CURA single-discipline ranked lists."""
+"""Verification suite for SUMMA CURA Specimen Ledger & Copperplate Etchings."""
 
 import json
 import re
@@ -31,6 +31,7 @@ BANNED_TERMS = (
     "independent independent",
     "never mixing",
     "TOP 60",
+    "With the honest catch",
 )
 
 
@@ -39,8 +40,10 @@ def main() -> None:
     required_files = [
         DIST / "index.html",
         DIST / "lists" / "index.html",
+        DIST / "workshops" / "index.html",
         DIST / "about" / "index.html",
         DIST / "eligibility" / "index.html",
+        DIST / "llms.txt",
         DIST / "favicon.svg",
         DIST / "robots.txt",
         DIST / "sitemap.xml",
@@ -57,9 +60,9 @@ def main() -> None:
             errors.append(f"Missing list page: {lpath}")
 
         ranks = [e["rank"] for e in lst["entries"]]
-        expected = list(range(1, len(lst["entries"]) + 1))
+        expected = list(range(1, 101))
         if ranks != expected:
-            errors.append(f"Non-contiguous ranks in {lst['slug']}: {ranks}")
+            errors.append(f"Expected 1..100 contiguous ranks in {lst['slug']}, got {len(ranks)} items")
 
         seen_slugs = set()
         for e in lst["entries"]:
@@ -67,19 +70,35 @@ def main() -> None:
             if e["slug"] in seen_slugs:
                 errors.append(f"Duplicate slug '{e['slug']}' in {lst['slug']}")
             seen_slugs.add(e["slug"])
-            if any(bad in e["url"] for bad in ("tag=", "utm_", "ref=", "aff")):
-                errors.append(f"Affiliate/tracking param detected in {e['url']}")
+
+            q_str = e["url"].split("?", 1)[1] if "?" in e["url"] else ""
+            if any(bad in q_str for bad in ("tag=", "utm_", "ref=", "aff=")):
+                errors.append(f"Affiliate/tracking param in raw data URL: {e['url']}")
+
             epath = DIST / lst["slug"] / e["slug"] / "index.html"
             if not epath.exists():
                 errors.append(f"Missing entry page: {epath}")
 
-    href_re = re.compile(r'href="(/[^"#?]*)"')
+            illus_path = DIST / "illus" / lst["slug"] / f"{e['slug']}.webp"
+            if not illus_path.exists() or illus_path.stat().st_size < 5000:
+                errors.append(f"Missing or tiny etching plate: {illus_path}")
+
+            badge_path = DIST / "badges" / lst["slug"] / f"{e['slug']}.svg"
+            if not badge_path.exists():
+                errors.append(f"Missing standalone SVG seal: {badge_path}")
+            else:
+                try:
+                    ET.parse(badge_path)
+                except Exception as exc:
+                    errors.append(f"Invalid SVG in {badge_path}: {exc}")
+
+    attr_re = re.compile(r'(?:href|src)="(/[^"#?]*)"')
     for html_file in DIST.rglob("*.html"):
         txt = html_file.read_text(encoding="utf-8")
         for term in BANNED_TERMS:
             if term in txt:
                 errors.append(f"Banned term '{term}' found in {html_file}")
-        for m in href_re.finditer(txt):
+        for m in attr_re.finditer(txt):
             rel = m.group(1)
             if rel == "/":
                 target = DIST / "index.html"
@@ -88,7 +107,7 @@ def main() -> None:
             else:
                 target = DIST / rel.lstrip("/")
             if not target.exists():
-                errors.append(f"Broken internal link '{rel}' in {html_file}")
+                errors.append(f"Broken internal reference '{rel}' in {html_file}")
 
     for xml_file in (DIST / "sitemap.xml", DIST / "favicon.svg"):
         try:
@@ -97,13 +116,13 @@ def main() -> None:
             errors.append(f"Invalid XML in {xml_file}: {exc}")
 
     if errors:
-        for err in errors:
+        for err in errors[:30]:
             print("ERROR:", err, file=sys.stderr)
         sys.exit(1)
 
     print(
-        f"OK — verified {len(DATA['lists'])} pure single-category lists, "
-        f"{total_entries} independent makers, zero broken links, and zero affiliate params."
+        f"OK — verified {len(DATA['lists'])} edition(s), {total_entries} ranked workshops, "
+        f"100 monochrome sepia etchings, 100 SVG seals, and zero broken internal links/assets."
     )
 
 

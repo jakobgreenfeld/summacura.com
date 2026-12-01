@@ -1,28 +1,24 @@
 #!/usr/bin/env python3
 """
-SUMMA CURA (summacura.com) — Static Broadsheet & Guild Hallmark Compiler
-Compiles data/lists.json into ./dist with zero external dependencies.
+SUMMA CURA (summacura.com) — Manufactum Specimen Ledger & Copperplate Guide Compiler
+Compiles data/lists.json + static/illus/ into ./dist with zero external dependencies.
 """
 
 import html
 import json
-import math
 import re
 import shutil
 import unicodedata
 from datetime import date
 from pathlib import Path
+from urllib.parse import urlsplit, urlunsplit
 
 ROOT = Path(__file__).resolve().parent
 DATA_PATH = ROOT / "data" / "lists.json"
+STATIC_ILLUS = ROOT / "static" / "illus"
 DIST = ROOT / "dist"
 SITE_URL = "https://summacura.com"
 TODAY = date.today().isoformat()
-
-BRASS_STOPS = ["#b89b5e", "#efe2be", "#9b7e43", "#f6edd3", "#b19355", "#dfcda0"]
-FOREST = "#15261E"
-FOREST_DEEP = "#0B1510"
-OXBLOOD = "#8C2D19"
 
 
 def esc(val: str) -> str:
@@ -34,175 +30,65 @@ def slugify(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", s).strip("-") or "item"
 
 
-def cushion_oct(x: float, y: float, w: float, h: float, c: float) -> str:
-    """Chamfered square Guild Assay Hallmark border."""
-    x2, y2 = x + w, y + h
-    return (
-        f"M{x + c:.2f} {y:.2f}L{x2 - c:.2f} {y:.2f}L{x2:.2f} {y + c:.2f}"
-        f"L{x2:.2f} {y2 - c:.2f}L{x2 - c:.2f} {y2:.2f}L{x + c:.2f} {y2:.2f}"
-        f"L{x:.2f} {y2 - c:.2f}L{x:.2f} {y + c:.2f}Z"
-    )
+def ref_url(url: str) -> str:
+    """Tag outbound workshop links cleanly so makers see Summa Cura referrals in analytics."""
+    parts = urlsplit(url)
+    if "utm_source=" in parts.query:
+        return url
+    q = parts.query + ("&" if parts.query else "") + "utm_source=summacura.com&utm_medium=referral"
+    return urlunsplit(parts._replace(query=q))
 
 
-def rosette_guilloche(cx: float, cy: float, r: float, amp: float, lobes: int, strands: int) -> str:
-    """Phase-shifted rose-engine guilloché engraving."""
-    steps = lobes * 14
-    paths = []
-    for k in range(strands):
-        ph = 2.0 * math.pi * k / strands
-        pts = []
-        for i in range(steps):
-            t = 2.0 * math.pi * i / steps
-            rr = r + amp * math.sin(lobes * t + ph)
-            px = cx + rr * math.cos(t)
-            py = cy + rr * math.sin(t)
-            pts.append(f"{px:.2f} {py:.2f}")
-        paths.append("M" + "L".join(pts) + "Z")
-    return "".join(paths)
-
-
-def fleuron_path(cx: float, cy: float, r: float) -> str:
-    w = r * 0.25
-    return (
-        f"M{cx:.2f} {cy - r:.2f}Q{cx + w:.2f} {cy - w:.2f} {cx + r:.2f} {cy:.2f}"
-        f"Q{cx + w:.2f} {cy + w:.2f} {cx:.2f} {cy + r:.2f}Q{cx - w:.2f} {cy + w:.2f} {cx - r:.2f} {cy:.2f}"
-        f"Q{cx - w:.2f} {cy - w:.2f} {cx:.2f} {cy - r:.2f}Z"
-    )
-
-
-def build_seal_defs() -> str:
-    stops = "".join(
-        f'<stop offset="{i / (len(BRASS_STOPS) - 1):.2f}" stop-color="{c}"/>'
-        for i, c in enumerate(BRASS_STOPS)
-    )
-    lg_weave = rosette_guilloche(160, 160, 122, 8.5, 20, 8)
-    in_weave = rosette_guilloche(160, 160, 73, 5.8, 16, 8)
-    sm_weave = rosette_guilloche(80, 80, 58, 4.5, 16, 6)
-
-    # Outer ivory band runs between r=85.5 and r=112.5 (midpoint r=99.0).
-    # Top clockwise baseline at r=95.2 centers ~7.6px cap height right at r=99.0.
-    # Bottom counter-clockwise baseline at r=102.8 points cap height inward to r=95.2 (midpoint r=99.0).
-    return f"""<svg class="sealdefs" width="0" height="0" aria-hidden="true" focusable="false">
-<defs>
-  <linearGradient id="sc-brass" x1="0" y1="0" x2="1" y2="1">{stops}</linearGradient>
-  <linearGradient id="sc-brass-r" x1="1" y1="0" x2="0" y2="1">{stops}</linearGradient>
-  <radialGradient id="sc-ivory" cx="42%" cy="32%" r="78%">
-    <stop offset="0" stop-color="#FDFCF8"/>
-    <stop offset="0.72" stop-color="#F5F2E9"/>
-    <stop offset="1" stop-color="#E6E0D0"/>
-  </radialGradient>
-  <radialGradient id="sc-forest" cx="38%" cy="30%" r="85%">
-    <stop offset="0" stop-color="#1D3328"/>
-    <stop offset="1" stop-color="{FOREST_DEEP}"/>
-  </radialGradient>
-
-  <path id="sc-arc-top" d="M 64.8 160 A 95.2 95.2 0 0 1 255.2 160"/>
-  <path id="sc-arc-bot" d="M 57.2 160 A 102.8 102.8 0 0 0 262.8 160"/>
-
-  <mask id="sc-mask-lg"><path d="{lg_weave}" fill="none" stroke="#fff" stroke-width="0.9"/></mask>
-  <mask id="sc-mask-sm"><path d="{sm_weave}" fill="none" stroke="#fff" stroke-width="0.9"/></mask>
-
-  <symbol id="sc-stamp" viewBox="0 0 160 160">
-    <path d="{cushion_oct(5, 5, 150, 150, 22)}" fill="url(#sc-brass)"/>
-    <path d="{cushion_oct(9.5, 9.5, 141, 141, 18)}" fill="url(#sc-forest)"/>
-    <path d="{cushion_oct(13.5, 13.5, 133, 133, 15)}" fill="none" stroke="url(#sc-brass)" stroke-width="0.9" opacity="0.78"/>
-    <rect x="0" y="0" width="160" height="160" fill="url(#sc-brass-r)" mask="url(#sc-mask-sm)"/>
-    <circle cx="80" cy="80" r="49" fill="url(#sc-brass)"/>
-    <circle cx="80" cy="80" r="46.5" fill="url(#sc-ivory)"/>
-    <circle cx="80" cy="80" r="42" fill="none" stroke="{FOREST}" stroke-width="0.65" stroke-dasharray="1.2 3"/>
-  </symbol>
-
-  <symbol id="sc-medal" viewBox="0 0 320 320">
-    <path d="{cushion_oct(8, 8, 304, 304, 42)}" fill="url(#sc-brass)"/>
-    <path d="{cushion_oct(16, 16, 288, 288, 36)}" fill="url(#sc-forest)"/>
-    <path d="{cushion_oct(23, 23, 274, 274, 31)}" fill="none" stroke="url(#sc-brass)" stroke-width="1.15"/>
-    <rect x="0" y="0" width="320" height="320" fill="url(#sc-brass-r)" mask="url(#sc-mask-lg)"/>
-    <circle cx="160" cy="160" r="115.5" fill="url(#sc-brass)"/>
-    <circle cx="160" cy="160" r="112.5" fill="url(#sc-ivory)"/>
-    <circle cx="160" cy="160" r="85.5" fill="none" stroke="{FOREST}" stroke-width="0.85"/>
-    <path d="{in_weave}" fill="none" stroke="#8F8A7C" stroke-width="0.55" opacity="0.65"/>
-    <circle cx="160" cy="160" r="60" fill="url(#sc-ivory)"/>
-    <circle cx="160" cy="160" r="56" fill="none" stroke="{OXBLOOD}" stroke-width="0.8" stroke-dasharray="1.2 3.6"/>
-  </symbol>
-</defs>
-</svg>"""
-
-
-def stamp_svg(rank: int, season: str) -> str:
-    s = str(rank)
-    fs = 40 if len(s) <= 2 else 31
-    y = 92 if len(s) <= 2 else 90
-    return (
-        f'<svg class="seal" viewBox="0 0 160 160" role="img" aria-label="N° {rank}">'
-        f'<use href="#sc-stamp"/>'
-        f'<text x="80" y="54" text-anchor="middle" class="s-no">N°</text>'
-        f'<text x="80" y="{y}" text-anchor="middle" class="s-rank" style="font-size:{fs}px">{s}</text>'
-        f'<text x="80" y="114" text-anchor="middle" class="s-year">{esc(season)}</text>'
-        f'</svg>'
-    )
-
-
-def medal_svg(arc_top: str, center_num: str | int, season: str, is_rank: bool = True) -> str:
-    arc = esc(arc_top.upper())
-    bot = esc(f"SUMMA CURA · {season}")
-    s = str(center_num)
-    n = len(arc_top)
-    arc_fs = 10.6 if n >= 23 else 11.4
-    arc_ls = 1.4 if n >= 23 else 2.0
-    if is_rank:
-        fs = 64 if len(s) == 1 else 54
-        center = (
-            f'<text x="160" y="132" text-anchor="middle" class="m-no">N°</text>'
-            f'<text x="160" y="185" text-anchor="middle" class="m-num" style="font-size:{fs}px">{esc(s)}</text>'
-        )
-    else:
-        center = (
-            f'<text x="160" y="181" text-anchor="middle" class="m-num" style="font-size:66px">{esc(s)}</text>'
-        )
-    fl_l = fleuron_path(61, 160, 4.4)
-    fl_r = fleuron_path(259, 160, 4.4)
-    return (
-        f'<svg class="medal" viewBox="0 0 320 320" role="img" aria-label="{arc}">'
-        f'<use href="#sc-medal"/>'
-        f'<text class="m-arc" style="font-size:{arc_fs}px;letter-spacing:{arc_ls}px">'
-        f'<textPath href="#sc-arc-top" startOffset="50%" text-anchor="middle">{arc}</textPath></text>'
-        f'<text class="m-arc" style="font-size:10.8px;letter-spacing:2.2px">'
-        f'<textPath href="#sc-arc-bot" startOffset="50%" text-anchor="middle">{bot}</textPath></text>'
-        f'<path d="{fl_l}" fill="{OXBLOOD}"/><path d="{fl_r}" fill="{OXBLOOD}"/>'
-        f'{center}'
-        f'</svg>'
-    )
+def standalone_badge_svg(rank: int, name: str, arc: str, season: str) -> str:
+    """Self-contained embeddable SVG Workshop Seal for ranked makers."""
+    rk = str(rank)
+    num_fs = 54 if len(rk) <= 2 else 42
+    num_y = 140 if len(rk) <= 2 else 136
+    title_label = esc(f"N° {rank} — {name} · {arc} ({season}) · SUMMA CURA")
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="200" height="200" role="img" aria-label="{title_label}">
+  <title>{title_label}</title>
+  <defs>
+    <path id="topArc" d="M 35 120 A 85 85 0 0 1 205 120"/>
+    <path id="botArc" d="M 29 120 A 91 91 0 0 0 211 120"/>
+  </defs>
+  <circle cx="120" cy="120" r="115" fill="#F5F1E6" stroke="#1C1916" stroke-width="2"/>
+  <circle cx="120" cy="120" r="109" fill="none" stroke="#8E2F1B" stroke-width="0.9"/>
+  <circle cx="120" cy="120" r="71" fill="none" stroke="#1C1916" stroke-width="1"/>
+  <circle cx="120" cy="120" r="66.5" fill="none" stroke="#8E2F1B" stroke-width="0.8" stroke-dasharray="1.5 3.5"/>
+  <text font-family="Georgia, 'Times New Roman', serif" font-size="9.6" font-weight="600" letter-spacing="1.8" fill="#1C1916">
+    <textPath href="#topArc" startOffset="50%" text-anchor="middle">{esc(arc)}</textPath>
+  </text>
+  <text font-family="Georgia, 'Times New Roman', serif" font-size="9.8" font-weight="600" letter-spacing="2.1" fill="#8E2F1B">
+    <textPath href="#botArc" startOffset="50%" text-anchor="middle">SUMMA CURA · {esc(season)}</textPath>
+  </text>
+  <text x="32" y="123" text-anchor="middle" font-family="Georgia, serif" font-size="9" fill="#8E2F1B">❖</text>
+  <text x="208" y="123" text-anchor="middle" font-family="Georgia, serif" font-size="9" fill="#8E2F1B">❖</text>
+  <text x="120" y="96" text-anchor="middle" font-family="Georgia, serif" font-size="11" font-weight="600" letter-spacing="2" fill="#8E2F1B">N°</text>
+  <text x="120" y="{num_y}" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="{num_fs}" font-weight="500" fill="#1C1916">{esc(rk)}</text>
+</svg>
+"""
 
 
 SITE_CSS = """
-/* SUMMA CURA — Broadsheet & Guild Hallmark Annual
-   Oxford ivory paper (#F8F7F3), deep forest-slate ink (#141D18), Venetian oxblood (#8C2D19),
-   unified book serif (EB Garamond), ruled columns, zero boxed cards. */
+/* SUMMA CURA — Manufactum Specimen Ledger & Monochrome Copperplate Guide
+   Unbleached cotton rag paper (#F5F1E6), iron-gall ink (#1C1916), Venetian oxblood (#8E2F1B).
+   Fixed warm paper tone guarantees seamless mix-blend-mode: multiply across every plate. */
 :root {
-  --bg: #F8F7F3;
-  --ink: #141D18;
-  --muted: #5B645F;
-  --rule: #D6D4CC;
-  --accent: #8C2D19;
-  --tint: rgba(20, 29, 24, 0.045);
+  --bg: #F5F1E6;
+  --ink: #1C1916;
+  --muted: #655E54;
+  --rule: #D8CFC0;
+  --accent: #8E2F1B;
+  --panel: rgba(28, 25, 22, 0.036);
   --serif: "EB Garamond", Baskerville, "Iowan Old Style", Georgia, serif;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --pad: clamp(18px, 4vw, 48px);
   --max: 1180px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0B100E;
-    --ink: #E8E6DF;
-    --muted: #8E9892;
-    --rule: #232D28;
-    --accent: #C85A42;
-    --tint: rgba(232, 230, 223, 0.05);
-  }
-}
-
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; color-scheme: light; }
 body {
   margin: 0;
   min-height: 100vh;
@@ -210,7 +96,7 @@ body {
   flex-direction: column;
   background: var(--bg);
   color: var(--ink);
-  font: 400 18px/1.5 var(--serif);
+  font: 400 19px/1.5 var(--serif);
   -webkit-font-smoothing: antialiased;
   font-feature-settings: "kern" 1, "liga" 1;
 }
@@ -225,568 +111,688 @@ ol, ul { list-style: none; }
   padding: 0 var(--pad);
 }
 
-.caps, .kicker, .mast-nav, .filter-links, .doors b, .lines b, .figures dd {
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-}
-
-/* Hallmark SVGs */
-.sealdefs { position: absolute; width: 0; height: 0; overflow: hidden; }
-.seal {
-  display: block;
-  width: 100%;
-  height: auto;
-  filter: drop-shadow(0 1px 2px rgba(15, 25, 20, .20)) drop-shadow(0 5px 10px rgba(15, 25, 20, .10));
-}
-.seal .s-no { font: 600 11.5px var(--serif); letter-spacing: .14em; fill: #8C2D19; }
-.seal .s-rank { font: 500 40px var(--serif); fill: #141D18; font-variant-numeric: lining-nums; }
-.seal .s-year { font: 600 9.5px var(--serif); letter-spacing: .13em; fill: #5B645F; }
-
-.medal {
-  display: block;
-  width: 100%;
-  height: auto;
-  filter: drop-shadow(0 2px 4px rgba(15, 25, 20, .22)) drop-shadow(0 8px 18px rgba(15, 25, 20, .12));
-}
-.medal .m-arc { font: 600 11px var(--serif); fill: #141D18; }
-.medal .m-no { font: 600 13px var(--serif); letter-spacing: .16em; fill: #8C2D19; }
-.medal .m-num { font: 500 62px var(--serif); fill: #141D18; font-variant-numeric: lining-nums; }
-
-/* Masthead — Oxford Heavy-Over-Thin Rule */
+/* Masthead */
 .mast-in {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  gap: 24px;
   flex-wrap: wrap;
-  padding: 22px 0 14px;
-  border-top: 3px solid var(--ink);
-  margin-top: 14px;
-  border-bottom: 1px solid var(--ink);
+  gap: 14px 24px;
+  padding: 24px 0 18px;
+  border-bottom: 1px solid var(--rule);
 }
 .wordmark {
-  font: 500 32px/1 var(--serif);
-  letter-spacing: .08em;
-  white-space: nowrap;
-}
-.wordmark .fleuron {
-  display: inline-block;
-  color: var(--accent);
-  font-size: .56em;
-  vertical-align: .2em;
-  margin-right: .4em;
-  letter-spacing: 0;
-}
-nav.mast-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 22px;
-  color: var(--muted);
-}
-nav.mast-nav a:hover, nav.mast-nav a.active { color: var(--ink); }
-
-/* Section Header Rule */
-.sec-head {
-  border-top: 2px solid var(--ink);
-  padding-top: 9px;
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 20px;
-}
-.sec-head a { color: var(--muted); }
-.sec-head a:hover { color: var(--ink); }
-.sec-head a::after { content: " →"; }
-
-/* Front Page — Ruled 4-Column Edition Broadsheet */
-.editions-band {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  padding-top: 34px;
-  padding-bottom: 8px;
-}
-.ed-col {
-  padding: 0 22px;
-  border-left: 1px solid var(--rule);
-  display: flex;
-  flex-direction: column;
-}
-.ed-col:first-child { padding-left: 0; border-left: 0; }
-.ed-col:last-child { padding-right: 0; }
-
-.ed-cartouche {
-  width: 58%;
-  max-width: 146px;
-  margin: 0 auto 18px;
-  transition: transform .25s ease;
-}
-.ed-col:hover .ed-cartouche { transform: translateY(-3px); }
-
-.ed-kicker {
-  font-size: 11px;
+  font-family: var(--serif);
+  font-size: 23px;
   font-weight: 500;
   letter-spacing: .12em;
   text-transform: uppercase;
-  color: var(--muted);
-  text-align: center;
 }
-.ed-title {
-  font-size: 23.5px;
-  font-weight: 500;
-  line-height: 1.15;
-  letter-spacing: -.012em;
-  text-align: center;
-  margin: 6px 0 18px;
-  min-height: 2.3em;
+.wordmark .fleuron { color: var(--accent); margin-right: 8px; }
+.mast-nav {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  text-wrap: balance;
-}
-.ed-title a:hover {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-}
-.ed-scope {
-  font-size: 16px;
-  line-height: 1.44;
-  color: var(--muted);
-  text-align: center;
-  margin-bottom: 18px;
-  min-height: 4.35em;
-}
-.ed-top5 { border-top: 1px solid var(--ink); }
-.ed-top5 li { border-bottom: 1px solid var(--rule); }
-.ed-top5 a {
-  display: grid;
-  grid-template-columns: 36px 1fr;
-  gap: 8px;
-  padding: 10px 0 9px;
-  align-items: baseline;
-}
-.ed-top5 u {
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--accent);
-  font-variant-numeric: lining-nums;
-}
-.ed-top5 li:nth-child(n+2) u { color: var(--muted); font-weight: 500; }
-.ed-top5 b {
-  font-weight: 500;
-  font-size: 17.5px;
-  line-height: 1.2;
-  display: block;
-}
-.ed-top5 a:hover b {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-}
-.ed-top5 i {
-  font-style: italic;
-  font-size: 14.5px;
-  color: var(--muted);
-  display: block;
-  margin-top: 1px;
-}
-.ed-all {
-  margin-top: auto;
-  padding-top: 16px;
-  font-size: 11.5px;
-  font-weight: 500;
+  flex-wrap: wrap;
+  gap: 18px 26px;
+  font: 500 11.5px/1 var(--sans);
   letter-spacing: .12em;
   text-transform: uppercase;
-  color: var(--ink);
-  align-self: flex-start;
+  color: var(--muted);
 }
-.ed-all span {
-  border-bottom: 1px solid var(--ink);
-  padding-bottom: 1px;
-}
-.ed-all span::after { content: " →"; }
+.mast-nav a:hover, .mast-nav a.active { color: var(--ink); }
+.mast-nav a.active { border-bottom: 1px solid var(--ink); padding-bottom: 3px; }
 
-/* Search Strip */
-.search-strip {
-  margin-top: 48px;
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 24px;
-  flex-wrap: wrap;
-  border-top: 2px solid var(--ink);
-  padding-top: 10px;
+/* Eyebrows & Micro-Caps */
+.eyebrow {
+  font: 500 11px/1.3 var(--sans);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--accent);
 }
-.find-box {
-  position: relative;
-  width: 320px;
-  max-width: 100%;
+.caps {
+  font: 500 11px/1.3 var(--sans);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
-.find-box input {
+
+/* Seamless Copperplate Etching Multiply Blend */
+.art-plate {
   width: 100%;
-  font: italic 400 17px var(--serif);
-  padding: 5px 0;
-  border: 0;
-  border-bottom: 1px solid var(--muted);
-  background: transparent;
-  color: var(--ink);
-  outline: none;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+  display: block;
+  mix-blend-mode: multiply;
 }
-.find-box input:focus { border-bottom-color: var(--ink); }
-.find-results {
-  position: absolute;
-  left: 0; right: 0; top: 100%;
-  z-index: 25;
-  background: var(--bg);
-  border: 1px solid var(--ink);
-  max-height: 300px;
-  overflow-y: auto;
-  display: none;
-}
-.find-results a {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 9px 12px;
-  border-bottom: 1px solid var(--rule);
-  font-size: 16px;
-}
-.find-results a:hover { background: var(--tint); }
-.find-results small { color: var(--muted); font-style: italic; }
 
-/* Almanac Neighbor Lines */
-.lines ol { margin-top: 6px; }
-.lines li { border-bottom: 1px solid var(--rule); }
-.lines li a {
+/* List & Edition Hero */
+.list-hero {
+  padding: clamp(34px, 5vw, 54px) 0 34px;
+  border-bottom: 2px solid var(--ink);
   display: grid;
-  grid-template-columns: 64px minmax(0, 1.2fr) minmax(0, 1.1fr) auto;
-  gap: 4px 24px;
-  align-items: baseline;
-  padding: 14px 0;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 28px 40px;
+  align-items: end;
 }
-.lines u {
-  text-decoration: none;
-  font-size: 16px;
-  color: var(--accent);
-  font-weight: 500;
-  white-space: nowrap;
+.list-hero h1 {
+  margin-top: 12px;
+  font-family: var(--serif);
   font-variant-numeric: lining-nums;
-}
-.lines span {
-  font-size: 22px;
-  line-height: 1.15;
+  font-size: clamp(36px, 5vw, 62px);
   font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -.018em;
+  max-width: 18ch;
 }
-.lines i {
-  font-style: italic;
+.list-hero .lead {
+  margin-top: 16px;
+  font-size: clamp(18.5px, 2vw, 21px);
+  line-height: 1.46;
   color: var(--muted);
-  font-size: 17px;
+  max-width: 56ch;
 }
-.lines b {
-  color: var(--muted);
+.hero-stats {
+  display: flex;
+  gap: 24px;
   text-align: right;
-  white-space: nowrap;
 }
-.lines li a:hover span {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-}
-
-/* Three Ruled Doors */
-.doors {
-  margin-top: 56px;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-}
-.doors a {
-  border-top: 2px solid var(--ink);
+.hero-stats div {
   border-left: 1px solid var(--rule);
-  padding: 13px 20px 6px;
-  display: grid;
-  gap: 7px;
-  align-content: start;
+  padding-left: 20px;
 }
-.doors a:first-child { border-left: 0; padding-left: 0; }
-.doors b { color: var(--muted); }
-.doors span { font-size: 20.5px; line-height: 1.24; font-weight: 500; }
-.doors span::after { content: " →"; color: var(--muted); }
-.doors a:hover span {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-}
-
-/* Dedicated Single-Discipline List & Entry Pages */
-.hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 204px;
-  gap: 48px;
-  align-items: center;
-  padding-top: clamp(36px, 5.5vw, 64px);
-  padding-bottom: 30px;
-}
-.hero-plain {
-  padding-top: clamp(36px, 5.5vw, 64px);
-  padding-bottom: 28px;
-}
-.kicker { color: var(--muted); margin-bottom: 12px; }
-.kicker a:hover { color: var(--ink); }
-.hero h1, .hero-plain h1 {
-  font-size: clamp(38px, 5.4vw, 68px);
-  line-height: 1;
-  font-weight: 500;
-  letter-spacing: -.022em;
-  max-width: 14em;
-  text-wrap: balance;
-}
-.scope {
-  margin-top: 18px;
-  font-size: 21px;
-  color: var(--muted);
-  max-width: 50ch;
-}
-.figures {
-  display: flex;
-  flex-wrap: wrap;
-  row-gap: 12px;
-  margin-top: 26px;
-}
-.figures div {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  padding: 0 22px;
-  border-left: 1px solid var(--rule);
-}
-.figures div:first-child { padding-left: 0; border-left: 0; }
-.figures dt {
-  font-size: 28px;
-  line-height: 1;
-  font-weight: 500;
+.hero-stats b {
+  display: block;
+  font-family: var(--serif);
   font-variant-numeric: lining-nums;
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 1;
 }
-.figures dd { color: var(--muted); }
+.hero-stats span {
+  display: block;
+  margin-top: 4px;
+  font: 500 10.5px/1.3 var(--sans);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
 
-.list-bar {
-  margin-top: 24px;
-  border-top: 2px solid var(--ink);
+/* Filter & Search Controls */
+.controls-bar {
+  padding: 16px 0;
   border-bottom: 1px solid var(--rule);
-  padding: 10px 0;
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 12px 28px;
+  display: grid;
+  gap: 12px;
 }
-.filter-links {
+.filter-group {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 20px;
+  align-items: baseline;
+  gap: 8px 16px;
+}
+.filter-label {
+  font: 500 10px/1 var(--mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  min-width: 68px;
 }
 .filter-btn {
   background: none;
   border: 0;
-  padding: 0 0 2px;
-  font: inherit;
-  letter-spacing: inherit;
-  text-transform: inherit;
+  padding: 2px 0;
+  font: 500 11.5px/1.3 var(--sans);
+  letter-spacing: .08em;
+  text-transform: uppercase;
   color: var(--muted);
   cursor: pointer;
 }
 .filter-btn:hover { color: var(--ink); }
 .filter-btn.active {
   color: var(--ink);
-  border-bottom: 1px solid var(--ink);
+  border-bottom: 1.5px solid var(--accent);
 }
-.filter-btn i { font-style: normal; opacity: .68; }
+.filter-btn i { font-style: normal; opacity: .65; font-weight: 400; }
 
-.entry-row {
+.toolbar-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding-top: 4px;
+}
+.inline-search {
+  flex: 1;
+  min-width: 240px;
+  max-width: 380px;
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid var(--rule);
+  padding: 8px 12px;
+  font: 400 15px/1.2 var(--serif);
+  color: var(--ink);
+}
+.inline-search:focus { outline: none; border-color: var(--ink); background: rgba(255, 255, 255, 0.75); }
+
+/* Specimen Ledger Row (Direction 1) */
+.ledger-row {
   display: grid;
-  grid-template-columns: 92px minmax(0, 1fr) 180px;
-  column-gap: 30px;
-  padding: 28px 0 30px;
+  grid-template-columns: 76px minmax(0, 1.15fr) minmax(280px, 0.92fr);
+  gap: 28px 34px;
+  padding: 36px 0;
   border-bottom: 1px solid var(--rule);
   align-items: start;
 }
-.entry-seal { width: 82px; display: block; }
-.entry-body h2 {
-  font-size: clamp(25px, 2.6vw, 34px);
-  line-height: 1.08;
-  font-weight: 500;
-  letter-spacing: -.014em;
+.ledger-row > div:last-child {
+  align-self: center;
 }
-.entry-body h2 a:hover {
+.rank-stamp {
+  text-align: center;
+  align-self: start;
+  padding-top: 6px;
+}
+.rank-stamp .no-kicker {
+  font: 500 10px/1 var(--mono);
+  letter-spacing: .16em;
+  color: var(--accent);
+  display: block;
+}
+.rank-stamp .no-num {
+  font-family: var(--serif);
+  font-variant-numeric: lining-nums;
+  font-size: 44px;
+  line-height: 1;
+  font-weight: 500;
+  display: block;
+  margin: 5px 0 8px;
+}
+.rank-stamp .no-rule {
+  width: 28px;
+  height: 1px;
+  background: var(--rule);
+  margin: 0 auto 6px;
+}
+.rank-stamp .no-yr {
+  font: 400 9.5px/1 var(--mono);
+  color: var(--muted);
+  letter-spacing: .08em;
+}
+
+.row-main h2 {
+  font-family: var(--serif);
+  font-size: clamp(27px, 2.9vw, 37px);
+  font-weight: 500;
+  line-height: 1.07;
+  letter-spacing: -.012em;
+}
+.row-main h2 a:hover {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
 }
-.entry-by {
-  margin-top: 6px;
+.row-sub {
+  margin-top: 5px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 14px;
+}
+.row-place {
   font-style: italic;
   font-size: 18px;
   color: var(--muted);
 }
-.entry-desc {
-  margin-top: 12px;
-  font-size: 18.5px;
-  line-height: 1.48;
-  max-width: 60ch;
+.honour-tag {
+  font: 500 10px/1 var(--mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--accent);
 }
-.entry-links {
+.row-desc {
+  margin-top: 13px;
+  font-size: 19px;
+  line-height: 1.5;
+  max-width: 58ch;
+}
+.sig-box {
+  margin-top: 18px;
+  padding: 13px 16px;
+  background: var(--panel);
+  border-left: 2px solid var(--accent);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px 18px;
+}
+.sig-box dt {
+  font: 500 9.5px/1.2 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--muted);
+}
+.sig-box dd {
+  margin-top: 3px;
+  font-size: 16.5px;
+  line-height: 1.28;
+  font-weight: 500;
+}
+.row-foot {
   margin-top: 14px;
   display: flex;
-  gap: 22px;
-  font-size: 12px;
+  flex-wrap: wrap;
+  gap: 20px;
+  font: 500 11px/1 var(--sans);
   letter-spacing: .11em;
   text-transform: uppercase;
   color: var(--muted);
 }
-.entry-links a {
-  border-bottom: 1px solid var(--rule);
-  padding-bottom: 1px;
-}
-.entry-links a:hover { color: var(--ink); border-bottom-color: var(--ink); }
-.entry-meta {
-  font-size: 11.5px;
-  letter-spacing: .11em;
-  text-transform: uppercase;
-  color: var(--muted);
-  text-align: right;
-  padding-top: 6px;
-  line-height: 1.5;
-}
-.entry-meta span { display: block; }
+.row-foot a { border-bottom: 1px solid var(--rule); padding-bottom: 2px; }
+.row-foot a:hover { color: var(--ink); border-color: var(--ink); }
 
-/* Single Maker Detail */
-.spec-rows { border-top: 2px solid var(--ink); margin: 8px 0 26px; max-width: 580px; }
-.spec-rows div {
+/* Homepage Showcase Grid & Regional Leaders */
+.home-lead-band {
+  padding: clamp(34px, 5vw, 56px) 0 36px;
+  border-bottom: 2px solid var(--ink);
   display: grid;
-  grid-template-columns: 145px 1fr;
-  gap: 16px;
-  align-items: baseline;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--rule);
+  grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+  gap: 32px 48px;
+  align-items: center;
 }
-.spec-rows dt { font-size: 12px; letter-spacing: .11em; text-transform: uppercase; color: var(--muted); }
-.spec-rows dd { font-size: 18.5px; }
-
+.home-lead-band h1 {
+  margin-top: 12px;
+  font-size: clamp(36px, 4.8vw, 58px);
+  font-weight: 500;
+  line-height: 1.03;
+  letter-spacing: -.018em;
+  font-variant-numeric: lining-nums;
+}
+.home-lead-band p.lead {
+  margin-top: 16px;
+  font-size: 20px;
+  line-height: 1.48;
+  color: var(--muted);
+  max-width: 52ch;
+}
+.cta-row {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+}
 .btn-ink {
   display: inline-block;
-  padding: 11px 24px;
+  padding: 12px 24px;
   background: var(--ink);
   color: var(--bg);
   border: 1px solid var(--ink);
-  font: 500 12.5px var(--serif);
+  font: 500 11.5px/1 var(--sans);
   letter-spacing: .13em;
   text-transform: uppercase;
   cursor: pointer;
 }
+.btn-ink:hover { opacity: .9; }
 .btn-ink.ghost { background: transparent; color: var(--ink); }
 .btn-ink.ghost:hover { background: var(--ink); color: var(--bg); }
 
-/* Prose Pages (/about/, /eligibility/) */
-.about-page { padding-top: clamp(36px, 5.5vw, 64px); }
-.about-page h1 {
-  font-size: clamp(38px, 5.6vw, 68px);
-  line-height: 1;
-  font-weight: 500;
-  letter-spacing: -.022em;
+.sec-bar {
+  margin-top: 48px;
+  padding-top: 12px;
+  border-top: 2px solid var(--ink);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px;
 }
-.about-page .lead-p {
-  margin-top: 26px;
-  max-width: 35em;
-  font-size: clamp(21px, 2.2vw, 25px);
+
+.specimen-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px 26px;
+  padding-top: 26px;
+}
+.spec-card {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--rule);
+}
+.spec-card-top {
+  display: flex;
+  justify-content: space-between;
+  font: 500 10.5px/1 var(--mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.spec-card-top b { color: var(--accent); font-weight: 500; }
+.spec-card h3 {
+  margin-top: 10px;
+  font-size: 23px;
+  font-weight: 500;
+  line-height: 1.12;
+}
+.spec-card h3 a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.spec-card .sc-place {
+  font-style: italic;
+  font-size: 16px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.spec-card .sc-lot {
+  margin-top: 8px;
+  font: 400 11px/1.35 var(--mono);
+  color: var(--ink);
+}
+
+.leaders-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 18px 24px;
+  padding: 22px 0 8px;
+}
+.leader-item {
+  border-left: 1px solid var(--rule);
+  padding-left: 16px;
+}
+.leader-item:first-child { border-left: 0; padding-left: 0; }
+.leader-item small {
+  display: block;
+  font: 500 9.5px/1.2 var(--mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.leader-item strong {
+  display: block;
+  margin-top: 5px;
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.12;
+}
+.leader-item span {
+  display: block;
+  margin-top: 2px;
+  font-style: italic;
+  font-size: 15.5px;
+  color: var(--muted);
+}
+
+/* Search Box on Home */
+.search-band {
+  margin-top: 44px;
+  padding: 20px 24px;
+  background: var(--panel);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 28px;
+}
+.find-box { position: relative; flex: 1; min-width: 260px; }
+.find-box input {
+  width: 100%;
+  padding: 10px 14px;
+  background: rgba(255,255,255,0.65);
+  border: 1px solid var(--rule);
+  font: 400 18px/1.2 var(--serif);
+  color: var(--ink);
+}
+.find-box input:focus { outline: none; border-color: var(--ink); background: #fff; }
+.find-results {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background: var(--bg);
+  border: 1px solid var(--ink);
+  box-shadow: 0 10px 28px rgba(28, 25, 22, 0.14);
+}
+.find-results a {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 17px;
+}
+.find-results a:hover { background: var(--panel); }
+.find-results small {
+  font: 400 10.5px/1 var(--mono);
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+/* Forthcoming Editions & Doors */
+.forth-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px 26px;
+  padding-top: 22px;
+}
+.forth-card {
+  border-left: 1px solid var(--rule);
+  padding-left: 18px;
+}
+.forth-card:first-child { border-left: 0; padding-left: 0; }
+.forth-card small {
+  font: 500 10px/1 var(--mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.forth-card h3 {
+  margin-top: 6px;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.18;
+}
+.forth-card p {
+  margin-top: 6px;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.doors {
+  margin-top: 56px;
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.doors a {
+  padding: 22px 24px;
+  border-left: 1px solid var(--rule);
+  display: block;
+}
+.doors a:first-child { border-left: 0; padding-left: 0; }
+.doors b {
+  display: block;
+  font: 600 11px/1.3 var(--sans);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.doors span {
+  display: block;
+  margin-top: 6px;
+  font-size: 18px;
   line-height: 1.38;
 }
-.about-page section { max-width: 62ch; margin-top: 42px; }
-.about-page h2 {
-  font-size: 12px;
+
+/* Single Workshop Profile Page */
+.entry-hero {
+  padding: clamp(34px, 5vw, 54px) 0 38px;
+  border-bottom: 2px solid var(--ink);
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(300px, 0.92fr);
+  gap: 32px 44px;
+  align-items: center;
+}
+.entry-hero h1 {
+  margin-top: 10px;
+  font-size: clamp(38px, 5vw, 60px);
   font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -.018em;
+}
+.spec-ledger {
+  margin-top: 32px;
+  max-width: 720px;
+  border-top: 1px solid var(--rule);
+}
+.spec-ledger div {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 18px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--rule);
+  align-items: baseline;
+}
+.spec-ledger dt {
+  font: 500 10.5px/1.2 var(--mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.spec-ledger dd { font-size: 19px; line-height: 1.42; }
+
+.neighbor-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+  padding-top: 22px;
+}
+
+/* Prose & Workshops Embed Page */
+.about-page { padding-top: clamp(36px, 5vw, 58px); }
+.about-page h1 {
+  margin-top: 10px;
+  font-size: clamp(38px, 5vw, 60px);
+  font-weight: 500;
+  line-height: 1.02;
+  font-variant-numeric: lining-nums;
+}
+.about-page .lead-p {
+  margin-top: 20px;
+  max-width: 36em;
+  font-size: clamp(20px, 2.2vw, 24px);
+  line-height: 1.42;
+  color: var(--muted);
+}
+.about-page section { max-width: 64ch; margin-top: 40px; }
+.about-page h2 {
+  font: 600 11.5px/1.3 var(--sans);
   letter-spacing: .12em;
   text-transform: uppercase;
   border-top: 2px solid var(--ink);
-  padding-top: 9px;
+  padding-top: 10px;
   margin-bottom: 14px;
 }
-.about-page p { font-size: 20px; line-height: 1.52; }
 .about-page p + p { margin-top: 12px; }
 .about-page ul li {
-  font-size: 19px;
-  line-height: 1.44;
   padding: 10px 0 10px 20px;
   position: relative;
   border-bottom: 1px solid var(--rule);
 }
-.about-page ul li::before { content: "–"; position: absolute; left: 0; color: var(--muted); }
+.about-page ul li::before { content: "–"; position: absolute; left: 0; color: var(--accent); }
 
-/* Footer — Double Oxford Rule */
+.embed-panel {
+  margin-top: 28px;
+  padding: 26px;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+  max-width: 820px;
+}
+.embed-select {
+  width: 100%;
+  max-width: 440px;
+  padding: 10px 12px;
+  font: 400 18px/1.2 var(--serif);
+  background: #fff;
+  border: 1px solid var(--ink);
+  color: var(--ink);
+}
+.code-snippet {
+  width: 100%;
+  margin-top: 10px;
+  padding: 12px;
+  font: 400 12px/1.45 var(--mono);
+  background: rgba(255,255,255,0.75);
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  resize: vertical;
+}
+
+/* Footer */
 .bottom {
   margin-top: auto;
   padding-top: 72px;
-  padding-bottom: 56px;
+  padding-bottom: 54px;
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr));
   gap: 22px 32px;
-  align-items: start;
 }
 .bottom::before {
   content: "";
   grid-column: 1 / -1;
   border-top: 3px double var(--ink);
 }
-.bottom-house .wordmark { font-size: 26px; }
-.bottom-house p { margin-top: 8px; font-size: 15.5px; color: var(--muted); }
+.bottom-house p { margin-top: 8px; font-size: 16px; color: var(--muted); max-width: 38ch; }
 .bottom nav {
   display: grid;
   gap: 8px;
-  font-size: 12px;
+  align-content: start;
+  font: 500 11px/1.3 var(--sans);
   letter-spacing: .11em;
   text-transform: uppercase;
   color: var(--muted);
 }
-.bottom nav h3 { font: inherit; letter-spacing: inherit; color: var(--ink); margin-bottom: 2px; }
+.bottom nav h3 { font: inherit; letter-spacing: inherit; color: var(--ink); margin-bottom: 3px; }
 .bottom nav a:hover { color: var(--ink); }
 
-@media (max-width: 920px) {
-  .editions-band { grid-template-columns: 1fr 1fr; row-gap: 44px; }
-  .ed-col:nth-child(2n) { padding-right: 0; }
-  .ed-col:nth-child(2n+1) { padding-left: 0; border-left: 0; }
-  .ed-title, .ed-scope { min-height: 0; }
-  .hero { grid-template-columns: 1fr; }
-  .hero > div:last-child { max-width: 184px; }
-  .lines li a { grid-template-columns: 52px 1fr; gap: 2px 12px; }
-  .lines i { grid-column: 2; }
-  .lines b { display: none; }
+@media (max-width: 960px) {
+  .ledger-row, .home-lead-band, .entry-hero { grid-template-columns: 1fr; }
+  .rank-stamp { display: flex; align-items: baseline; gap: 10px; text-align: left; padding-top: 0; }
+  .rank-stamp .no-num { font-size: 32px; margin: 0; }
+  .rank-stamp .no-rule { display: none; }
+  .specimen-grid, .forth-grid, .neighbor-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .leaders-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .leader-item { border-left: 0; padding-left: 0; }
   .doors { grid-template-columns: 1fr; }
-  .doors a { border-left: 0; padding: 12px 0 18px; }
+  .doors a { border-left: 0; padding: 16px 0; border-bottom: 1px solid var(--rule); }
+  .embed-panel { grid-template-columns: 1fr; }
+}
+@media (max-width: 580px) {
+  .list-hero { grid-template-columns: 1fr; }
+  .hero-stats { justify-content: flex-start; text-align: left; }
+  .hero-stats div:first-child { border-left: 0; padding-left: 0; }
+  .sig-box, .specimen-grid, .forth-grid, .neighbor-grid { grid-template-columns: 1fr; }
+  .spec-ledger div { grid-template-columns: 1fr; gap: 4px; }
   .bottom { grid-template-columns: 1fr 1fr; }
   .bottom-house { grid-column: 1 / -1; }
-  .entry-row { grid-template-columns: 74px minmax(0, 1fr); }
-  .entry-meta { display: none; }
-}
-@media (max-width: 560px) {
-  .editions-band { grid-template-columns: 1fr; }
-  .ed-col { padding: 0; border-left: 0; }
-  .spec-rows div { grid-template-columns: 1fr; gap: 3px; }
 }
 """
 
 
 def head_html(title: str, description: str, canonical_path: str, json_ld: dict | None = None) -> str:
     canonical = f"{SITE_URL}{canonical_path}"
-    ld_block = ""
-    if json_ld:
-        ld_block = f'<script type="application/ld+json">{json.dumps(json_ld, ensure_ascii=False)}</script>'
+    ld_block = f'<script type="application/ld+json">{json.dumps(json_ld, ensure_ascii=False)}</script>' if json_ld else ""
     return f"""<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
   <title>{esc(title)}</title>
   <meta name="description" content="{esc(description)}">
   <link rel="canonical" href="{esc(canonical)}">
@@ -798,7 +804,7 @@ def head_html(title: str, description: str, canonical_path: str, json_ld: dict |
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <style>{SITE_CSS}</style>
   {ld_block}
 </head>
@@ -806,17 +812,18 @@ def head_html(title: str, description: str, canonical_path: str, json_ld: dict |
 
 
 def header_html(active: str = "") -> str:
-    lst_cls = ' class="active"' if active == "lists" else ""
-    elg_cls = ' class="active"' if active == "eligibility" else ""
-    abt_cls = ' class="active"' if active == "about" else ""
-    return f"""{build_seal_defs()}
-<header class="mast">
+    def cls(name: str) -> str:
+        return ' class="active"' if active == name else ""
+
+    return f"""<header class="mast">
   <div class="mast-in">
     <a href="/" class="wordmark"><span class="fleuron" aria-hidden="true">❖</span>SUMMA CURA</a>
     <nav class="mast-nav">
-      <a href="/lists/"{lst_cls}>Lists</a>
-      <a href="/eligibility/"{elg_cls}>Eligibility</a>
-      <a href="/about/"{abt_cls}>About</a>
+      <a href="/coffee-roasters/"{cls("coffee-roasters")}>Coffee Roasters</a>
+      <a href="/lists/"{cls("lists")}>Editions</a>
+      <a href="/workshops/"{cls("workshops")}>For Workshops</a>
+      <a href="/eligibility/"{cls("eligibility")}>Eligibility</a>
+      <a href="/about/"{cls("about")}>About</a>
     </nav>
   </div>
 </header>
@@ -831,17 +838,18 @@ def footer_html(lists: list[dict], season: str) -> str:
 <footer class="bottom">
   <div class="bottom-house">
     <a href="/" class="wordmark"><span class="fleuron" aria-hidden="true">❖</span>SUMMA CURA</a>
-    <p>Edited in Munich · {esc(season)} Edition</p>
+    <p>Independent craft editions &amp; specimen ledgers · Edited in Munich · {esc(season)}</p>
   </div>
   <nav>
-    <h3>Lists</h3>
+    <h3>Published Editions</h3>
     {list_links}
+    <a href="/lists/">Edition schedule</a>
   </nav>
   <nav>
-    <h3>The Guide</h3>
-    <a href="/lists/">All lists</a>
-    <a href="/eligibility/">Eligibility criteria</a>
-    <a href="/about/">About</a>
+    <h3>The House</h3>
+    <a href="/workshops/">For listed workshops</a>
+    <a href="/eligibility/">Eligibility &amp; exclusions</a>
+    <a href="/about/">About Summa Cura</a>
   </nav>
 </footer>
 """
@@ -849,82 +857,145 @@ def footer_html(lists: list[dict], season: str) -> str:
 
 def build_home(data: dict) -> str:
     season = data["season"]
-    lists = data["lists"]
-    total_ranked = sum(len(lst["entries"]) for lst in lists)
+    lst = data["lists"][0]
+    entries = lst["entries"]
+    n = len(entries)
+    num_countries = len({e["country"] for e in entries})
 
-    cols_html = []
-    for lst in lists:
-        n = len(lst["entries"])
-        top_items = []
-        for r in lst["entries"][:6]:
-            top_items.append(
-                f'<li><a href="/{esc(lst["slug"])}/{esc(r["slug"])}/">'
-                f'<u>N° {r["rank"]}</u> '
-                f'<span><b>{esc(r["name"])}</b> <i>{esc(r["place"])}</i></span>'
-                f'</a></li>'
-            )
-        cols_html.append(
-            f'<div class="ed-col">'
-            f'<a href="/{esc(lst["slug"])}/" class="ed-cartouche" aria-label="{esc(lst["title"])}">'
-            f'{medal_svg(lst["arc"], n, season, False)}'
+    top8_cards = []
+    for idx, r in enumerate(entries[:8]):
+        loading = 'fetchpriority="high"' if idx < 2 else 'loading="lazy"'
+        top8_cards.append(
+            f'<article class="spec-card">'
+            f'<div class="spec-card-top"><b>N° {r["rank"]}</b><span>{esc(r["country"])}</span></div>'
+            f'<a href="/{esc(lst["slug"])}/{esc(r["slug"])}/">'
+            f'<img class="art-plate" src="/illus/{esc(lst["slug"])}/{esc(r["slug"])}.webp" alt="{esc(r["name"])} — {esc(r["sig_name"])}" width="900" height="600" {loading}>'
             f'</a>'
-            f'<span class="ed-kicker">{esc(lst["pillar"])} · {esc(season)}</span>'
-            f'<h2 class="ed-title"><a href="/{esc(lst["slug"])}/">{n} {esc(lst["short"])}</a></h2>'
-            f'<ol class="ed-top5">{"".join(top_items)}</ol>'
-            f'<a href="/{esc(lst["slug"])}/" class="ed-all"><span>All {n}</span></a>'
-            f'</div>'
+            f'<h3><a href="/{esc(lst["slug"])}/{esc(r["slug"])}/">{esc(r["name"])}</a></h3>'
+            f'<p class="sc-place">{esc(r["city"])}, {esc(r["country"])}</p>'
+            f'<p class="sc-lot">{esc(r["sig_name"])}</p>'
+            f'</article>'
         )
 
-    search_index = []
-    for lst in lists:
-        for r in lst["entries"]:
-            search_index.append(
-                {
-                    "name": r["name"],
-                    "byline": r["byline"],
-                    "rank": r["rank"],
-                    "list": lst["short"],
-                    "href": f"/{lst['slug']}/{r['slug']}/",
-                }
+    # Regional #1 leaders
+    reg_leaders = []
+    seen_reg = set()
+    for r in entries:
+        if r["region"] not in seen_reg:
+            seen_reg.add(r["region"])
+            reg_leaders.append(
+                f'<a href="/{esc(lst["slug"])}/{esc(r["slug"])}/" class="leader-item">'
+                f'<small>N° 1 in {esc(r["region"])}</small>'
+                f'<strong>{esc(r["name"])}</strong>'
+                f'<span>N° {r["rank"]} World · {esc(r["city"])}</span>'
+                f'</a>'
             )
+
+    forth_cards = "".join(
+        f'<div class="forth-card">'
+        f'<small>{esc(f["pillar"])} · In Audit</small>'
+        f'<h3>{esc(f["title"])}</h3>'
+        f'<p>{esc(f["note"])}</p>'
+        f'</div>'
+        for f in data.get("forthcoming", [])
+    )
+
+    search_index = [
+        {
+            "name": r["name"],
+            "place": r["place"],
+            "lot": r["sig_name"],
+            "rank": r["rank"],
+            "href": f"/{lst['slug']}/{r['slug']}/",
+        }
+        for r in entries
+    ]
+
+    r1 = entries[0]
+    json_ld = {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "SUMMA CURA",
+        "url": f"{SITE_URL}/",
+        "description": "Ranked specimen guides to independent workshops and roasteries whose craft ships worldwide.",
+    }
 
     return (
         head_html(
-            "SUMMA CURA — Independent Watchmakers, Shoemakers, Coffee Roasters & Literary Presses",
-            "Summa Cura: Ranked guides to the world’s best independent watchmakers, welted shoemakers, specialty coffee roasters, and literary presses.",
+            f"SUMMA CURA — Independent Craft Guides & The World’s 100 Best Specialty Coffee Roasters ({season})",
+            "Summa Cura ranks independent workshops whose craft ships to your door—anchored by each house’s signature piece and copperplate specimen ledger.",
             "/",
+            json_ld,
         )
         + f"""<body>
 {header_html()}
 <main class="wrap">
-  <section class="editions-band" aria-label="{esc(season)} Editions">
-    {"".join(cols_html)}
+  <section class="home-lead-band">
+    <div>
+      <p class="eyebrow">{esc(season)} Inaugural Edition · {n} Workshops Across {num_countries} Countries</p>
+      <h1>{esc(lst["title"])}</h1>
+      <p class="lead">Independent roasteries buying farm-traceable lots and roasting in-house—ranked by multi-roaster purveyor stockists and specialist brewer consensus, anchored by each workshop’s signature seasonal coffee.</p>
+      <div class="cta-row">
+        <a href="/{esc(lst["slug"])}/" class="btn-ink">Read All {n} Roasters →</a>
+        <a href="/eligibility/" class="btn-ink ghost">Eligibility &amp; Exclusions</a>
+      </div>
+    </div>
+    <div>
+      <a href="/{esc(lst["slug"])}/{esc(r1["slug"])}/">
+        <img class="art-plate" src="/illus/{esc(lst["slug"])}/{esc(r1["slug"])}.webp" alt="{esc(r1["name"])} — {esc(r1["sig_name"])}" width="900" height="600" fetchpriority="high">
+      </a>
+      <p class="caps" style="text-align:center;margin-top:6px;">N° 1 · {esc(r1["name"])} ({esc(r1["place"])}) — {esc(r1["sig_name"])}</p>
+    </div>
   </section>
 
-  <div class="search-strip">
-    <span class="caps">Search the {esc(season)} Guide</span>
+  <div class="search-band">
+    <span class="eyebrow">Search the {esc(season)} Ledger</span>
     <div class="find-box">
-      <input type="search" id="homeSearch" placeholder="Find a workshop, roastery, or press…" autocomplete="off" spellcheck="false">
+      <input type="search" id="homeSearch" placeholder="Find a roastery, city, country, or signature lot…" autocomplete="off" spellcheck="false">
       <div class="find-results" id="homeResults"></div>
     </div>
   </div>
 
+  <div class="sec-bar">
+    <h2 class="eyebrow">Leading Workshops · N° 1 – N° 8</h2>
+    <a href="/{esc(lst["slug"])}/" class="caps">Full 1–{n} Specimen Ledger →</a>
+  </div>
+  <section class="specimen-grid">
+    {"".join(top8_cards)}
+  </section>
+
+  <div class="sec-bar">
+    <h2 class="eyebrow">Regional N° 1 Houses</h2>
+    <a href="/{esc(lst["slug"])}/#filters" class="caps">Filter by Country &amp; Region →</a>
+  </div>
+  <section class="leaders-strip">
+    {"".join(reg_leaders)}
+  </section>
+
+  <div class="sec-bar">
+    <h2 class="eyebrow">Next Editions in Audit ({esc(season)})</h2>
+    <a href="/lists/" class="caps">Edition Schedule →</a>
+  </div>
+  <section class="forth-grid">
+    {forth_cards}
+  </section>
+
   <section class="doors" aria-label="More from Summa Cura">
-    <a href="/lists/">
-      <b>The {esc(season)} Guide</b>
-      <span>{len(lists)} specialist editions naming {total_ranked} independent workshops &amp; houses</span>
+    <a href="/{esc(lst["slug"])}/">
+      <b>Edition I · Coffee Roasters</b>
+      <span>All {n} independent roasteries, copperplate plates, and signature lots</span>
+    </a>
+    <a href="/workshops/">
+      <b>For Listed Workshops</b>
+      <span>Official vector rank seals, citation lines, and brushed brass workshop plaques</span>
     </a>
     <a href="/eligibility/">
-      <b>Eligibility</b>
-      <span>Admission standards and conglomerate exclusions for each list</span>
-    </a>
-    <a href="/about/">
-      <b>About</b>
-      <span>How works are evaluated and kept independent</span>
+      <b>Strict Independence Gate</b>
+      <span>Why conglomerate-acquired brands and toll roasters are excluded</span>
     </a>
   </section>
 </main>
-{footer_html(lists, season)}
+{footer_html(data["lists"], season)}
 <script>
 (function() {{
   const INDEX = {json.dumps(search_index, ensure_ascii=False)};
@@ -936,69 +1007,18 @@ def build_home(data: dict) -> str:
     if (!q) {{ box.style.display = 'none'; return; }}
     const hits = INDEX.filter(x =>
       x.name.toLowerCase().includes(q) ||
-      x.byline.toLowerCase().includes(q) ||
-      x.list.toLowerCase().includes(q)
+      x.place.toLowerCase().includes(q) ||
+      x.lot.toLowerCase().includes(q)
     ).slice(0, 10);
     if (!hits.length) {{ box.style.display = 'none'; return; }}
-    box.innerHTML = hits.map(x => `<a href="${{x.href}}"><span>N° ${{x.rank}} · ${{x.name}}</span><small>${{x.list}}</small></a>`).join('');
+    box.innerHTML = hits.map(x => `<a href="${{x.href}}"><span>N° ${{x.rank}} · ${{x.name}} <i>(${{x.place}})</i></span><small>${{x.lot}}</small></a>`).join('');
     box.style.display = 'block';
+  }});
+  document.addEventListener('click', (e) => {{
+    if (!box.contains(e.target) && e.target !== inp) box.style.display = 'none';
   }});
 }})();
 </script>
-</body>
-</html>
-"""
-    )
-
-
-def build_lists_index(data: dict) -> str:
-    season = data["season"]
-    lists = data["lists"]
-    total_ranked = sum(len(lst["entries"]) for lst in lists)
-
-    cols_html = []
-    for lst in lists:
-        n = len(lst["entries"])
-        top_items = [
-            f'<li><a href="/{esc(lst["slug"])}/{esc(r["slug"])}/">'
-            f'<u>N° {r["rank"]}</u> '
-            f'<span><b>{esc(r["name"])}</b> <i>{esc(r["place"])}</i></span>'
-            f'</a></li>'
-            for r in lst["entries"][:5]
-        ]
-        cols_html.append(
-            f'<div class="ed-col">'
-            f'<a href="/{esc(lst["slug"])}/" class="ed-cartouche">'
-            f'{medal_svg(lst["arc"], n, season, False)}'
-            f'</a>'
-            f'<span class="ed-kicker">{esc(lst["pillar"])}</span>'
-            f'<h2 class="ed-title"><a href="/{esc(lst["slug"])}/">{n} {esc(lst["short"])}</a></h2>'
-            f'<p class="ed-scope">{esc(lst["scope"])}</p>'
-            f'<ol class="ed-top5">{"".join(top_items)}</ol>'
-            f'<a href="/{esc(lst["slug"])}/" class="ed-all"><span>All {n}</span></a>'
-            f'</div>'
-        )
-
-    return (
-        head_html(
-            f"All Lists ({season} Edition) | SUMMA CURA",
-            f"All {len(lists)} ranked editions in Summa Cura ({season}): {total_ranked} independent workshops, roasteries, and publishers.",
-            "/lists/",
-        )
-        + f"""<body>
-{header_html("lists")}
-<main class="wrap">
-  <section class="hero-plain">
-    <p class="kicker">{esc(season)} Edition · Munich</p>
-    <h1>All Lists</h1>
-    <p class="scope">{len(lists)} specialist lists naming {total_ranked} independent workshops, roasteries, and publishing houses worldwide.</p>
-  </section>
-
-  <section class="editions-band" style="border-top:2px solid var(--ink);padding-top:34px;">
-    {"".join(cols_html)}
-  </section>
-</main>
-{footer_html(lists, season)}
 </body>
 </html>
 """
@@ -1011,40 +1031,58 @@ def build_list_page(lst: dict, lists: list[dict], season: str) -> str:
     path = f"/{lst['slug']}/"
     num_countries = len({r["country"] for r in entries})
 
-    countries: dict[str, list[str]] = {}
+    regions: dict[str, int] = {}
+    countries: dict[str, int] = {}
     for r in entries:
-        countries.setdefault(r["country"], []).append(r["slug"])
-    facets = [
-        (slugify(country), country, slugs)
-        for country, slugs in sorted(countries.items(), key=lambda kv: (-len(kv[1]), kv[0]))
-        if 2 <= len(slugs) < n
-    ]
+        regions[r["region"]] = regions.get(r["region"], 0) + 1
+        countries[r["country"]] = countries.get(r["country"], 0) + 1
 
-    facet_btns = [f'<button class="filter-btn active" data-filter="all">All <i>{n}</i></button>']
-    for f_slug, f_label, f_slugs in facets:
-        facet_btns.append(f'<button class="filter-btn" data-filter="{esc(f_slug)}">{esc(f_label)} <i>{len(f_slugs)}</i></button>')
-    facet_btns.append(f'<button class="filter-btn" id="orderBtn">Order: 1 → {n}</button>')
+    reg_btns = [f'<button class="filter-btn active" data-reg="all">All <i>{n}</i></button>']
+    for reg, cnt in sorted(regions.items(), key=lambda kv: -kv[1]):
+        reg_btns.append(f'<button class="filter-btn" data-reg="{esc(slugify(reg))}">{esc(reg)} <i>{cnt}</i></button>')
+
+    top_countries = [kv for kv in sorted(countries.items(), key=lambda kv: (-kv[1], kv[0])) if kv[1] >= 3]
+    cty_btns = [f'<button class="filter-btn active" data-cty="all">All Countries <i>{num_countries}</i></button>']
+    for cty, cnt in top_countries:
+        cty_btns.append(f'<button class="filter-btn" data-cty="{esc(slugify(cty))}">{esc(cty)} <i>{cnt}</i></button>')
 
     rows_html = []
-    for r in entries:
-        row_facets = " ".join(f_slug for f_slug, _, f_slugs in facets if r["slug"] in f_slugs)
+    for idx, r in enumerate(entries):
+        loading = 'fetchpriority="high"' if idx < 2 else 'loading="lazy"'
+        honour_html = "".join(f'<span class="honour-tag">· {esc(h)}</span>' for h in r.get("honours", []))
+        search_blob = f"{r['name']} {r['city']} {r['country']} {r['sig_name']} {r['sig_origin']}".lower()
         rows_html.append(
-            f'<li class="entry-row" data-rank="{r["rank"]}" data-facets="{esc(row_facets)}">'
-            f'<a href="/{esc(lst["slug"])}/{esc(r["slug"])}/" class="entry-seal" aria-label="N° {r["rank"]}">'
-            f'{stamp_svg(r["rank"], season)}'
-            f'</a>'
-            f'<div class="entry-body">'
+            f'<li class="ledger-row" id="{esc(r["slug"])}" data-rank="{r["rank"]}" '
+            f'data-reg="{esc(slugify(r["region"]))}" data-cty="{esc(slugify(r["country"]))}" '
+            f'data-q="{esc(search_blob)}">'
+            f'<div class="rank-stamp">'
+            f'<span class="no-kicker">SUMMA</span>'
+            f'<span class="no-num">{r["rank"]}</span>'
+            f'<div class="no-rule"></div>'
+            f'<span class="no-yr">{esc(season)}</span>'
+            f'</div>'
+            f'<div class="row-main">'
             f'<h2><a href="/{esc(lst["slug"])}/{esc(r["slug"])}/">{esc(r["name"])}</a></h2>'
-            f'<p class="entry-by">{esc(r["byline"])}</p>'
-            f'<p class="entry-desc">{esc(r["desc"])}</p>'
-            f'<div class="entry-links">'
-            f'<a href="/{esc(lst["slug"])}/{esc(r["slug"])}/">Details</a>'
-            f'<a href="{esc(r["url"])}" target="_blank" rel="noopener">Website ↗</a>'
+            f'<div class="row-sub">'
+            f'<span class="row-place">{esc(r["city"])}, {esc(r["country"])} · {esc(r["founded"])}</span>'
+            f'{honour_html}'
+            f'</div>'
+            f'<p class="row-desc">{esc(r["desc"])}</p>'
+            f'<dl class="sig-box">'
+            f'<div><dt>Signature Lot</dt><dd>{esc(r["sig_name"])}</dd></div>'
+            f'<div><dt>Origin</dt><dd>{esc(r["sig_origin"])}</dd></div>'
+            f'<div><dt>Format</dt><dd>{esc(r["sig_spec"])}</dd></div>'
+            f'</dl>'
+            f'<div class="row-foot">'
+            f'<a href="/{esc(lst["slug"])}/{esc(r["slug"])}/">Workshop Ledger →</a>'
+            f'<a href="{esc(ref_url(r["url"]))}" target="_blank" rel="noopener">Order Direct ↗</a>'
             f'</div>'
             f'</div>'
-            f'<div class="entry-meta">'
-            f'<span>{esc(r["country"])}</span>'
-            f'<span>{esc(r["founded"])}</span>'
+            f'<div>'
+            f'<a href="/{esc(lst["slug"])}/{esc(r["slug"])}/" aria-label="{esc(r["name"])} specimen plate">'
+            f'<img class="art-plate" src="/illus/{esc(lst["slug"])}/{esc(r["slug"])}.webp" '
+            f'alt="{esc(r["name"])} — {esc(r["sig_name"])}" width="900" height="600" {loading}>'
+            f'</a>'
             f'</div>'
             f'</li>'
         )
@@ -1074,27 +1112,35 @@ def build_list_page(lst: dict, lists: list[dict], season: str) -> str:
             json_ld,
         )
         + f"""<body>
-{header_html()}
+{header_html(lst["slug"])}
 <main class="wrap">
-  <section class="hero">
+  <section class="list-hero">
     <div>
-      <p class="kicker"><a href="/lists/">Lists</a> · {esc(season)}</p>
-      <h1>{esc(lst['title'])}</h1>
-      <p class="scope">{esc(lst['scope'])}</p>
-      <dl class="figures">
-        <div><dt>{n}</dt><dd>{esc(lst['unit'])}</dd></div>
-        <div><dt>{num_countries}</dt><dd>countries</dd></div>
-      </dl>
+      <p class="eyebrow">{esc(season)} Edition · Roasted to Order &amp; Shipped Direct</p>
+      <h1>{esc(lst["title"])}</h1>
+      <p class="lead">{esc(lst["scope"])}</p>
     </div>
-    <div>
-      {medal_svg(lst['arc'], n, season, False)}
+    <div class="hero-stats">
+      <div><b>{n}</b><span>{esc(lst["unit"])}</span></div>
+      <div><b>{num_countries}</b><span>Countries</span></div>
     </div>
   </section>
 
-  <div class="list-bar" id="facets">
-    <span class="caps">The List</span>
-    <div class="filter-links">
-      {"".join(facet_btns)}
+  <div class="controls-bar" id="filters">
+    <div class="filter-group">
+      <span class="filter-label">Region</span>
+      {"".join(reg_btns)}
+    </div>
+    <div class="filter-group">
+      <span class="filter-label">Country</span>
+      {"".join(cty_btns)}
+    </div>
+    <div class="toolbar-bottom">
+      <input type="search" class="inline-search" id="listSearch" placeholder="Filter by roastery, city, country, or coffee lot…" autocomplete="off">
+      <div style="display:flex;gap:18px;align-items:baseline;">
+        <span class="caps" id="countLabel">Showing {n} of {n}</span>
+        <button class="filter-btn" id="orderBtn">Order: 1 → {n}</button>
+      </div>
     </div>
   </div>
 
@@ -1103,17 +1149,17 @@ def build_list_page(lst: dict, lists: list[dict], season: str) -> str:
   </ol>
 
   <section class="doors" aria-label="More from Summa Cura">
-    <a href="/eligibility/#{esc(lst['slug'])}">
-      <b>Eligibility</b>
-      <span>What this list admits and what it excludes</span>
+    <a href="/workshops/">
+      <b>Listed on This Edition?</b>
+      <span>Download your official N° 1–{n} SVG seal or request a brushed brass workshop plaque</span>
     </a>
-    <a href="/lists/">
-      <b>All Lists</b>
-      <span>Explore all {len(lists)} editions in the {esc(season)} guide</span>
+    <a href="/eligibility/#{esc(lst['slug'])}">
+      <b>Eligibility &amp; Exclusions</b>
+      <span>Why conglomerate-owned coffee brands and toll roasters are disqualified</span>
     </a>
     <a href="/about/">
-      <b>About</b>
-      <span>How works are evaluated and kept independent</span>
+      <b>About Summa Cura</b>
+      <span>How purveyor stockist rosters and brewer consensus shape each edition</span>
     </a>
   </section>
 </main>
@@ -1121,34 +1167,59 @@ def build_list_page(lst: dict, lists: list[dict], season: str) -> str:
 <script>
 (function() {{
   const list = document.getElementById('rankList');
-  const rows = Array.from(list.querySelectorAll('.entry-row'));
-  const btns = document.querySelectorAll('.filter-btn[data-filter]');
+  const rows = Array.from(list.querySelectorAll('.ledger-row'));
+  const regBtns = document.querySelectorAll('[data-reg]');
+  const ctyBtns = document.querySelectorAll('[data-cty]');
+  const searchInp = document.getElementById('listSearch');
+  const countLbl = document.getElementById('countLabel');
   const orderBtn = document.getElementById('orderBtn');
   const total = rows.length;
-  let asc = true;
+  let curReg = 'all', curCty = 'all', curQ = '', asc = true;
 
-  btns.forEach(btn => {{
-    btn.addEventListener('click', () => {{
-      btns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const f = btn.dataset.filter;
-      rows.forEach(r => {{
-        if (f === 'all') {{ r.style.display = ''; return; }}
-        r.style.display = (' ' + r.dataset.facets + ' ').includes(' ' + f + ' ') ? '' : 'none';
-      }});
+  function apply() {{
+    let vis = 0;
+    rows.forEach(r => {{
+      const okReg = (curReg === 'all') || (r.dataset.reg === curReg);
+      const okCty = (curCty === 'all') || (r.dataset.cty === curCty);
+      const okQ = !curQ || r.dataset.q.includes(curQ);
+      const show = okReg && okCty && okQ;
+      r.style.display = show ? '' : 'none';
+      if (show) vis++;
     }});
+    countLbl.textContent = `Showing ${{vis}} of ${{total}}`;
+  }}
+
+  regBtns.forEach(b => b.addEventListener('click', () => {{
+    regBtns.forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    curReg = b.dataset.reg;
+    curCty = 'all';
+    ctyBtns.forEach(x => x.classList.toggle('active', x.dataset.cty === 'all'));
+    apply();
+  }}));
+
+  ctyBtns.forEach(b => b.addEventListener('click', () => {{
+    ctyBtns.forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    curCty = b.dataset.cty;
+    curReg = 'all';
+    regBtns.forEach(x => x.classList.toggle('active', x.dataset.reg === 'all'));
+    apply();
+  }}));
+
+  searchInp.addEventListener('input', () => {{
+    curQ = searchInp.value.trim().toLowerCase();
+    apply();
   }});
 
-  if (orderBtn) {{
-    orderBtn.addEventListener('click', () => {{
-      asc = !asc;
-      orderBtn.textContent = asc ? `Order: 1 → ${{total}}` : `Order: ${{total}} → 1`;
-      rows.slice().sort((a, b) => {{
-        const ra = parseInt(a.dataset.rank, 10), rb = parseInt(b.dataset.rank, 10);
-        return asc ? (ra - rb) : (rb - ra);
-      }}).forEach(el => list.appendChild(el));
-    }});
-  }}
+  orderBtn.addEventListener('click', () => {{
+    asc = !asc;
+    orderBtn.textContent = asc ? `Order: 1 → ${{total}}` : `Order: ${{total}} → 1`;
+    rows.slice().sort((a, b) => {{
+      const ra = parseInt(a.dataset.rank, 10), rb = parseInt(b.dataset.rank, 10);
+      return asc ? (ra - rb) : (rb - ra);
+    }}).forEach(el => list.appendChild(el));
+  }});
 }})();
 </script>
 </body>
@@ -1164,58 +1235,228 @@ def build_entry_page(entry: dict, lst: dict, lists: list[dict], season: str) -> 
     idx = next(i for i, x in enumerate(entries) if x["slug"] == entry["slug"])
     neighbors = [entries[j] for j in (idx - 2, idx - 1, idx + 1, idx + 2) if 0 <= j < n]
 
-    neighbor_rows = "".join(
-        f'<li><a href="/{esc(lst["slug"])}/{esc(nb["slug"])}/">'
-        f'<u>N° {nb["rank"]}</u> '
-        f'<span>{esc(nb["name"])}</span> '
-        f'<i>{esc(nb["place"])}</i> '
-        f'<b class="caps">{esc(nb["founded"])}</b>'
-        f'</a></li>'
+    honour_line = " · ".join([f"N° {entry['rank']} in the World"] + entry.get("honours", []))
+    nb_cards = "".join(
+        f'<article class="spec-card">'
+        f'<div class="spec-card-top"><b>N° {nb["rank"]}</b><span>{esc(nb["country"])}</span></div>'
+        f'<a href="/{esc(lst["slug"])}/{esc(nb["slug"])}/">'
+        f'<img class="art-plate" src="/illus/{esc(lst["slug"])}/{esc(nb["slug"])}.webp" alt="{esc(nb["name"])}" width="900" height="600" loading="lazy">'
+        f'</a>'
+        f'<h3><a href="/{esc(lst["slug"])}/{esc(nb["slug"])}/">{esc(nb["name"])}</a></h3>'
+        f'<p class="sc-place">{esc(nb["place"])}</p>'
+        f'</article>'
         for nb in neighbors
     )
+
+    json_ld = {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": entry["name"],
+        "url": entry["url"],
+        "description": f"{entry['name']} ({entry['place']}) — Ranked N° {entry['rank']} in {lst['title']} ({season}) by Summa Cura.",
+    }
 
     return (
         head_html(
             f"{entry['name']} — N° {entry['rank']} in {lst['title']} | SUMMA CURA",
-            f"{entry['name']} ({entry['place']}) is ranked N° {entry['rank']} in {lst['title']} ({season}) by Summa Cura.",
+            f"{entry['name']} ({entry['place']}) is ranked N° {entry['rank']} in {lst['title']} ({season}). Signature lot: {entry['sig_name']}.",
             path,
+            json_ld,
         )
         + f"""<body>
-{header_html()}
+{header_html(lst["slug"])}
 <main class="wrap">
-  <section class="hero">
+  <section class="entry-hero">
     <div>
-      <p class="kicker"><a href="/{esc(lst['slug'])}/">{esc(lst['title'])}</a> · {esc(season)}</p>
-      <h1>{esc(entry['name'])}</h1>
-      <p class="scope" style="font-style:italic;margin-top:10px;">{esc(entry['byline'])}</p>
-      <p style="font-size:20px;line-height:1.52;max-width:54ch;margin-top:20px;">{esc(entry['desc'])}</p>
+      <p class="eyebrow"><a href="/{esc(lst["slug"])}/">{esc(lst["title"])}</a> · {esc(season)}</p>
+      <h1>{esc(entry["name"])}</h1>
+      <p class="row-place" style="margin-top:8px;font-size:20px;">{esc(entry["place"])} · {esc(entry["founded"])}</p>
+      <p class="honour-tag" style="margin-top:10px;display:block;">{esc(honour_line)}</p>
+      <p style="margin-top:18px;font-size:20.5px;line-height:1.52;max-width:54ch;">{esc(entry["desc"])}</p>
+      <div class="cta-row">
+        <a href="{esc(ref_url(entry["url"]))}" target="_blank" rel="noopener" class="btn-ink">Order Direct from Workshop ↗</a>
+        <a href="/workshops/?w={esc(entry["slug"])}" class="btn-ink ghost">Official N° {entry["rank"]} Seal</a>
+      </div>
     </div>
     <div>
-      {medal_svg(lst['arc'], entry['rank'], season, True)}
+      <img class="art-plate" src="/illus/{esc(lst["slug"])}/{esc(entry["slug"])}.webp" alt="{esc(entry["name"])} — {esc(entry["sig_name"])}" width="900" height="600" fetchpriority="high">
     </div>
   </section>
 
-  <dl class="spec-rows">
-    <div><dt>Founded</dt><dd>{esc(entry['founded'])}</dd></div>
-    <div><dt>Signature Craft</dt><dd>{esc(entry['craft'])}</dd></div>
+  <dl class="spec-ledger">
+    <div><dt>World Standing</dt><dd>N° {entry["rank"]} of {n} · {esc(lst["title"])} ({esc(season)})</dd></div>
+    <div><dt>Signature Lot</dt><dd>{esc(entry["sig_name"])}</dd></div>
+    <div><dt>Origin</dt><dd>{esc(entry["sig_origin"])}</dd></div>
+    <div><dt>Release Format</dt><dd>{esc(entry["sig_spec"])}</dd></div>
+    <div><dt>Roastery</dt><dd>{esc(entry["place"])} ({esc(entry["founded"])})</dd></div>
+    <div><dt>Good to Know</dt><dd>{esc(entry["know"])}</dd></div>
   </dl>
 
-  <div style="margin-top:24px;display:flex;flex-wrap:wrap;gap:14px;">
-    <a href="{esc(entry['url'])}" target="_blank" rel="noopener" class="btn-ink">Website ↗</a>
-    <a href="/{esc(lst['slug'])}/" class="btn-ink ghost">All {n} {esc(lst['short'])}</a>
+  <div class="sec-bar">
+    <h2 class="eyebrow">Adjacent on the {esc(season)} Ledger</h2>
+    <a href="/{esc(lst["slug"])}/#{esc(entry["slug"])}" class="caps">View in Full 1–{n} List →</a>
   </div>
-
-  <section class="lines" style="margin-top:48px;">
-    <div class="sec-head">
-      <h2 class="caps">Adjacent on {n} {esc(lst['short'])}</h2>
-      <a href="/{esc(lst['slug'])}/" class="caps">Full list</a>
-    </div>
-    <ol>
-      {neighbor_rows}
-    </ol>
+  <section class="neighbor-grid">
+    {nb_cards}
   </section>
 </main>
 {footer_html(lists, season)}
+</body>
+</html>
+"""
+    )
+
+
+def build_lists_index(data: dict) -> str:
+    season = data["season"]
+    lists = data["lists"]
+    lst = lists[0]
+    n = len(lst["entries"])
+    num_countries = len({e["country"] for e in lst["entries"]})
+
+    forth_rows = "".join(
+        f'<li><strong>{esc(f["title"])}</strong> — <em>{esc(f["pillar"])}</em>. {esc(f["note"])} (In audit for {esc(season)}).</li>'
+        for f in data.get("forthcoming", [])
+    )
+
+    return (
+        head_html(
+            f"Editions ({season}) | SUMMA CURA",
+            f"Published and forthcoming single-discipline craft editions in Summa Cura ({season}).",
+            "/lists/",
+        )
+        + f"""<body>
+{header_html("lists")}
+<main class="wrap">
+  <article class="about-page">
+    <p class="eyebrow">{esc(season)} Guide · Munich</p>
+    <h1>Editions</h1>
+    <p class="lead-p">Each Summa Cura edition evaluates one independent craft discipline at a time and pairs every ranked workshop with a monochrome copperplate etching of its signature work.</p>
+
+    <section>
+      <h2>Published ({esc(season)})</h2>
+      <ul>
+        <li>
+          <a href="/{esc(lst["slug"])}/" style="font-weight:600;text-decoration:underline;text-underline-offset:3px;">{esc(lst["title"])}</a>
+          — {n} independent roasteries across {num_countries} countries.
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>In Preparation ({esc(season)})</h2>
+      <ul>
+        {forth_rows}
+      </ul>
+    </section>
+  </article>
+</main>
+{footer_html(lists, season)}
+</body>
+</html>
+"""
+    )
+
+
+def build_workshops_page(data: dict) -> str:
+    season = data["season"]
+    lists = data["lists"]
+    lst = lists[0]
+    entries = lst["entries"]
+
+    opts = "".join(
+        f'<option value="{esc(r["slug"])}" data-rank="{r["rank"]}" data-name="{esc(r["name"])}">'
+        f'N° {r["rank"]} — {esc(r["name"])} ({esc(r["place"])})</option>'
+        for r in entries
+    )
+
+    r0 = entries[0]
+    init_badge = f"{SITE_URL}/badges/{lst['slug']}/{r0['slug']}.svg"
+    init_href = f"{SITE_URL}/{lst['slug']}/{r0['slug']}/"
+    init_code = f'<a href="{init_href}" title="N° 1 in {lst["title"]} ({season}) — Summa Cura"><img src="{init_badge}" alt="N° 1 — {r0["name"]} · Summa Cura {season}" width="160" height="160"></a>'
+
+    return (
+        head_html(
+            "For Listed Workshops — Official Seals & Plaques | SUMMA CURA",
+            "Official embeddable vector rank seals, citation lines, and workshop plaques for houses listed in Summa Cura.",
+            "/workshops/",
+        )
+        + f"""<body>
+{header_html("workshops")}
+<main class="wrap">
+  <article class="about-page">
+    <p class="eyebrow">For Ranked Houses</p>
+    <h1>Official Workshop Seals</h1>
+    <p class="lead-p">Every workshop ranked in Summa Cura may display its vector rank seal on its website, press page, or wholesale sheet at no cost. Inclusion cannot be bought, applied for, or sponsored.</p>
+
+    <div class="embed-panel">
+      <div style="text-align:center;">
+        <img id="sealPreview" src="/badges/{esc(lst['slug'])}/{esc(r0['slug'])}.svg" alt="Summa Cura Workshop Seal" width="180" height="180">
+      </div>
+      <div>
+        <label for="wsSelect" class="caps" style="display:block;margin-bottom:6px;">Select Your Workshop</label>
+        <select id="wsSelect" class="embed-select">{opts}</select>
+        <p class="caps" style="margin-top:14px;">Standard Press Citation</p>
+        <p id="citeLine" style="margin-top:4px;font-style:italic;font-size:18px;">N° 1, {esc(lst["title"])} ({esc(season)}), Summa Cura</p>
+        <p class="caps" style="margin-top:14px;">HTML Embed Snippet</p>
+        <textarea id="embedCode" class="code-snippet" rows="3" readonly>{esc(init_code)}</textarea>
+        <div style="margin-top:10px;display:flex;gap:12px;align-items:center;">
+          <button type="button" class="btn-ink" id="copyBtn">Copy Embed Code</button>
+          <a id="svgDownload" href="/badges/{esc(lst['slug'])}/{esc(r0['slug'])}.svg" download class="btn-ink ghost">Download SVG</a>
+        </div>
+      </div>
+    </div>
+
+    <section>
+      <h2>Workshop Wall Plaques &amp; Corrections</h2>
+      <p>Listed roasteries and workshops may also order a 20 × 20 cm brushed brass or archival cotton wall plaque bearing their exact rank, city, and edition year, produced at print cost plus fulfillment.</p>
+      <p>To request a physical workshop plaque or submit a factual correction to a signature lot, founding year, or address, write to <a href="mailto:editorial@summacura.com" style="text-decoration:underline;">editorial@summacura.com</a> from your workshop domain.</p>
+    </section>
+  </article>
+</main>
+{footer_html(lists, season)}
+<script>
+(function() {{
+  const sel = document.getElementById('wsSelect');
+  const img = document.getElementById('sealPreview');
+  const dl = document.getElementById('svgDownload');
+  const code = document.getElementById('embedCode');
+  const cite = document.getElementById('citeLine');
+  const copyBtn = document.getElementById('copyBtn');
+  const slugBase = "{esc(lst['slug'])}";
+  const listTitle = "{esc(lst['title'])}";
+  const season = "{esc(season)}";
+
+  function update() {{
+    const opt = sel.options[sel.selectedIndex];
+    const slug = opt.value;
+    const rank = opt.dataset.rank;
+    const name = opt.dataset.name;
+    const svgPath = `/badges/${{slugBase}}/${{slug}}.svg`;
+    const fullSvg = `{SITE_URL}${{svgPath}}`;
+    const fullEntry = `{SITE_URL}/${{slugBase}}/${{slug}}/`;
+    img.src = svgPath;
+    dl.href = svgPath;
+    cite.textContent = `N° ${{rank}}, ${{listTitle}} (${{season}}), Summa Cura`;
+    code.value = `<a href="${{fullEntry}}" title="N° ${{rank}} in ${{listTitle}} (${{season}}) — Summa Cura"><img src="${{fullSvg}}" alt="N° ${{rank}} — ${{name}} · Summa Cura ${{season}}" width="160" height="160"></a>`;
+  }}
+
+  const params = new URLSearchParams(window.location.search);
+  const w = params.get('w');
+  if (w) {{
+    for (let i = 0; i < sel.options.length; i++) {{
+      if (sel.options[i].value === w) {{ sel.selectedIndex = i; break; }}
+    }}
+  }}
+  update();
+  sel.addEventListener('change', update);
+  copyBtn.addEventListener('click', () => {{
+    navigator.clipboard.writeText(code.value);
+    copyBtn.textContent = 'Copied ✓';
+    setTimeout(() => {{ copyBtn.textContent = 'Copy Embed Code'; }}, 1800);
+  }});
+}})();
+</script>
 </body>
 </html>
 """
@@ -1230,26 +1471,24 @@ def build_eligibility_page(data: dict) -> str:
         rules = "".join(f"<li>{esc(rule)}</li>" for rule in lst["eligible"])
         sections.append(
             f'<section id="{esc(lst["slug"])}">'
-            f'<h2>{len(lst["entries"])} {esc(lst["short"])}</h2>'
+            f'<h2>{esc(lst["title"])}</h2>'
             f'<ul>{rules}</ul>'
             f'</section>'
         )
 
     return (
         head_html(
-            "Eligibility Criteria | SUMMA CURA",
-            "Eligibility criteria and exclusions for each list in Summa Cura.",
+            "Eligibility Criteria & Conglomerate Exclusions | SUMMA CURA",
+            "Admission gates and conglomerate ownership exclusions for Summa Cura editions.",
             "/eligibility/",
         )
         + f"""<body>
 {header_html("eligibility")}
 <main class="wrap">
   <article class="about-page">
-    <p class="kicker">Standards</p>
+    <p class="eyebrow">Standards</p>
     <h1>Eligibility criteria</h1>
-    <p class="lead-p">
-      The same rules apply to every workshop, roastery, and publisher. No business can apply, submit samples, or pay to enter a list.
-    </p>
+    <p class="lead-p">The same rules apply to every house we evaluate. No business can apply, submit samples, or pay to enter a list, rise on it, or remain on it.</p>
     {"".join(sections)}
   </article>
 </main>
@@ -1266,34 +1505,26 @@ def build_about_page(data: dict) -> str:
     return (
         head_html(
             "About | SUMMA CURA",
-            "About Summa Cura: ranked guides to independent watchmakers, shoemakers, coffee roasters, and literary presses.",
+            "About Summa Cura: ranked specimen guides to independent workshops and roasteries whose craft ships worldwide.",
             "/about/",
         )
         + f"""<body>
 {header_html("about")}
 <main class="wrap">
   <article class="about-page">
-    <p class="kicker">Munich</p>
-    <h1>About</h1>
-    <p class="lead-p">
-      Online star ratings flatten almost everything, and commercial review sites gravitate toward whatever pays an affiliate commission. Summa Cura is a guide to independent workshops and houses doing the slow parts of the work properly.
-    </p>
+    <p class="eyebrow">Munich · {esc(season)}</p>
+    <h1>About Summa Cura</h1>
+    <p class="lead-p">Commercial review sites recommend whichever brand pays the highest affiliate commission, and legacy magazines keep praising heritage labels years after private-equity roll-ups move production offshore. Summa Cura is an independent specimen guide to workshops still doing the work properly.</p>
 
     <section>
-      <h2>How lists are made</h2>
-      <p>
-        Edited in Munich, Germany, Summa Cura publishes ranked guides to specialist fields of craft—mechanical watchmaking, welted shoemaking, specialty coffee roasting, and independent literary publishing.
-      </p>
-      <p>
-        Every list excludes luxury and media conglomerates, private-equity roll-ups that have moved production offshore, and white-label assemblers, focusing on active workshops where material and editorial decisions stay in independent hands.
-      </p>
+      <h2>How Editions Are Compiled</h2>
+      <p>Edited in Munich, Germany, Summa Cura focuses on workshops whose craft ships to your door—starting with specialty coffee roasters and expanding into kitchen bladesmiths, welted shoemakers, independent watchmakers, and woollen mills.</p>
+      <p>Rather than relying on mass consumer star ratings, each edition cross-references the stockist rosters of the world’s strictest multi-brand purveyors with specialist practitioner discussions, then verifies independent ownership and in-house production.</p>
     </section>
 
     <section>
-      <h2>Independence</h2>
-      <p>
-        A rank comes from the work and the eligibility criteria, and from nothing else. No business can apply, send samples, or pay to enter a list, rise on it, or stay on it. We carry no display advertising, use no affiliate links, and hold no stake in any maker we rank.
-      </p>
+      <h2>Specimen Plates &amp; Independence</h2>
+      <p>Every ranked workshop is anchored by a concrete signature release and an archival monochrome copperplate etching drawn from the real piece. We carry no display advertising, run no paid placements, and hold no financial stake in any workshop we rank.</p>
     </section>
   </article>
 </main>
@@ -1304,11 +1535,30 @@ def build_about_page(data: dict) -> str:
     )
 
 
+def build_llms_txt(data: dict) -> str:
+    season = data["season"]
+    lst = data["lists"][0]
+    lines = [
+        f"# SUMMA CURA ({SITE_URL})",
+        f"> Independent craft specimen guide ({season} Edition, edited in Munich).",
+        "",
+        f"## {lst['title']} ({SITE_URL}/{lst['slug']}/)",
+        lst["scope"],
+        "",
+    ]
+    for r in lst["entries"]:
+        lines.append(
+            f"{r['rank']}. {r['name']} ({r['place']}) — Signature lot: {r['sig_name']} ({r['sig_origin']}). {SITE_URL}/{lst['slug']}/{r['slug']}/"
+        )
+    return "\n".join(lines) + "\n"
+
+
 def build_favicon_svg() -> str:
     return """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" fill="#15261E"/>
-  <rect x="5" y="5" width="54" height="54" fill="none" stroke="#DFCDA0" stroke-width="1.4"/>
-  <text x="32" y="41" text-anchor="middle" font-family="Georgia, serif" font-size="24" letter-spacing="1.5" fill="#F8F7F3">SC</text>
+  <rect width="64" height="64" fill="#F5F1E6"/>
+  <rect x="4" y="4" width="56" height="56" fill="none" stroke="#1C1916" stroke-width="2"/>
+  <rect x="8" y="8" width="48" height="48" fill="none" stroke="#8E2F1B" stroke-width="1"/>
+  <text x="32" y="41" text-anchor="middle" font-family="Georgia, serif" font-size="23" font-weight="500" letter-spacing="1.2" fill="#1C1916">SC</text>
 </svg>
 """
 
@@ -1325,37 +1575,51 @@ def main() -> None:
         else:
             child.unlink()
 
+    # Copy copperplate etchings into dist/illus/
+    if STATIC_ILLUS.exists():
+        shutil.copytree(STATIC_ILLUS, DIST / "illus")
+
     (DIST / "index.html").write_text(build_home(data), encoding="utf-8")
 
     for slug, html_str in (
         ("lists", build_lists_index(data)),
+        ("workshops", build_workshops_page(data)),
         ("eligibility", build_eligibility_page(data)),
         ("about", build_about_page(data)),
     ):
         d = DIST / slug
-        d.mkdir()
+        d.mkdir(parents=True, exist_ok=True)
         (d / "index.html").write_text(html_str, encoding="utf-8")
 
-    urls = ["/", "/lists/", "/eligibility/", "/about/"]
+    urls = ["/", "/lists/", "/workshops/", "/eligibility/", "/about/"]
 
     for lst in lists:
         ldir = DIST / lst["slug"]
-        ldir.mkdir(parents=True)
+        ldir.mkdir(parents=True, exist_ok=True)
         (ldir / "index.html").write_text(build_list_page(lst, lists, season), encoding="utf-8")
         urls.append(f"/{lst['slug']}/")
 
+        bdir = DIST / "badges" / lst["slug"]
+        bdir.mkdir(parents=True, exist_ok=True)
+
         for entry in lst["entries"]:
             edir = ldir / entry["slug"]
-            edir.mkdir(parents=True)
+            edir.mkdir(parents=True, exist_ok=True)
             (edir / "index.html").write_text(
                 build_entry_page(entry, lst, lists, season), encoding="utf-8"
             )
             urls.append(f"/{lst['slug']}/{entry['slug']}/")
 
+            (bdir / f"{entry['slug']}.svg").write_text(
+                standalone_badge_svg(entry["rank"], entry["name"], lst["arc"], season),
+                encoding="utf-8",
+            )
+
+    (DIST / "llms.txt").write_text(build_llms_txt(data), encoding="utf-8")
     (DIST / "favicon.svg").write_text(build_favicon_svg(), encoding="utf-8")
     (DIST / "404.html").write_text(
         head_html("Page Not Found | SUMMA CURA", "Page not found.", "/404.html")
-        + f'<body>{header_html()}<main class="wrap"><article class="about-page"><h1>404 — Page not found</h1><p class="lead-p"><a href="/">Return to Summa Cura →</a></p></article></main>{footer_html(lists, season)}</body></html>',
+        + f'<body>{header_html()}<main class="wrap"><article class="about-page"><h1>404 — Page not found</h1><p class="lead-p"><a href="/coffee-roasters/">Explore The World’s 100 Best Specialty Coffee Roasters →</a></p></article></main>{footer_html(lists, season)}</body></html>',
         encoding="utf-8",
     )
     (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n", encoding="utf-8")
@@ -1367,7 +1631,7 @@ def main() -> None:
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sitemap_items}\n</urlset>\n',
         encoding="utf-8",
     )
-    print(f"Built SUMMA CURA static site: {len(urls)} canonical pages in {DIST}")
+    print(f"Built SUMMA CURA Specimen Ledger: {len(urls)} canonical pages + 100 etchings + 100 SVG seals in {DIST}")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,2499 @@
+[
+  {
+    "slug": "tim-wendelboe",
+    "name": "Tim Wendelboe",
+    "city": "Oslo",
+    "country": "Norway",
+    "region": "Europe",
+    "founded": "Est. 2007",
+    "url": "https://timwendelboe.no/",
+    "live_url": "https://timwendelboe.no/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [
+      "dayglow_us",
+      "sigma_uk",
+      "eightounce_ca"
+    ],
+    "score": 101.4,
+    "scraped_prod": {
+      "title": "Tim Wendelboe - Echemo / Coffee | Eight Ounce Coffee",
+      "img_url": "http://eightouncecoffee.com/cdn/shop/files/TW_Echemo2026_600x_e08f02e0-1b68-487e-8ee3-ef1cb052443b.png?v=1787643242",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "sey-coffee",
+    "name": "SEY Coffee",
+    "city": "Brooklyn",
+    "country": "United States",
+    "region": "North America",
+    "founded": "Est. 2017",
+    "url": "https://www.seycoffee.com/",
+    "live_url": "https://www.seycoffee.com/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [
+      "dayglow_us",
+      "sigma_uk",
+      "eightounce_ca"
+    ],
+    "score": 100.4,
+    "scraped_prod": {
+      "title": "Farm to People",
+      "img_url": "https://cdn.sanity.io/images/ec9j7ju7/production/9aa6db73026248aa080023872c1fdcf1484a8c4b-4147x2962.jpg",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "la-cabra",
+    "name": "La Cabra",
+    "city": "Aarhus",
+    "country": "Denmark",
+    "region": "Europe",
+    "founded": "Est. 2012",
+    "url": "https://lacabra.com/",
+    "live_url": "https://lacabra.com/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [
+      "dayglow_us",
+      "eightounce_ca"
+    ],
+    "score": 97.6,
+    "scraped_prod": {
+      "title": "Las Flores de Cafe",
+      "img_url": "https://lacabra.com/cdn/shop/files/Las_Flores_de_Cafe_La_Cabra_Seasonal_Coffee_bag_1kg.webp?v=1788176325&width=1946",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "coffee-collective",
+    "name": "The Coffee Collective",
+    "city": "Copenhagen",
+    "country": "Denmark",
+    "region": "Europe",
+    "founded": "Est. 2007",
+    "url": "https://coffeecollective.dk/",
+    "live_url": "https://coffeecollective.dk/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [],
+    "score": 97.0,
+    "scraped_prod": {
+      "title": "New Bags – Coffee Collective",
+      "img_url": "http://coffeecollective.dk/cdn/shop/articles/1565272206-nypose.jpg?v=1739302031",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "april-coffee",
+    "name": "April Coffee Roasters",
+    "city": "Copenhagen",
+    "country": "Denmark",
+    "region": "Europe",
+    "founded": "Est. 2016",
+    "url": "https://www.aprilcoffeeroasters.com/",
+    "live_url": "https://www.aprilcoffeeroasters.com/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [
+      "dayglow_us",
+      "sigma_uk"
+    ],
+    "score": 96.6,
+    "scraped_prod": {
+      "title": "Meet April Coffee, The New Nordic Roaster From Patrik Rolf Karlsson |  Sprudge Coffee",
+      "img_url": "https://sprudge.com/wp-content/uploads/2016/11/april-coffee-bag-01.jpg",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "manhattan-coffee",
+    "name": "Manhattan Coffee Roasters",
+    "city": "Rotterdam",
+    "country": "Netherlands",
+    "region": "Europe",
+    "founded": "Est. 2017",
+    "url": "https://manhattancoffeeroasters.com/",
+    "live_url": "https://manhattancoffeeroasters.com/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [
+      "dayglow_us",
+      "sigma_uk",
+      "eightounce_ca"
+    ],
+    "score": 96.4,
+    "scraped_prod": {
+      "title": "Fredy Orantes bundle | Manhattan Coffee Roasters",
+      "img_url": "https://manhattancoffeeroasters.com/wp-content/uploads/2026/11/Fredy_Orantes_bundle-900x900.png",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "dak-coffee",
+    "name": "DAK Coffee Roasters",
+    "city": "Amsterdam",
+    "country": "Netherlands",
+    "region": "Europe",
+    "founded": "Est. 2019",
+    "url": "https://www.dakcoffeeroasters.com/",
+    "live_url": "https://www.dakcoffeeroasters.com/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [
+      "dayglow_us",
+      "sigma_uk",
+      "eightounce_ca"
+    ],
+    "score": 95.4,
+    "scraped_prod": {
+      "title": "Best Selling Coffee | Eight Ounce Coffee",
+      "img_url": "http://eightouncecoffee.com/cdn/shop/collections/Best_selling_coffee.jpg?v=1774891740",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "koppi",
+    "name": "Koppi",
+    "city": "Helsingborg",
+    "country": "Sweden",
+    "region": "Europe",
+    "founded": "Est. 2007",
+    "url": "https://www.koppi.se/",
+    "live_url": "https://koppi.se/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [
+      "dayglow_us",
+      "sigma_uk"
+    ],
+    "score": 93.6,
+    "scraped_prod": {
+      "title": "Koppi Roasters – Specialty Coffee Roastery in Helsingborg, Sweden",
+      "img_url": "https://koppi.se/cdn/shop/files/IMG_0156_2_11dc8cfa-7c90-4daa-aa40-a9481a3ec681.jpg?v=1791373284&width=550",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "friedhats",
+    "name": "Friedhats",
+    "city": "Amsterdam",
+    "country": "Netherlands",
+    "region": "Europe",
+    "founded": "Est. 2018",
+    "url": "https://friedhats.com/",
+    "live_url": "https://friedhats.com/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [
+      "dayglow_us",
+      "eightounce_ca"
+    ],
+    "score": 92.6,
+    "scraped_prod": {
+      "title": "Friedhats Coffee Roasters | Friedhats Blend",
+      "img_url": "https://cdn.shopify.com/s/files/1/0015/3265/7724/files/Friedhats-Belend-label-1-bag.png?v=1737032483",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "nomad-coffee",
+    "name": "Nomad Coffee",
+    "city": "Barcelona",
+    "country": "Spain",
+    "region": "Europe",
+    "founded": "Est. 2014",
+    "url": "https://nomadcoffee.es/",
+    "live_url": "https://nomadcoffee.es/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [
+      "dayglow_us",
+      "sigma_uk",
+      "eightounce_ca"
+    ],
+    "score": 91.4,
+    "scraped_prod": {
+      "title": "Las Brisas",
+      "img_url": "https://cdn.shopify.com/s/files/1/0772/5485/2893/files/E.SA.BRIS_1.webp?v=1790938100",
+      "price": "13.50",
+      "source": "shopify"
+    }
+  },
+  {
+    "slug": "ona-coffee",
+    "name": "ONA Coffee",
+    "city": "Canberra",
+    "country": "Australia",
+    "region": "Oceania",
+    "founded": "Est. 2008",
+    "url": "https://onacoffee.com.au/",
+    "live_url": "https://onacoffee.com.au/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [
+      "dayglow_us",
+      "sigma_uk",
+      "eightounce_ca",
+      "fellow_drops"
+    ],
+    "score": 91.2,
+    "scraped_prod": {
+      "title": "ONA Aspen Coffee 1kg | Ain't Nonna's",
+      "img_url": "https://141691518.cdn6.editmysite.com/uploads/1/4/1/6/141691518/RM7M5EX5QAOLDVHWR7ITKK7Q.jpeg",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "onyx-coffee-lab",
+    "name": "Onyx Coffee Lab",
+    "city": "Rogers",
+    "country": "United States",
+    "region": "North America",
+    "founded": "Est. 2012",
+    "url": "https://onyxcoffeelab.com/",
+    "live_url": "https://onyxcoffeelab.com/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [],
+    "score": 90.0,
+    "scraped_prod": {
+      "title": "Coffee Design: Onyx Coffee Lab In Arkansas | Sprudge Coffee",
+      "img_url": "https://sprudge.com/wp-content/uploads/2020/08/onyx-bags-02.jpg",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "glitch-coffee",
+    "name": "Glitch Coffee & Roasters",
+    "city": "Tokyo",
+    "country": "Japan",
+    "region": "Asia",
+    "founded": "Est. 2015",
+    "url": "https://shop.glitchcoffee.com/",
+    "live_url": "https://shop.glitchcoffee.com/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [],
+    "score": 87.0,
+    "scraped_prod": {
+      "title": "GLITCH COFFEE & ROASTERS --OFFICIAL ONLINE STORE- – GLITCH COFFEE & ROASTERS  ONLINE SHOP | グリッチコーヒー",
+      "img_url": "https://shop.glitchcoffee.com/cdn/shop/files/library-F7D1605E-41FE-4070-83AC-B2CE2D290E4A-L0-001.jpg?v=1794053762&width=533",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "tanat-coffee",
+    "name": "Tanat",
+    "city": "Paris",
+    "country": "France",
+    "region": "Europe",
+    "founded": "Est. 2016",
+    "url": "https://tanat.coffee/",
+    "live_url": "https://tanat.coffee/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [
+      "dayglow_us",
+      "sigma_uk",
+      "eightounce_ca"
+    ],
+    "score": 86.9,
+    "scraped_prod": {
+      "title": "Rosa Blend [Organic] - Tanat Coffee",
+      "img_url": "https://tanat.coffee/wp-content/uploads/2025/02/PAQUETWEB_ROSA_800.png",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "prodigal-coffee",
+    "name": "Prodigal",
+    "city": "Boulder",
+    "country": "United States",
+    "region": "North America",
+    "founded": "Est. 2022",
+    "url": "https://getprodigal.com/",
+    "live_url": "https://getprodigal.com/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [
+      "sigma_uk",
+      "eightounce_ca"
+    ],
+    "score": 86.6,
+    "scraped_prod": {
+      "title": "Trinidad",
+      "img_url": "https://cdn.shopify.com/s/files/1/0648/2604/8751/files/WEBTrinidadPB.jpg?v=1795667245",
+      "price": "33.00",
+      "source": "shopify"
+    }
+  },
+  {
+    "slug": "apollons-gold",
+    "name": "Apollon’s Gold",
+    "city": "Tokyo",
+    "country": "Japan",
+    "region": "Asia",
+    "founded": "Est. 2018",
+    "url": "https://shop.apollons-gold.com/",
+    "live_url": "https://shop.apollons-gold.com/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [],
+    "score": 86.0,
+    "scraped_prod": {
+      "title": "Kianyangi",
+      "img_url": "http://xbloom.com/cdn/shop/files/Apollons_Gold_Roast_Bag_Coffee_Packaging.png?v=1777444496",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "leaves-coffee",
+    "name": "Leaves Coffee Roasters",
+    "city": "Tokyo",
+    "country": "Japan",
+    "region": "Asia",
+    "founded": "Est. 2016",
+    "url": "https://leavescoffee.jp/",
+    "live_url": "https://leavescoffee.jp/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [
+      "dayglow_us",
+      "eightounce_ca"
+    ],
+    "score": 85.6,
+    "scraped_prod": {
+      "title": "Custom Tissue Paper Coffee Bags | Eco Packaging – LeafPackage",
+      "img_url": "https://leafpackage.com/cdn/shop/files/20251222-170249_32951d2d-9b04-4ea1-a497-81a7b61e33af.webp?v=1773915185&width=1426",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "a-matter-of-concrete",
+    "name": "A Matter of Concrete",
+    "city": "Rotterdam",
+    "country": "Netherlands",
+    "region": "Europe",
+    "founded": "Est. 2018",
+    "url": "https://amatterofconcrete.com/",
+    "live_url": "https://amatterofconcrete.com/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [
+      "dayglow_us",
+      "sigma_uk",
+      "eightounce_ca"
+    ],
+    "score": 85.4,
+    "scraped_prod": {
+      "title": "A Matter Of Concrete — Specialty Coffee — About Us",
+      "img_url": "https://amatterofconcrete.com/wp-content/uploads/2025/05/32FCE844-F18E-4BD3-9AC9-AB6C47F874FC-749-00001F490AEAE98A.jpg",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "black-and-white",
+    "name": "Black & White Coffee Roasters",
+    "city": "Wake Forest",
+    "country": "United States",
+    "region": "North America",
+    "founded": "Est. 2017",
+    "url": "https://www.blackwhiteroasters.com/",
+    "live_url": "https://www.blackwhiteroasters.com/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [
+      "sigma_uk",
+      "eightounce_ca"
+    ],
+    "score": 85.1,
+    "scraped_prod": {
+      "title": "The Natural",
+      "img_url": "https://www.blackwhiteroasters.com/cdn/shop/files/TheNatural_YearRoundCoffee_Square.jpg?v=1730559832&width=2048",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "drop-coffee",
+    "name": "Drop Coffee",
+    "city": "Stockholm",
+    "country": "Sweden",
+    "region": "Europe",
+    "founded": "Est. 2009",
+    "url": "https://www.dropcoffee.com/",
+    "live_url": "https://www.dropcoffee.com/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [
+      "dayglow_us",
+      "fellow_drops"
+    ],
+    "score": 84.1,
+    "scraped_prod": {
+      "title": "Drop Coffee Roasters - Beverages - Package Inspiration",
+      "img_url": "https://i.pinimg.com/736x/1a/14/aa/1a14aa614afa1d6d6bf3be5aa202aac3.jpg",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "morgon-coffee",
+    "name": "Morgon Coffee Roasters",
+    "city": "Gothenburg",
+    "country": "Sweden",
+    "region": "Europe",
+    "founded": "Est. 2018",
+    "url": "https://www.morgoncoffeeroasters.com/",
+    "live_url": "https://www.morgoncoffeeroasters.com/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [
+      "dayglow_us"
+    ],
+    "score": 82.8,
+    "scraped_prod": {
+      "title": "Coffee Design: Morgon Coffee Roasters In Gothenburg, Sweden | Sprudge Coffee",
+      "img_url": "https://sprudge.com/wp-content/uploads/2021/03/morgon_featured.jpg",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "square-mile",
+    "name": "Square Mile Coffee Roasters",
+    "city": "London",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "founded": "Est. 2008",
+    "url": "https://shop.squaremilecoffee.com/",
+    "live_url": "https://shop.squaremilecoffee.com/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [
+      "eightounce_ca"
+    ],
+    "score": 81.8,
+    "scraped_prod": {
+      "title": "Square Mile Coffee Roasters | One Darnley Road",
+      "img_url": "https://one-darnleyroad.transforms.svdcdn.com/production/work/SquareMileCoffee_Webshop/SquareMile-Packaging-One-Darnley-Road_01.jpg?w=2000&auto=compress%2Cformat&fit=crop&dm=1746691920&s=83321b35eb3af53ab6818ccd69a2c9ad",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "passenger-coffee",
+    "name": "Passenger Coffee",
+    "city": "Lancaster",
+    "country": "United States",
+    "region": "North America",
+    "founded": "Est. 2015",
+    "url": "https://passengercoffee.com/",
+    "live_url": "https://drinkpassenger.com/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [],
+    "score": 81.5,
+    "scraped_prod": {
+      "title": "Stowaway",
+      "img_url": "https://cdn.shopify.com/s/files/1/0631/3734/9822/files/Montecarlos_5lbs_Front_14ef9817-d67d-49ab-a2d4-17ea650764b8.png?v=1746452797",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "momos-coffee",
+    "name": "Momos Coffee",
+    "city": "Busan",
+    "country": "South Korea",
+    "region": "Asia",
+    "founded": "Est. 2007",
+    "url": "https://en.momos.co.kr/",
+    "live_url": "https://en.momos.co.kr/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [
+      "dayglow_us",
+      "eightounce_ca"
+    ],
+    "score": 81.1,
+    "scraped_prod": {
+      "title": "[Momos Coffee] Mucho Berry Blend Beans 2 Types (Select 1)",
+      "img_url": "http://www.kurlyglobal.com/cdn/shop/files/b0f04af0-1ade-4da2-9c5e-1fb63a70fc4b.jpg?v=1775179310",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "market-lane",
+    "name": "Market Lane Coffee",
+    "city": "Melbourne",
+    "country": "Australia",
+    "region": "Oceania",
+    "founded": "Est. 2009",
+    "url": "https://marketlane.com.au/",
+    "live_url": "https://marketlane.com.au/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [
+      "dayglow_us"
+    ],
+    "score": 80.8,
+    "scraped_prod": {
+      "title": "Our New Coffee Bags | Market Lane Coffee",
+      "img_url": "http://marketlane.com.au/cdn/shop/articles/Market-Lane-New-Bag-Packaging_54345818-8558-455d-af31-ec3bd2b2dadc.jpg?v=1760495757",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "heart-roasters",
+    "name": "Heart Coffee Roasters",
+    "city": "Portland",
+    "country": "United States",
+    "region": "North America",
+    "founded": "Est. 2009",
+    "url": "https://www.heartroasters.com/",
+    "live_url": "https://www.heartroasters.com/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [],
+    "score": 80.5,
+    "scraped_prod": {
+      "title": "heart sample pack – Heart Coffee Roasters",
+      "img_url": "http://www.heartroasters.com/cdn/shop/files/sample_box_open_hands_a45723ab-a83a-4161-9fbf-6db6619d943f.jpg?v=1762457062",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "colonna-coffee",
+    "name": "Colonna Coffee",
+    "city": "Bath",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "founded": "Est. 2009",
+    "url": "https://colonnacoffee.com/",
+    "live_url": "https://colonnacoffee.com/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [
+      "eightounce_ca"
+    ],
+    "score": 79.8,
+    "scraped_prod": {
+      "title": "All 3 Beans – Colonna",
+      "img_url": "http://colonnacoffee.com/cdn/shop/files/All_3_Premade_October_2aa43535-9809-4e7e-9856-eefea4aa8210.png?v=1794324175",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "five-elephant",
+    "name": "Five Elephant",
+    "city": "Berlin",
+    "country": "Germany",
+    "region": "Europe",
+    "founded": "Est. 2010",
+    "url": "https://www.fiveelephant.com/",
+    "live_url": "https://www.fiveelephant.com/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [
+      "dayglow_us"
+    ],
+    "score": 78.8,
+    "scraped_prod": {
+      "title": "Five Elephant.",
+      "img_url": "https://www.fiveelephant.com/cdn/shop/t/44/assets/fe-hero-holiday-coffees.jpg?v=125615247322867245361793955709",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "mame-coffee",
+    "name": "MAME",
+    "city": "Zurich",
+    "country": "Switzerland",
+    "region": "Europe",
+    "founded": "Est. 2016",
+    "url": "https://mame.coffee/",
+    "live_url": "https://mame.coffee/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [
+      "dayglow_us",
+      "eightounce_ca"
+    ],
+    "score": 78.6,
+    "scraped_prod": {
+      "title": "Panama Geisha Christmas Party",
+      "img_url": "https://cdn.shopify.com/s/files/1/0761/2412/7279/files/PanamaGeishaChristamasPartyCoffee.png?v=1796047746",
+      "price": "123.00",
+      "source": "shopify"
+    }
+  },
+  {
+    "slug": "weekenders-coffee",
+    "name": "Weekenders Coffee",
+    "city": "Kyoto",
+    "country": "Japan",
+    "region": "Asia",
+    "founded": "Est. 2005",
+    "url": "https://www.weekenderscoffee.com/",
+    "live_url": "https://www.weekenderscoffee.com/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [],
+    "score": 78.5,
+    "scraped_prod": {
+      "title": "Weekenders Coffee | Espresso Blend - Coffee Omakase",
+      "img_url": "https://coffeeomakasehk.com/wp-content/uploads/2024/03/weekenders-coffee-espresso-blend.jpg",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "ilse-coffee",
+    "name": "Ilse Coffee",
+    "city": "North Canaan",
+    "country": "United States",
+    "region": "North America",
+    "founded": "Est. 2019",
+    "url": "https://ilsecoffee.com/",
+    "live_url": "https://ilsecoffee.com/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [
+      "dayglow_us",
+      "sigma_uk"
+    ],
+    "score": 78.1,
+    "scraped_prod": {
+      "title": "Honduras | Jeimy Aguilar",
+      "img_url": "https://cdn.shopify.com/s/files/1/0152/2565/1254/files/Jeimy.jpg?v=1793977526",
+      "price": "25.00",
+      "source": "shopify"
+    }
+  },
+  {
+    "slug": "gardelli",
+    "name": "Gardelli Specialty Coffees",
+    "city": "Forlì",
+    "country": "Italy",
+    "region": "Europe",
+    "founded": "Est. 2010",
+    "url": "https://shop.gardellicoffee.com/",
+    "live_url": "https://shop.gardellicoffee.com/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [],
+    "score": 77.5,
+    "scraped_prod": {
+      "title": "Nestor Lasso Aji",
+      "img_url": "https://gardellicoffee.b-cdn.net/7770/nestor-lasso-aji-colombia.jpg",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "the-barn",
+    "name": "The Barn",
+    "city": "Berlin",
+    "country": "Germany",
+    "region": "Europe",
+    "founded": "Est. 2010",
+    "url": "https://thebarn.de/",
+    "live_url": "https://thebarn.de/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [
+      "dayglow_us",
+      "eightounce_ca"
+    ],
+    "score": 76.6,
+    "scraped_prod": {
+      "title": "The Barn - Genesis Collaboration / Coffee | Eight Ounce Coffee",
+      "img_url": "https://eightouncecoffee.com/cdn/shop/files/7_36667126-d4bd-4765-9d09-a66824310f24.png?v=1786643063&width=1000",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "proud-mary",
+    "name": "Proud Mary",
+    "city": "Melbourne",
+    "country": "Australia",
+    "region": "Oceania",
+    "founded": "Est. 2009",
+    "url": "https://proudmarycoffee.com.au/",
+    "live_url": "https://www.proudmarycoffee.com.au/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [
+      "eightounce_ca"
+    ],
+    "score": 76.3,
+    "scraped_prod": {
+      "title": "Humbler Blend – Proud Mary Coffee USA",
+      "img_url": "https://proudmarycoffee.com/cdn/shop/files/WrightC_Humbler_RenderV2.png?v=1741210455",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "assembly-coffee",
+    "name": "Assembly Coffee",
+    "city": "London",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "founded": "Est. 2015",
+    "url": "https://assemblycoffee.co.uk/",
+    "live_url": "https://assemblycoffee.co.uk/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [],
+    "score": 76.0,
+    "scraped_prod": {
+      "title": "Nick​ Mabey／Michael​ Cleland インタビュー | Assembly Coffee | TYPICA",
+      "img_url": "https://typica.jp/cms/wp-content/uploads/2021/12/Assembly_02-1200x801.jpeg",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "subtext-coffee",
+    "name": "Subtext Coffee Roasters",
+    "city": "Toronto",
+    "country": "Canada",
+    "region": "North America",
+    "founded": "Est. 2018",
+    "url": "https://www.subtext.coffee/",
+    "live_url": "https://www.subtext.coffee/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [
+      "dayglow_us",
+      "sigma_uk",
+      "eightounce_ca"
+    ],
+    "score": 75.9,
+    "scraped_prod": {
+      "title": "Get a Coffee Subscription with Subtext | Subtext Coffee, Toronto ON – Subtext  Coffee Roasters",
+      "img_url": "https://i.shgcdn.com/6a1c8f03-f86f-4155-81e9-fbf253835200/-/format/auto/-/preview/3000x3000/-/quality/lighter/",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "bonanza-coffee",
+    "name": "Bonanza Coffee Roasters",
+    "city": "Berlin",
+    "country": "Germany",
+    "region": "Europe",
+    "founded": "Est. 2006",
+    "url": "https://bonanzacoffee.de/",
+    "live_url": "https://bonanzacoffee.de/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [
+      "dayglow_us"
+    ],
+    "score": 75.3,
+    "scraped_prod": {
+      "title": "Bonanza Coffee] Dark Roast Beans 250g – Kurly USA",
+      "img_url": "http://www.kurlyglobal.com/cdn/shop/files/efeeb1fd-969d-4e37-9de6-26f54f2304ee.jpg?v=1752686323",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "luna-coffee",
+    "name": "Luna Coffee",
+    "city": "Vancouver",
+    "country": "Canada",
+    "region": "North America",
+    "founded": "Est. 2017",
+    "url": "https://enjoylunacoffee.com/",
+    "live_url": "https://enjoylunacoffee.com/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [
+      "dayglow_us",
+      "eightounce_ca"
+    ],
+    "score": 74.6,
+    "scraped_prod": {
+      "title": "Luna Coffee 12 Oz Retail Bags - Luna Caffe Roasters",
+      "img_url": "https://www.lunacaffe.com/wp-content/uploads/2020/08/original-56.jpg",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "september-coffee",
+    "name": "September Coffee Co.",
+    "city": "Ottawa",
+    "country": "Canada",
+    "region": "North America",
+    "founded": "Est. 2022",
+    "url": "https://september.coffee/",
+    "live_url": "https://september.coffee/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [],
+    "score": 74.0,
+    "scraped_prod": {
+      "title": "September Coffee Company",
+      "img_url": "http://september.coffee/cdn/shop/files/FrontBag_-_Pink_Background_3f399fad-9661-409d-bc17-1d5a73a51be4.jpg?v=1675114512",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "standout-coffee",
+    "name": "Standout Coffee",
+    "city": "Stockholm",
+    "country": "Sweden",
+    "region": "Europe",
+    "founded": "Est. 2018",
+    "url": "https://www.standoutcoffee.com/",
+    "live_url": "https://www.standoutcoffee.com/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [
+      "dayglow_us",
+      "sigma_uk"
+    ],
+    "score": 73.1,
+    "scraped_prod": {
+      "title": "The Daybreak- Your Everyday Espresso - 1kg of whole beans / Espresso",
+      "img_url": "https://www.standoutcoffee.com/cdn/shop/files/The_Daybreak.jpg?v=1764747823&width=1920",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "calendar-coffee",
+    "name": "Calendar Coffee",
+    "city": "Galway",
+    "country": "Ireland",
+    "region": "Europe",
+    "founded": "Est. 2018",
+    "url": "https://calendarcoffee.ie/",
+    "live_url": "https://calendarcoffee.ie/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [
+      "dayglow_us"
+    ],
+    "score": 72.8,
+    "scraped_prod": {
+      "title": "Chelbesa | Ethiopia | Espresso",
+      "img_url": "http://calendarcoffee.ie/cdn/shop/files/Chelbesa_Ethiopia_Espresso_6812e053-5991-4e02-9b8f-fc8d06f1e139.png?v=1787924158&width=1200",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "datura-coffee",
+    "name": "Datura",
+    "city": "Paris",
+    "country": "France",
+    "region": "Europe",
+    "founded": "Est. 2023",
+    "url": "https://daturacoffee.com/",
+    "live_url": "https://daturacoffee.com/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [
+      "dayglow_us",
+      "sigma_uk"
+    ],
+    "score": 72.6,
+    "scraped_prod": {
+      "title": "Datura – Gerba Dogo : r/pourover",
+      "img_url": "https://i.redd.it/7blz8ulja91h1.jpg",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "simple-kaffa",
+    "name": "Simple Kaffa",
+    "city": "Taipei",
+    "country": "Taiwan",
+    "region": "Asia",
+    "founded": "Est. 2011",
+    "url": "https://simplekaffa.com/",
+    "live_url": "https://simplekaffa.com/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [],
+    "score": 72.5,
+    "scraped_prod": {
+      "title": "Amazing coffee from Simple Kaffa 興波咖啡 : r/pourover",
+      "img_url": "https://i.redd.it/ts0ckssl1z8b1.png",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "frukt-coffee",
+    "name": "Frukt Coffee Roasters",
+    "city": "Turku",
+    "country": "Finland",
+    "region": "Europe",
+    "founded": "Est. 2018",
+    "url": "https://frukt.coffee/",
+    "live_url": "https://www.frukt.coffee/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [
+      "dayglow_us",
+      "sigma_uk"
+    ],
+    "score": 71.6,
+    "scraped_prod": {
+      "title": "Fruits & Roots Coffee Roasters | Columbus Coffee Roaster & Coffee Cart",
+      "img_url": "http://fruitsandroots.com/cdn/shop/files/Fruits_Roots_Social_Image.png?v=1777322620",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "substance-cafe",
+    "name": "Substance Café",
+    "city": "Paris",
+    "country": "France",
+    "region": "Europe",
+    "founded": "Est. 2015",
+    "url": "https://substancecafe.com/",
+    "live_url": "https://www.substancecafe.com/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [],
+    "score": 70.5,
+    "scraped_prod": {
+      "title": "Types of Coffee Packaging: A Comprehensive Guide- baishen",
+      "img_url": "https://www.bsflexpack.com/wp-content/uploads/2025/07/coffee-bags-with-valve.webp",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "archers-coffee",
+    "name": "Archers Coffee",
+    "city": "Sharjah",
+    "country": "United Arab Emirates",
+    "region": "Middle East & Africa",
+    "founded": "Est. 2018",
+    "url": "https://archerscoffee.com/",
+    "live_url": "https://archerscoffee.com/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [],
+    "score": 69.5,
+    "scraped_prod": {
+      "title": "Specialty Coffee & Green Beans | Roastery in UAE | Archers Coffee",
+      "img_url": "https://archerscoffee.com/cdn/shop/files/DSC09715_1_720x.jpg?v=1794235112",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "monogram-coffee",
+    "name": "Monogram Coffee",
+    "city": "Calgary",
+    "country": "Canada",
+    "region": "North America",
+    "founded": "Est. 2014",
+    "url": "https://monogramcoffee.com/",
+    "live_url": "https://monogramcoffee.com/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [
+      "dayglow_us",
+      "eightounce_ca"
+    ],
+    "score": 69.1,
+    "scraped_prod": {
+      "title": "Monogram Warmth Blend | Medium Roast Espresso Beans – Coffee Addicts",
+      "img_url": "https://coffeeaddicts.ca/cdn/shop/files/Warmth_Espresso.jpg?v=1764023767&width=1600",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "bluebird-coffee",
+    "name": "Bluebird Coffee Roastery",
+    "city": "Howick",
+    "country": "South Africa",
+    "region": "Middle East & Africa",
+    "founded": "Est. 2016",
+    "url": "https://bluebirdcoffeeroastery.co.za/",
+    "live_url": "https://www.bluebirdcoffeeroastery.co.za/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [],
+    "score": 69.0,
+    "scraped_prod": {
+      "title": "Single Origin Favorites Sample Pack – Bluebird Coffee",
+      "img_url": "http://bluebirdcoffee.shop/cdn/shop/products/LABEL5_12oz_on_bag_70941e09-2035-4940-8609-121b25db83c3.jpg?v=1669753315",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "hex-coffee",
+    "name": "HEX Coffee Roasters",
+    "city": "Charlotte",
+    "country": "United States",
+    "region": "North America",
+    "founded": "Est. 2015",
+    "url": "https://hex.coffee/",
+    "live_url": "https://hex.coffee/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [],
+    "score": 68.5,
+    "scraped_prod": {
+      "title": "Kecho Anderacha • Honey",
+      "img_url": "https://cdn.shopify.com/s/files/1/1867/9531/files/Kecho_Anderecha_10oz_Box.webp?v=1795189277",
+      "price": "24.00",
+      "source": "shopify"
+    }
+  },
+  {
+    "slug": "tandem-coffee",
+    "name": "Tandem Coffee Roasters",
+    "city": "Portland, ME",
+    "country": "United States",
+    "region": "North America",
+    "founded": "Est. 2012",
+    "url": "https://www.tandemcoffee.com/",
+    "live_url": "https://www.tandemcoffee.com/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [],
+    "score": 68.0,
+    "scraped_prod": {
+      "title": "Palace Diner — Shop — Ladies Invited Coffee",
+      "img_url": "http://static1.squarespace.com/static/54b1df11e4b0366643720cdd/58345563bebafbb1e66b6bf3/5aec80f888251b8a935e2c4a/1715098910156/Ladies+Invited.jpg?format=1500w",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "hatch-crafted",
+    "name": "Hatch",
+    "city": "Markham",
+    "country": "Canada",
+    "region": "North America",
+    "founded": "Est. 2015",
+    "url": "https://www.hatchcrafted.com/",
+    "live_url": "https://hatchcrafted.com/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [
+      "eightounce_ca"
+    ],
+    "score": 67.8,
+    "scraped_prod": {
+      "title": "Hatch - Gamma",
+      "img_url": "http://eightouncecoffee.com/cdn/shop/products/hatch_gamma.jpeg?v=1660600974",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "fuglen",
+    "name": "Fuglen Coffee Roasters",
+    "city": "Oslo",
+    "country": "Norway",
+    "region": "Europe",
+    "founded": "Est. 1963",
+    "url": "https://www.fuglencoffee.jp/",
+    "live_url": "https://fuglencoffee.jp/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [
+      "dayglow_us"
+    ],
+    "score": 67.3,
+    "scraped_prod": {
+      "title": "Drip Bags/Subscriptions – FUGLEN COFFEE ROASTERS TOKYO",
+      "img_url": "https://fuglencoffee.jp/cdn/shop/files/DSCF0925.jpg?v=1792479174&width=1946",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "kurasu",
+    "name": "Kurasu",
+    "city": "Kyoto",
+    "country": "Japan",
+    "region": "Asia",
+    "founded": "Est. 2016",
+    "url": "https://kurasu.kyoto/",
+    "live_url": "https://kurasu.kyoto/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [
+      "dayglow_us",
+      "eightounce_ca"
+    ],
+    "score": 67.1,
+    "scraped_prod": {
+      "title": "Coffee – Kurasu Singapore",
+      "img_url": "https://kurasu.sg/cdn/shop/products/File.jpg?v=1725001611&width=940",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "philocoffea",
+    "name": "Philocoffea",
+    "city": "Funabashi",
+    "country": "Japan",
+    "region": "Asia",
+    "founded": "Est. 2018",
+    "url": "https://philocoffea.com/",
+    "live_url": "https://philocoffea.com/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [],
+    "score": 66.0,
+    "scraped_prod": {
+      "title": "PHILOCOFFEA, Omotesando",
+      "img_url": "https://cdn.emgoto.com/coffee/philocoffea-omotesando/DSCF2326-1200w.webp",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "onibus-coffee",
+    "name": "Onibus Coffee",
+    "city": "Tokyo",
+    "country": "Japan",
+    "region": "Asia",
+    "founded": "Est. 2012",
+    "url": "https://onibuscoffee.com/",
+    "live_url": "https://onibuscoffee.com/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [],
+    "score": 65.0,
+    "scraped_prod": {
+      "title": "エチオピア / グジ ディムトゥ",
+      "img_url": "https://cdn.shopify.com/s/files/1/0099/0075/2932/files/ethiopia_bcab6c39-5789-4482-84b1-2fe9af6cfe35.png?v=1725346118",
+      "price": "1782",
+      "source": "shopify"
+    }
+  },
+  {
+    "slug": "lilo-coffee",
+    "name": "LiLo Coffee Roasters",
+    "city": "Osaka",
+    "country": "Japan",
+    "region": "Asia",
+    "founded": "Est. 2014",
+    "url": "https://coffee.liloinveve.com/",
+    "live_url": "https://coffee.liloinveve.com/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [
+      "dayglow_us"
+    ],
+    "score": 64.8,
+    "scraped_prod": {
+      "title": "LiLo COFFEE COLORFUL Blend ~2026 Winter~",
+      "img_url": "https://cdn.shopify.com/s/files/1/0061/9714/9751/files/colorfulblend2026autumn1.jpg?v=1787623442",
+      "price": "1050",
+      "source": "shopify"
+    }
+  },
+  {
+    "slug": "coffee-county",
+    "name": "Coffee County",
+    "city": "Kurume",
+    "country": "Japan",
+    "region": "Asia",
+    "founded": "Est. 2013",
+    "url": "https://coffeecounty.cc/",
+    "live_url": "https://coffeecounty.cc/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [],
+    "score": 64.5,
+    "scraped_prod": {
+      "title": "Private Reserve Coffee 5 lb. Bag Wholebean",
+      "img_url": "https://cdn11.bigcommerce.com/s-4iv4za1ziu/images/stencil/1280x1280/products/457/7180/5lb-Private-Reserve-Coffee-Wholebean_web__10740.1697035768.jpg?c=1",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "single-o",
+    "name": "Single O",
+    "city": "Sydney",
+    "country": "Australia",
+    "region": "Oceania",
+    "founded": "Est. 2003",
+    "url": "https://singleo.com.au/",
+    "live_url": "https://singleo.com.au/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [
+      "sigma_uk",
+      "eightounce_ca",
+      "fellow_drops"
+    ],
+    "score": 63.9,
+    "scraped_prod": {
+      "title": "Parachutes – Single O",
+      "img_url": "https://singleo.com.au/cdn/shop/files/Single-O-Parachutes-Reimagined-Ethiopia-Gara-Agena-PDP-1x1.jpg?v=1789724509&width=800",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "fritz-coffee",
+    "name": "Fritz Coffee Company",
+    "city": "Seoul",
+    "country": "South Korea",
+    "region": "Asia",
+    "founded": "Est. 2014",
+    "url": "https://en.fritz.co.kr/",
+    "live_url": "https://en.fritz.co.kr/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [],
+    "score": 63.5,
+    "scraped_prod": {
+      "title": "[Fritz] Blended Coffee Beans 200g (Seoul Cinema)",
+      "img_url": "http://www.kurlyglobal.com/cdn/shop/files/1d088e2b-7466-4af3-af22-72fd0a785cdc.jpg?v=1752680503",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "terarosa",
+    "name": "Terarosa Coffee",
+    "city": "Gangneung",
+    "country": "South Korea",
+    "region": "Asia",
+    "founded": "Est. 2002",
+    "url": "https://www.terarosa.com/",
+    "live_url": "https://www.terarosa.com/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [],
+    "score": 63.0,
+    "scraped_prod": {
+      "title": "Terarosa Coffee] Coffee Drip Bag Sampler – Gochujar Global",
+      "img_url": "https://cdn.shopify.com/s/files/1/2995/2038/files/Terarosa_Coffee_Handdrip_Coffee-HeroImage-3_1024x1024.jpg?v=1582982632",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "code-black",
+    "name": "Code Black Coffee",
+    "city": "Melbourne",
+    "country": "Australia",
+    "region": "Oceania",
+    "founded": "Est. 2012",
+    "url": "https://codeblackcoffee.com.au/",
+    "live_url": "https://codeblackcoffee.com.au/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [],
+    "score": 62.5,
+    "scraped_prod": {
+      "title": "Code Black Coffee x Decaffeinated Espresso Bundle",
+      "img_url": "http://codeblackcoffee.com.au/cdn/shop/files/decaf_bundle.png?v=1740355311",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "seven-seeds",
+    "name": "Seven Seeds",
+    "city": "Melbourne",
+    "country": "Australia",
+    "region": "Oceania",
+    "founded": "Est. 2007",
+    "url": "https://sevenseeds.com.au/",
+    "live_url": "https://sevenseeds.com.au/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [],
+    "score": 62.0,
+    "scraped_prod": {
+      "title": "Christmas Cake Espresso Blend",
+      "img_url": "https://cdn.shopify.com/s/files/1/0168/5442/files/ChristmasCake_Bag.png?v=1795667824",
+      "price": "29.00",
+      "source": "shopify"
+    }
+  },
+  {
+    "slug": "prolog-coffee",
+    "name": "Prolog Coffee",
+    "city": "Copenhagen",
+    "country": "Denmark",
+    "region": "Europe",
+    "founded": "Est. 2016",
+    "url": "https://prologcoffee.com/",
+    "live_url": "https://www.prologcoffee.com/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [
+      "dayglow_us",
+      "sigma_uk"
+    ],
+    "score": 61.6,
+    "scraped_prod": {
+      "title": "Ground Coffee - Prologue / Coarse",
+      "img_url": "https://storyville.com/cdn/shop/files/11.25.26.PRO.png?v=1795666442",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "small-batch",
+    "name": "Small Batch Roasting Co.",
+    "city": "Melbourne",
+    "country": "Australia",
+    "region": "Oceania",
+    "founded": "Est. 2008",
+    "url": "https://www.smallbatch.com.au/",
+    "live_url": "https://www.smallbatch.com.au/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [],
+    "score": 61.0,
+    "scraped_prod": {
+      "title": "Coffee. Curated. Roaster Roundups: Small Batch Roasting Co. | Australia -  Food. Curated.",
+      "img_url": "https://foodcurated.com/wp-content/uploads/2018/04/Attachment-8-950x535.jpeg",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "swerl-coffee",
+    "name": "Swerl Coffee Roasters",
+    "city": "Falkenberg",
+    "country": "Sweden",
+    "region": "Europe",
+    "founded": "Est. 2020",
+    "url": "https://www.swerl.se/",
+    "live_url": "https://swerl.se/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [
+      "dayglow_us",
+      "sigma_uk"
+    ],
+    "score": 60.6,
+    "scraped_prod": {
+      "title": "Test Roast - 1000 g – Swerl Coffee Roasters",
+      "img_url": "http://swerl.se/cdn/shop/files/PhotoRoom-20231012_171425.png?v=1697123814",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "artificer-coffee",
+    "name": "Artificer Specialty Coffee",
+    "city": "Sydney",
+    "country": "Australia",
+    "region": "Oceania",
+    "founded": "Est. 2014",
+    "url": "https://artificercoffee.com/",
+    "live_url": "https://artificercoffee.com/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [],
+    "score": 60.5,
+    "scraped_prod": {
+      "title": "Artificer Coffee for Eastern Hill General Supplies Blend | 250g Coffee Beans",
+      "img_url": "http://easternhillgs.com/cdn/shop/files/Artificer_Coffee_Seasonal_Blend_EHGS_600x.png?v=1790414324",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "rose-coffee",
+    "name": "Rose Coffee Roasters",
+    "city": "Zurich",
+    "country": "Switzerland",
+    "region": "Europe",
+    "founded": "Est. 2021",
+    "url": "https://rose-coffee.com/",
+    "live_url": "https://rose-coffee.com/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [
+      "dayglow_us",
+      "sigma_uk"
+    ],
+    "score": 60.1,
+    "scraped_prod": {
+      "title": "White Rose Coffee Roasters Cattle Market Espresso Arabica Roasted Coffee -  Shop",
+      "img_url": "https://cdn.shopify.com/s/files/1/0027/4654/8291/files/IMG_3323.jpg?v=1781513865",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "coffea-circulor",
+    "name": "Coffea Circulor",
+    "city": "Gothenburg",
+    "country": "Sweden",
+    "region": "Europe",
+    "founded": "Est. 2010",
+    "url": "https://coffeacirculor.com/",
+    "live_url": "https://coffeacirculor.com/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [],
+    "score": 59.5,
+    "scraped_prod": {
+      "title": "Coffea Circulor — Bean Portal",
+      "img_url": "http://static1.squarespace.com/static/5560e1dae4b07a2428ee290e/t/5ee0a29a2f400d1075be26cd/1591779996343/coffea-circulor-social.JPG?format=1500w",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "man-versus-machine",
+    "name": "Man Versus Machine",
+    "city": "Munich",
+    "country": "Germany",
+    "region": "Europe",
+    "founded": "Est. 2014",
+    "url": "https://mvsm.coffee/",
+    "live_url": "https://mvsm.coffee/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [],
+    "score": 58.0,
+    "scraped_prod": {
+      "title": "Drip Coffee Bags Brazil Natural | MVSM Coffee – MAN VERSUS MACHINE COFFEE  ROASTERS",
+      "img_url": "https://mvsm.coffee/cdn/shop/files/Drip_Brazil_Packung_grande.jpg?v=1790253913",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "kaffeelix",
+    "name": "Kaffeelix",
+    "city": "St. Pölten",
+    "country": "Austria",
+    "region": "Europe",
+    "founded": "Est. 2010",
+    "url": "https://kaffeelix.at/",
+    "live_url": "https://kaffeelix.at/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [
+      "dayglow_us",
+      "eightounce_ca"
+    ],
+    "score": 57.6,
+    "scraped_prod": {
+      "title": "Kaffeelix - Inza Regional",
+      "img_url": "http://eightouncecoffee.com/cdn/shop/files/da0d398c-e42c-40f2-84bf-19098336a6ff.png?v=1763670329",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "jb-kaffee",
+    "name": "JB Kaffee",
+    "city": "Dachau",
+    "country": "Germany",
+    "region": "Europe",
+    "founded": "Est. 2010",
+    "url": "https://www.jbkaffee.de/",
+    "live_url": "https://jbkaffee.de/de",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [],
+    "score": 57.5,
+    "scraped_prod": {
+      "title": "Seasonal Single Origin Coffee Subscription | JJ Bean Coffee",
+      "img_url": "https://jjbeancoffee.com/cdn/shop/files/JJ-Bag-Mockup-SINGLE-ORIGIN.jpg?v=1785949761&width=1600",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "19grams",
+    "name": "19grams",
+    "city": "Berlin",
+    "country": "Germany",
+    "region": "Europe",
+    "founded": "Est. 2002",
+    "url": "https://19grams.coffee/",
+    "live_url": "https://19grams.coffee/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [
+      "dayglow_us"
+    ],
+    "score": 57.3,
+    "scraped_prod": {
+      "title": "LOVE BEANS – Valentinstagskaffee | 19grams",
+      "img_url": "https://19grams.coffee/cdn/shop/files/Valentines_Kinky_Mocks.jpg?v=1770711499&width=1500",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "fjord-coffee",
+    "name": "Fjord Coffee Roasters",
+    "city": "Berlin",
+    "country": "Germany",
+    "region": "Europe",
+    "founded": "Est. 2016",
+    "url": "https://fjord-coffee.de/",
+    "live_url": "https://fjord-coffee.de/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [],
+    "score": 57.0,
+    "scraped_prod": {
+      "title": "Mr. Kresten Thøgersen インタビュー | Fjord Coffee Roasters Berlin | TYPICA",
+      "img_url": "https://typica.coffee/cdn-cgi/image/quality=50,format=auto/https://typica.coffee/en/wp-content/uploads/2025/05/Fjord_2021_13-960x1200.jpeg",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "casino-mocca",
+    "name": "Casino Mocca",
+    "city": "Budapest",
+    "country": "Hungary",
+    "region": "Europe",
+    "founded": "Est. 2013",
+    "url": "https://casinomocca.com/",
+    "live_url": "https://casinomocca.com/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [],
+    "score": 55.5,
+    "scraped_prod": {
+      "title": "Kofio.co",
+      "img_url": "https://st.kofio.co/img_product/kD15UFHBolpzLKT/18668/sq_zU6yx7w1qSFmehPLKZA9_476.png",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "doubleshot",
+    "name": "Doubleshot",
+    "city": "Prague",
+    "country": "Czech Republic",
+    "region": "Europe",
+    "founded": "Est. 2010",
+    "url": "https://www.doubleshot.cz/",
+    "live_url": "https://www.doubleshot.cz/cs",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [
+      "eightounce_ca"
+    ],
+    "score": 55.3,
+    "scraped_prod": {
+      "title": "Coffee - DoubleShot Coffee Company",
+      "img_url": "http://www.doubleshotcoffee.com/cdn/shop/files/IMG_6978_0e749d10-48f5-462e-911f-79fe8cc3585e_600x.heic?v=1795107304",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "fathers-coffee",
+    "name": "Father’s Coffee Roastery",
+    "city": "Ostrava",
+    "country": "Czech Republic",
+    "region": "Europe",
+    "founded": "Est. 2018",
+    "url": "https://fathers.cz/",
+    "live_url": "https://fathers.cz/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [],
+    "score": 55.0,
+    "scraped_prod": {
+      "title": "Kofio.co",
+      "img_url": "https://st.kofio.co/img_product/73XcFvutxIVr2GC/22791/Xgy7x6RsMfbzHS9lp2GY_441.png",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "3fe-coffee",
+    "name": "3fe",
+    "city": "Dublin",
+    "country": "Ireland",
+    "region": "Europe",
+    "founded": "Est. 2009",
+    "url": "https://3fe.com/",
+    "live_url": "https://3fe.com/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [
+      "eightounce_ca"
+    ],
+    "score": 54.8,
+    "scraped_prod": {
+      "title": "3fe Christmas Blend",
+      "img_url": "https://cdn.shopify.com/s/files/1/0696/8528/1020/files/Christmas250g2026.001.png?v=1794225230",
+      "price": "13.00",
+      "source": "shopify"
+    }
+  },
+  {
+    "slug": "process-coffee",
+    "name": "Process",
+    "city": "Belfast",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "founded": "Est. 2021",
+    "url": "https://process.coffee/",
+    "live_url": "https://process.coffee/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [
+      "dayglow_us"
+    ],
+    "score": 54.3,
+    "scraped_prod": {
+      "title": "Solutions to Coffee Bean Packaging Printing and Making - KETE",
+      "img_url": "https://www.ketegroup.com/wp-content/uploads/2023/05/Packaged-Coffee-Bean.jpg",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "origin-coffee",
+    "name": "Origin Coffee",
+    "city": "Porthleven",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "founded": "Est. 2004",
+    "url": "https://www.origincoffee.co.uk/",
+    "live_url": "https://www.origincoffee.co.uk/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [
+      "dayglow_us",
+      "sigma_uk",
+      "eightounce_ca",
+      "fellow_drops"
+    ],
+    "score": 54.2,
+    "scraped_prod": {
+      "title": "Single Origin Coffee 3 Bag Sampler",
+      "img_url": "https://i0.wp.com/www.hiddenfortresscoffee.com/wp-content/uploads/2015/12/3xsampler.jpg?fit=1000%2C1054&ssl=1",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "sweven-coffee",
+    "name": "Sweven Coffee",
+    "city": "Bristol",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "founded": "Est. 2019",
+    "url": "https://swevencoffee.co.uk/",
+    "live_url": "https://swevencoffee.co.uk/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [
+      "dayglow_us"
+    ],
+    "score": 53.8,
+    "scraped_prod": {
+      "title": "El Encanto – Ají",
+      "img_url": "https://cdn.shopify.com/s/files/1/0976/7157/7984/files/ElEncanto.jpg?v=1796063482",
+      "price": "24.00",
+      "source": "shopify"
+    }
+  },
+  {
+    "slug": "special-guests",
+    "name": "Special Guests Coffee",
+    "city": "London",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "founded": "Est. 2022",
+    "url": "https://specialguestscoffee.com/",
+    "live_url": "https://specialguestscoffee.com/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [
+      "dayglow_us"
+    ],
+    "score": 53.3,
+    "scraped_prod": {
+      "title": "Amazon.com: Noveread 100 Sets Wedding Party Favors for Guests Coffee Bean  Bags Bulk The Perfect Blend Bags Kraft Paper Gift Bag with Mini Wooden  Clips Thank You Gift for Cookies Bridal Wedding,",
+      "img_url": "https://m.media-amazon.com/images/I/715mBfMdjOL.jpg",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "round-hill",
+    "name": "Round Hill Roastery",
+    "city": "Bath",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "founded": "Est. 2012",
+    "url": "https://www.roundhillroastery.com/",
+    "live_url": "https://roundhillroastery.com/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [
+      "dayglow_us"
+    ],
+    "score": 52.8,
+    "scraped_prod": {
+      "title": "Circles",
+      "img_url": "https://cdn.shopify.com/s/files/1/1756/3979/files/Round-Hill-Roastery-250g-Circels-Brazil.jpg?v=1699021661",
+      "price": "11.00",
+      "source": "shopify"
+    }
+  },
+  {
+    "slug": "mok-coffee",
+    "name": "MOK Coffee",
+    "city": "Brussels",
+    "country": "Belgium",
+    "region": "Europe",
+    "founded": "Est. 2012",
+    "url": "https://mokcoffee.be/",
+    "live_url": "https://mokcoffee.be/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [
+      "dayglow_us",
+      "eightounce_ca"
+    ],
+    "score": 52.1,
+    "scraped_prod": {
+      "title": "Kofio.co",
+      "img_url": "https://st.kofio.co/img_product/AbDckVgPo43jKvd/1927/2lcgfmbzQt1dIGwTLY7k_100158.jpg",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "dark-arts",
+    "name": "Dark Arts Coffee",
+    "city": "London",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "founded": "Est. 2014",
+    "url": "https://www.darkartscoffee.co.uk/",
+    "live_url": "https://www.darkartscoffee.co.uk/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [],
+    "score": 51.5,
+    "scraped_prod": {
+      "title": "Dark Arts Blend – Salt City Coffee",
+      "img_url": "https://www.saltcitycoffee.com/cdn/shop/products/DarkArts.png?v=1668025862&width=1445",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "moklair",
+    "name": "Moklair",
+    "city": "Reims",
+    "country": "France",
+    "region": "Europe",
+    "founded": "Est. 2017",
+    "url": "https://moklair.com/",
+    "live_url": "https://moklair.com/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [
+      "dayglow_us",
+      "eightounce_ca"
+    ],
+    "score": 50.6,
+    "scraped_prod": {
+      "title": "Amazon.com: Coffee Bags with Valve (60 PCS,16oz/1lb) Black Side Color High  Barrier Aluminum Foil Flat Bottom Standing Coffee Beans Storage Packaging  Bags, Reusable Heat Seal Side Zipper Pouches for Small Busines :",
+      "img_url": "https://m.media-amazon.com/images/I/61-h3uDMYKL._AC_UF894,1000_QL80_.jpg",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "kb-coffee",
+    "name": "KB Coffee Roasters",
+    "city": "Paris",
+    "country": "France",
+    "region": "Europe",
+    "founded": "Est. 2015",
+    "url": "https://kbcoffeeroasters.com/",
+    "live_url": "https://kbcoffeeroasters.com/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [],
+    "score": 50.0,
+    "scraped_prod": {
+      "title": "KB Coffee Roasters Aroma Nativo RY 491 HH | NORDIC BEAN",
+      "img_url": "https://nordicbean.com/cdn/shop/files/kb_aroma-nativo-ry-491-hh_label.png?v=1792427377&width=3840",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "terres-de-cafe",
+    "name": "Terres de Café",
+    "city": "Paris",
+    "country": "France",
+    "region": "Europe",
+    "founded": "Est. 2009",
+    "url": "https://www.terresdecafe.com/",
+    "live_url": "https://www.terresdecafe.com/fr",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [],
+    "score": 49.5,
+    "scraped_prod": {
+      "title": "Speciality Coffee: Whole Bean",
+      "img_url": "https://www.terresdecafe.com/9658-home_default/coffee-dipilto-viejo.webp",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "ditta-artigianale",
+    "name": "Ditta Artigianale",
+    "city": "Florence",
+    "country": "Italy",
+    "region": "Europe",
+    "founded": "Est. 2013",
+    "url": "https://dittaartigianale.com/",
+    "live_url": "https://dittaartigianale.com/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [
+      "eightounce_ca"
+    ],
+    "score": 49.3,
+    "scraped_prod": {
+      "title": "Specialty Coffee: Discover All Our Artisanal Coffees – Ditta Artigianale",
+      "img_url": "https://dittaartigianale.com/cdn/shop/files/specialty_coffee_box_roasters_choise_simple_box_2.png?v=1736784145&width=1100",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "bob-coffee-lab",
+    "name": "BOB Coffee Lab",
+    "city": "Bucharest",
+    "country": "Romania",
+    "region": "Europe",
+    "founded": "Est. 2018",
+    "url": "https://bob.coffee/",
+    "live_url": "https://bob.coffee/ro",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [],
+    "score": 48.0,
+    "scraped_prod": {
+      "title": "Alexandru Niculae インタビュー | Bob Coffee Lab | TYPICA",
+      "img_url": "https://typica.coffee/en/wp-content/uploads/2025/05/BOB_17.jpeg",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "right-side-coffee",
+    "name": "Right Side Coffee",
+    "city": "Castelldefels",
+    "country": "Spain",
+    "region": "Europe",
+    "founded": "Est. 2012",
+    "url": "https://www.rightsidecoffee.com/",
+    "live_url": "https://www.rightsidecoffee.com/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [
+      "dayglow_us"
+    ],
+    "score": 47.8,
+    "scraped_prod": {
+      "title": "Detergente cafeteras Cafetto EVO 1kg",
+      "img_url": "https://cdn.shopify.com/s/files/1/0858/2801/0328/files/DetergenteECOparacafeteraespresso_12e36590-eec6-41fb-97c0-dbe0946aa4cd.png?v=1740511546",
+      "price": "24.00",
+      "source": "shopify"
+    }
+  },
+  {
+    "slug": "hola-coffee",
+    "name": "Hola Coffee Roasters",
+    "city": "Madrid",
+    "country": "Spain",
+    "region": "Europe",
+    "founded": "Est. 2016",
+    "url": "https://hola.coffee/",
+    "live_url": "https://hola.coffee/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [],
+    "score": 47.5,
+    "scraped_prod": {
+      "title": "Hola Coffee, adiós old bag – Hola Coffee Roasters",
+      "img_url": "http://hola.coffee/cdn/shop/articles/WhatsApp-Image-2022-03-29-at-5_53_41-PM_jpeg_1200x1200.jpg?v=1692375999",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "nylon-coffee",
+    "name": "Nylon Coffee Roasters",
+    "city": "Singapore",
+    "country": "Singapore",
+    "region": "Asia",
+    "founded": "Est. 2012",
+    "url": "https://nylon.coffee/",
+    "live_url": "https://nylon.coffee/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [],
+    "score": 46.5,
+    "scraped_prod": {
+      "title": "Costa Rica Finca Licho",
+      "img_url": "https://cdn.shopify.com/s/files/1/0571/5358/5227/files/licho-white.jpg?v=1795664189",
+      "price": "38.00",
+      "source": "shopify"
+    }
+  },
+  {
+    "slug": "cupping-room",
+    "name": "Cupping Room",
+    "city": "Hong Kong",
+    "country": "Hong Kong",
+    "region": "Asia",
+    "founded": "Est. 2011",
+    "url": "https://cuppingroom.hk/",
+    "live_url": "https://cuppingroom.hk/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [
+      "dayglow_us",
+      "eightounce_ca"
+    ],
+    "score": 46.1,
+    "scraped_prod": {
+      "title": "Cupping Room | Cupping Room",
+      "img_url": "https://dev.gols.com.hk/eccurate_cms_uat/uploads/website_sections/section_image_1_2_1705292322.webp",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "homeground-coffee",
+    "name": "Homeground Coffee Roasters",
+    "city": "Singapore",
+    "country": "Singapore",
+    "region": "Asia",
+    "founded": "Est. 2018",
+    "url": "https://homegroundcoffeeroasters.com/",
+    "live_url": "https://homegroundcoffeeroasters.com/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [],
+    "score": 46.0,
+    "scraped_prod": {
+      "title": "Recurring Filter Subscription",
+      "img_url": "https://homegroundcoffeeroasters.com/cdn/shop/files/Homeground125gBag_Square.png?v=1764916321",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "one-half-coffee",
+    "name": "One Half Coffee",
+    "city": "Petaling Jaya",
+    "country": "Malaysia",
+    "region": "Asia",
+    "founded": "Est. 2019",
+    "url": "https://onehalfcoffee.com/",
+    "live_url": "https://www.onehalfcoffee.com/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [
+      "eightounce_ca"
+    ],
+    "score": 45.8,
+    "scraped_prod": {
+      "title": "Home New 2023 - MTPak Coffee",
+      "img_url": "https://mtpak.coffee/wp-content/uploads/2023/10/coffee-bag-with-card-slot-one-half-coffee-1.jpg",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "20grams",
+    "name": "20grams Coffee Roastery",
+    "city": "Singapore",
+    "country": "Singapore",
+    "region": "Asia",
+    "founded": "Est. 2016",
+    "url": "https://20gramscoffeeroastery.com/",
+    "live_url": "https://20gramscoffeeroastery.com/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [],
+    "score": 45.5,
+    "scraped_prod": {
+      "title": "Brazil Fazenda Matão Coffee Beans – 20 Grams Coffee Roasters",
+      "img_url": "http://20gr.coffee/cdn/shop/files/01067069.jpg?v=1740783653",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "hydrangea-coffee",
+    "name": "Hydrangea Coffee Roasters",
+    "city": "Berkeley",
+    "country": "United States",
+    "region": "North America",
+    "founded": "Est. 2022",
+    "url": "https://hydrangea.coffee/",
+    "live_url": "https://hydrangea.coffee/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [
+      "sigma_uk",
+      "eightounce_ca"
+    ],
+    "score": 44.6,
+    "scraped_prod": {
+      "title": "Roaster's Choice Subscription – Hydrangea Coffee Roasters",
+      "img_url": "https://hydrangea.coffee/cdn/shop/files/DSC_4848.jpg?v=1731346374&width=1946",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "flower-child",
+    "name": "Flower Child Coffee",
+    "city": "Oakland",
+    "country": "United States",
+    "region": "North America",
+    "founded": "Est. 2021",
+    "url": "https://flowerchildcoffee.com/",
+    "live_url": "https://flowerchildcoffee.com/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [
+      "sigma_uk"
+    ],
+    "score": 44.3,
+    "scraped_prod": {
+      "title": "2 Bag Subscription",
+      "img_url": "http://flowerchildcoffee.com/cdn/shop/files/BOMBAFINAL.jpg?v=1711146642",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "oma-coffee",
+    "name": "OMA Specialty Coffee",
+    "city": "Hong Kong",
+    "country": "Hong Kong",
+    "region": "Asia",
+    "founded": "Est. 2019",
+    "url": "https://www.omacoffeeroaster.com/",
+    "live_url": "https://omacoffeeroaster.com/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [],
+    "score": 44.0,
+    "scraped_prod": {
+      "title": "Specialty Coffee Beans Online Sydney | Panorama Coffee",
+      "img_url": "https://panoramacoffee.com.au/cdn/shop/files/20260107_113704.jpg?v=1767753762&width=533",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "botz-coffee",
+    "name": "Botz Coffee",
+    "city": "Whiting",
+    "country": "United States",
+    "region": "North America",
+    "founded": "Est. 2021",
+    "url": "https://botz-coffee.com/",
+    "live_url": "https://botz-coffee.com/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [
+      "dayglow_us"
+    ],
+    "score": 43.3,
+    "scraped_prod": {
+      "title": "How long to rest? : r/pourover",
+      "img_url": "https://preview.redd.it/how-long-to-rest-v0-c2dzne9r2xog1.jpeg?auto=webp&s=91ee42257d71754399586e723c5cfc3dbb19f880",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "george-howell",
+    "name": "George Howell Coffee",
+    "city": "Acton",
+    "country": "United States",
+    "region": "North America",
+    "founded": "Est. 2004",
+    "url": "https://georgehowellcoffee.com/",
+    "live_url": "https://georgehowellcoffee.com/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [],
+    "score": 42.0,
+    "scraped_prod": {
+      "title": "Wholesale",
+      "img_url": "https://georgehowellcoffee.com/cdn/shop/files/87-DSC01363_Resized1.jpg?v=1785778203&width=1400",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "counter-culture",
+    "name": "Counter Culture Coffee",
+    "city": "Durham",
+    "country": "United States",
+    "region": "North America",
+    "founded": "Est. 1995",
+    "url": "https://counterculturecoffee.com/",
+    "live_url": "https://counterculturecoffee.com/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [],
+    "score": 41.5,
+    "scraped_prod": {
+      "title": "Best Sellers Bundle | Two 12 oz Year-Round Bags",
+      "img_url": "http://counterculturecoffee.com/cdn/shop/files/Best_Sellers.png?v=1794927911",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "verve-coffee",
+    "name": "Verve Coffee Roasters",
+    "city": "Santa Cruz",
+    "country": "United States",
+    "region": "North America",
+    "founded": "Est. 2007",
+    "url": "https://www.vervecoffee.com/",
+    "live_url": "https://www.vervecoffee.com/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [],
+    "score": 40.5,
+    "scraped_prod": {
+      "title": "Streetlevel",
+      "img_url": "https://www.vervecoffee.com/cdn/shop/files/Streetlevel-1kg-Silo.png?v=1770070331&width=1500",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "cat-and-cloud",
+    "name": "Cat & Cloud Coffee",
+    "city": "Santa Cruz",
+    "country": "United States",
+    "region": "North America",
+    "founded": "Est. 2016",
+    "url": "https://catandcloud.com/",
+    "live_url": "https://catandcloud.com/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [],
+    "score": 40.0,
+    "scraped_prod": {
+      "title": "The Answer",
+      "img_url": "https://cdn.shopify.com/s/files/1/0851/9402/files/TheAnswer-white.png?v=1726698448",
+      "price": "16.40",
+      "source": "shopify"
+    }
+  },
+  {
+    "slug": "blendin-coffee",
+    "name": "BlendIn Coffee Club",
+    "city": "Sugar Land",
+    "country": "United States",
+    "region": "North America",
+    "founded": "Est. 2017",
+    "url": "https://blendincoffeeclub.com/",
+    "live_url": "https://blendincoffeeclub.com/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [],
+    "score": 39.5,
+    "scraped_prod": {
+      "title": "BlendIn Coffee Club - Built by Flywheel Co.",
+      "img_url": "https://flywheel.co/storage/projects/blendin-coffee-club/blend-in-packaging-gallery-4.jpg",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "archetype-coffee",
+    "name": "Archetype Coffee",
+    "city": "Omaha",
+    "country": "United States",
+    "region": "North America",
+    "founded": "Est. 2014",
+    "url": "https://drinkarchetype.com/",
+    "live_url": "https://drinkarchetype.com/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [],
+    "score": 39.0,
+    "scraped_prod": {
+      "title": "Archetype Espresso | Atkinsons Coffee Roasters",
+      "img_url": "https://www.atkinsonscoffee.com/wp-content/uploads/2025/03/archetype-new-bag.webp",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "madcap-coffee",
+    "name": "Madcap Coffee",
+    "city": "Grand Rapids",
+    "country": "United States",
+    "region": "North America",
+    "founded": "Est. 2008",
+    "url": "https://madcapcoffee.com/",
+    "live_url": "https://www.madcapcoffee.com/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [],
+    "score": 38.5,
+    "scraped_prod": {
+      "title": "Madcap Coffee Bolt Blend Coffee Beans, 12 oz, Food | Crate & Barrel",
+      "img_url": "https://cb.scene7.com/is/image/Crate/MadcapCffBoltBldSSS24_VND",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "phil-and-sebastian",
+    "name": "Phil & Sebastian",
+    "city": "Calgary",
+    "country": "Canada",
+    "region": "North America",
+    "founded": "Est. 2007",
+    "url": "https://philsebastian.com/",
+    "live_url": "https://philsebastian.com/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [
+      "dayglow_us",
+      "eightounce_ca"
+    ],
+    "score": 38.1,
+    "scraped_prod": {
+      "title": "Coffee with Your Logo – Phil & Sebastian Coffee Roasters",
+      "img_url": "http://philsebastian.com/cdn/shop/files/three-bags-square-1200.jpg?v=1791593952&width=1024",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "olympia-coffee",
+    "name": "Olympia Coffee",
+    "city": "Olympia",
+    "country": "United States",
+    "region": "North America",
+    "founded": "Est. 2005",
+    "url": "https://www.olympiacoffee.com/",
+    "live_url": "https://www.olympiacoffee.com/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [],
+    "score": 38.0,
+    "scraped_prod": {
+      "title": "Olympia Coffee Big Truck Blend, 12oz",
+      "img_url": "https://www.olympiacoffee.com/cdn/shop/files/Big_Truck.png?v=1776922931&width=1080",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "rosso-coffee",
+    "name": "Rosso Coffee Roasters",
+    "city": "Calgary",
+    "country": "Canada",
+    "region": "North America",
+    "founded": "Est. 2007",
+    "url": "https://www.rossocoffeeroasters.com/",
+    "live_url": "https://www.rossocoffeeroasters.com/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [
+      "eightounce_ca"
+    ],
+    "score": 37.8,
+    "scraped_prod": {
+      "title": "Fruit Cake / Guatemala 300g",
+      "img_url": "https://cdn.shopify.com/s/files/1/0400/2001/files/R_26-so-fruit-cake.png?v=1795195649",
+      "price": "30.00",
+      "source": "shopify"
+    }
+  },
+  {
+    "slug": "kuma-coffee",
+    "name": "Kuma Coffee",
+    "city": "Seattle",
+    "country": "United States",
+    "region": "North America",
+    "founded": "Est. 2007",
+    "url": "https://www.kumacoffee.com/",
+    "live_url": "https://www.kumacoffee.com/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [],
+    "score": 37.5,
+    "scraped_prod": {
+      "title": "Classic – Kuma Coffee",
+      "img_url": "https://www.kumacoffee.com/cdn/shop/files/Blend_Bags_White_Shopify_01.jpg?v=1711073987",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "pilot-coffee",
+    "name": "Pilot Coffee Roasters",
+    "city": "Toronto",
+    "country": "Canada",
+    "region": "North America",
+    "founded": "Est. 2009",
+    "url": "https://pilotcoffeeroasters.com/",
+    "live_url": "https://pilotcoffeeroasters.com/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [
+      "eightounce_ca"
+    ],
+    "score": 36.8,
+    "scraped_prod": {
+      "title": "Monument Blend Dark Roast Coffee | Pilot Coffee Roasters",
+      "img_url": "https://pilotcoffeeroasters.com/cdn/shop/files/Product_Badge_Monument_300g_WB.jpg?v=1740712701&width=1024",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "pergamino",
+    "name": "Pergamino Café",
+    "city": "Medellín",
+    "country": "Colombia",
+    "region": "Latin America",
+    "founded": "Est. 2012",
+    "url": "https://us.pergamino.co/",
+    "live_url": "https://us.pergamino.co/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [],
+    "score": 35.5,
+    "scraped_prod": {
+      "title": "Amazon.com : Whole bean Pergamino coffee (Pck of 2) 12.6 oz - 360g Sweet  and soft Pergamino Colombian Coffee Bean Coffee Whole Bean Pergamino  lomaverde en grano : Grocery & Gourmet Food",
+      "img_url": "https://m.media-amazon.com/images/I/51gkyTbLfdL._AC_UF894,1000_QL80_.jpg",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "amor-perfecto",
+    "name": "Amor Perfecto",
+    "city": "Bogotá",
+    "country": "Colombia",
+    "region": "Latin America",
+    "founded": "Est. 1997",
+    "url": "https://cafeamorperfecto.com/",
+    "live_url": "https://cafeamorperfecto.com/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [],
+    "score": 35.0,
+    "scraped_prod": {
+      "title": "Coffee Subscription – 2 Packs (12.3 oz / 350 g) – Amor Perfecto Coffee",
+      "img_url": "https://amorperfecto.coffee/wp-content/uploads/2025/04/insignia_suscription-1-430x430.png",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "flight-coffee",
+    "name": "Flight Coffee",
+    "city": "Wellington",
+    "country": "New Zealand",
+    "region": "Oceania",
+    "founded": "Est. 2009",
+    "url": "https://flightcoffee.co.nz/",
+    "live_url": "https://flightcoffee.co.nz/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [],
+    "score": 34.0,
+    "scraped_prod": {
+      "title": "BLEND 6 X 1KG PACK - SAVE 20% – Flight Coffee",
+      "img_url": "https://flightcoffee.co.nz/cdn/shop/files/Flight_Coffee_June25_Social-40.jpg?v=1755049765&width=2048",
+      "price": "",
+      "source": "serper"
+    }
+  },
+  {
+    "slug": "supreme-coffee",
+    "name": "Coffee Supreme",
+    "city": "Wellington",
+    "country": "New Zealand",
+    "region": "Oceania",
+    "founded": "Est. 1993",
+    "url": "https://coffeesupreme.com/",
+    "live_url": "https://coffeesupreme.com/",
+    "ok": true,
+    "has_ref": true,
+    "purv_hits": [],
+    "score": 33.5,
+    "scraped_prod": {
+      "title": "Brazil Bob-O-Link",
+      "img_url": "https://cdn.shopify.com/s/files/1/0172/5642/files/NZ_Coffee-Supreme_Brazil-Bob-O-Link_250g.png?v=1784749862",
+      "price": "23.00",
+      "source": "shopify"
+    }
+  }
+]

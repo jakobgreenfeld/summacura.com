@@ -7,6 +7,16 @@ services:
     domains:
       - summacura.com
       - www.summacura.com
+    routes:
+      - type: redirect
+        source: /watchmakers/*
+        destination: /lists/
+      - type: redirect
+        source: /shoemakers/*
+        destination: /lists/
+      - type: redirect
+        source: /literary-presses/*
+        destination: /lists/
     headers:
       - path: /*
         name: X-Frame-Options
@@ -17,3 +27,6 @@ services:
       - path: /*
         name: Strict-Transport-Security
         value: max-age=31536000
+      - path: /illus/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
