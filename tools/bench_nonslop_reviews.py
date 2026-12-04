@@ -97,6 +97,7 @@ CATALOG_SPEC: list[dict[str, Any]] = [
         "products": [
             {
                 "slug": "1zpresso-jx-pro",
+                "brand": "1Zpresso",
                 "name": "1Zpresso JX-Pro / Q2 Manual Coffee Grinder",
                 "tier": "craft",
                 "amz_query": "1Zpresso JX-Pro OR 1Zpresso Q2 Manual Coffee Grinder",
@@ -106,6 +107,7 @@ CATALOG_SPEC: list[dict[str, Any]] = [
             },
             {
                 "slug": "baratza-encore",
+                "brand": "Baratza",
                 "name": "Baratza Encore Conical Burr Coffee Grinder",
                 "tier": "craft",
                 "amz_query": "Baratza Encore Conical Burr Coffee Grinder",
@@ -115,6 +117,7 @@ CATALOG_SPEC: list[dict[str, Any]] = [
             },
             {
                 "slug": "fellow-ode-gen2",
+                "brand": "Fellow",
                 "name": "Fellow Ode Brew Grinder Gen 2",
                 "tier": "craft",
                 "amz_query": "Fellow Ode Brew Grinder Gen 2",
@@ -124,6 +127,7 @@ CATALOG_SPEC: list[dict[str, Any]] = [
             },
             {
                 "slug": "kingrinder-k6",
+                "brand": "KINGrinder",
                 "name": "KINGrinder K6 Manual Coffee Grinder",
                 "tier": "craft",
                 "amz_query": "KINGrinder K6 Manual Coffee Grinder",
@@ -133,6 +137,7 @@ CATALOG_SPEC: list[dict[str, Any]] = [
             },
             {
                 "slug": "oxo-brew-conical",
+                "brand": "OXO",
                 "name": "OXO Brew Conical Burr Coffee Grinder",
                 "tier": "mid",
                 "amz_query": "OXO Brew Conical Burr Coffee Grinder",
@@ -142,6 +147,7 @@ CATALOG_SPEC: list[dict[str, Any]] = [
             },
             {
                 "slug": "capresso-infinity",
+                "brand": "Capresso",
                 "name": "Capresso Infinity Conical Burr Grinder",
                 "tier": "mid",
                 "amz_query": "Capresso Infinity Conical Burr Grinder",
@@ -151,6 +157,7 @@ CATALOG_SPEC: list[dict[str, Any]] = [
             },
             {
                 "slug": "cuisinart-dbm-8",
+                "brand": "Cuisinart",
                 "name": "Cuisinart DBM-8 Supreme Grind Automatic Burr Mill",
                 "tier": "mid",
                 "amz_query": "Cuisinart DBM-8 Supreme Grind Automatic Burr Mill",
@@ -160,6 +167,7 @@ CATALOG_SPEC: list[dict[str, Any]] = [
             },
             {
                 "slug": "javapresse-manual",
+                "brand": "JavaPresse",
                 "name": "JavaPresse Manual Coffee Grinder",
                 "tier": "slop",
                 "amz_query": "JavaPresse Manual Coffee Grinder",
@@ -169,6 +177,7 @@ CATALOG_SPEC: list[dict[str, Any]] = [
             },
             {
                 "slug": "krups-fast-touch",
+                "brand": "Krups",
                 "name": "Krups Fast Touch Electric Spice and Coffee Grinder",
                 "tier": "slop",
                 "amz_query": "Krups Fast Touch Electric Coffee Grinder F203",
@@ -178,6 +187,7 @@ CATALOG_SPEC: list[dict[str, Any]] = [
             },
             {
                 "slug": "shardor-electric",
+                "brand": "SHARDOR",
                 "name": "SHARDOR Electric Coffee Grinder",
                 "tier": "slop",
                 "amz_query": "SHARDOR Coffee Grinder Electric",
@@ -197,6 +207,7 @@ CATALOG_SPEC: list[dict[str, Any]] = [
         "products": [
             {
                 "slug": "all-clad-d3-skillet",
+                "brand": "All-Clad",
                 "name": "All-Clad D3 3-Ply Stainless Steel Fry Pan",
                 "tier": "craft",
                 "amz_query": "All-Clad D3 Stainless Steel Fry Pan 10 Inch OR 12 Inch",
@@ -206,6 +217,7 @@ CATALOG_SPEC: list[dict[str, Any]] = [
             },
             {
                 "slug": "lodge-cast-iron",
+                "brand": "Lodge",
                 "name": "Lodge Cast Iron Skillet (10.25\" / 12\")",
                 "tier": "craft",
                 "amz_query": "Lodge Pre-Seasoned Cast Iron Skillet 10.25 Inch OR 12 Inch",
@@ -215,6 +227,7 @@ CATALOG_SPEC: list[dict[str, Any]] = [
             },
             {
                 "slug": "debuyer-mineral-b",
+                "brand": "De Buyer",
                 "name": "De Buyer Mineral B Carbon Steel Fry Pan",
                 "tier": "craft",
                 "amz_query": "De Buyer Mineral B Carbon Steel Fry Pan",
@@ -224,6 +237,7 @@ CATALOG_SPEC: list[dict[str, Any]] = [
             },
             {
                 "slug": "tramontina-tri-ply",
+                "brand": "Tramontina",
                 "name": "Tramontina Tri-Ply Clad Stainless Steel Fry Pan",
                 "tier": "craft",
                 "amz_query": "Tramontina Tri-Ply Clad Stainless Steel Fry Pan",
@@ -233,6 +247,7 @@ CATALOG_SPEC: list[dict[str, Any]] = [
             },
             {
                 "slug": "hexclad-hybrid",
+                "brand": "HexClad",
                 "name": "HexClad Hybrid Nonstick Frying Pan",
                 "tier": "mid",
                 "amz_query": "HexClad Hybrid Nonstick Frying Pan 10 Inch OR 12 Inch",
@@ -242,6 +257,7 @@ CATALOG_SPEC: list[dict[str, Any]] = [
             },
             {
                 "slug": "our-place-always-pan",
+                "brand": "Our Place",
                 "name": "Our Place Always Pan 2.0",
                 "tier": "mid",
                 "amz_query": "Our Place Always Pan 2.0",
@@ -251,6 +267,7 @@ CATALOG_SPEC: list[dict[str, Any]] = [
             },
             {
                 "slug": "tfal-ultimate-nonstick",
+                "brand": "T-fal",
                 "name": "T-fal Ultimate Hard Anodized Nonstick Fry Pan",
                 "tier": "mid",
                 "amz_query": "T-fal Ultimate Hard Anodized Nonstick Fry Pan 10 Inch OR 12 Inch",
@@ -260,6 +277,7 @@ CATALOG_SPEC: list[dict[str, Any]] = [
             },
             {
                 "slug": "carote-granite",
+                "brand": "CAROTE",
                 "name": "CAROTE Nonstick Granite Frying Pan",
                 "tier": "slop",
                 "amz_query": "CAROTE Nonstick Frying Pan Skillet Granite",
@@ -269,6 +287,7 @@ CATALOG_SPEC: list[dict[str, Any]] = [
             },
             {
                 "slug": "sensarte-nonstick",
+                "brand": "SENSARTE",
                 "name": "SENSARTE Nonstick Frying Pan Skillet",
                 "tier": "slop",
                 "amz_query": "SENSARTE Nonstick Frying Pan Skillet",
@@ -278,6 +297,7 @@ CATALOG_SPEC: list[dict[str, Any]] = [
             },
             {
                 "slug": "greenlife-ceramic",
+                "brand": "GreenLife",
                 "name": "GreenLife Soft Grip Ceramic Nonstick Frypan",
                 "tier": "slop",
                 "amz_query": "GreenLife Soft Grip Healthy Ceramic Nonstick Frypan",
@@ -297,6 +317,7 @@ CATALOG_SPEC: list[dict[str, Any]] = [
         "products": [
             {
                 "slug": "mac-mth-80",
+                "brand": "MAC Knife",
                 "name": "MAC Knife Professional 8\" Chef’s Knife (MTH-80)",
                 "tier": "craft",
                 "amz_query": "MAC Knife Professional Hollow Edge Chef Knife MTH-80",
@@ -306,6 +327,7 @@ CATALOG_SPEC: list[dict[str, Any]] = [
             },
             {
                 "slug": "tojiro-dp-f808",
+                "brand": "Tojiro",
                 "name": "Tojiro DP Cobalt Alloy VG-10 Gyuto 210mm (F-808)",
                 "tier": "craft",
                 "amz_query": "Tojiro DP Gyuto 210mm F-808 Chef Knife",
@@ -315,6 +337,7 @@ CATALOG_SPEC: list[dict[str, Any]] = [
             },
             {
                 "slug": "wusthof-classic-8",
+                "brand": "Wusthof",
                 "name": "Wüsthof Classic 8\" Chef’s Knife",
                 "tier": "craft",
                 "amz_query": "Wusthof Classic 8 Inch Chef Knife",
@@ -324,6 +347,7 @@ CATALOG_SPEC: list[dict[str, Any]] = [
             },
             {
                 "slug": "victorinox-fibrox-8",
+                "brand": "Victorinox",
                 "name": "Victorinox Fibrox Pro 8\" Chef’s Knife",
                 "tier": "craft",
                 "amz_query": "Victorinox Fibrox Pro 8 Inch Chef Knife",
@@ -333,6 +357,7 @@ CATALOG_SPEC: list[dict[str, Any]] = [
             },
             {
                 "slug": "mercer-8-chef",
+                "brand": "Mercer Culinary",
                 "name": "Mercer Culinary Renaissance / Millennia 8\" Chef’s Knife",
                 "tier": "mid",
                 "amz_query": "Mercer Culinary 8-Inch Chef Knife Renaissance OR Millennia",
@@ -342,6 +367,7 @@ CATALOG_SPEC: list[dict[str, Any]] = [
             },
             {
                 "slug": "henckels-statement-8",
+                "brand": "Henckels",
                 "name": "Henckels Statement / Forged Premio 8\" Chef’s Knife",
                 "tier": "mid",
                 "amz_query": "Henckels 8-Inch Chef Knife Statement OR Forged Premio",
@@ -351,6 +377,7 @@ CATALOG_SPEC: list[dict[str, Any]] = [
             },
             {
                 "slug": "babish-8-chef",
+                "brand": "Babish",
                 "name": "Babish High-Carbon 8\" Chef’s Knife",
                 "tier": "mid",
                 "amz_query": "Babish 8 Inch Chef Knife",
@@ -360,6 +387,7 @@ CATALOG_SPEC: list[dict[str, Any]] = [
             },
             {
                 "slug": "paudin-8-chef",
+                "brand": "PAUDIN",
                 "name": "PAUDIN 8\" Chef Knife",
                 "tier": "slop",
                 "amz_query": "PAUDIN 8 Inch Chef Knife",
@@ -369,6 +397,7 @@ CATALOG_SPEC: list[dict[str, Any]] = [
             },
             {
                 "slug": "mosfiata-8-chef",
+                "brand": "MOSFiATA",
                 "name": "MOSFiATA 8\" Super Sharp Chef’s Knife",
                 "tier": "slop",
                 "amz_query": "MOSFiATA 8 Inch Chef Knife",
@@ -378,6 +407,7 @@ CATALOG_SPEC: list[dict[str, Any]] = [
             },
             {
                 "slug": "astercook-8-chef",
+                "brand": "Astercook",
                 "name": "Astercook 8\" Chef Knife",
                 "tier": "slop",
                 "amz_query": "Astercook 8 Inch Chef Knife",
@@ -840,6 +870,226 @@ def harvest_reviews(catalog: dict[str, Any], secrets: dict[str, str]) -> dict[st
     return data
 
 
+CN_HUB_RE = re.compile(
+    r"(?:youxiangongsi|(?:shenzhen|guangzhou|yiwu|dongguan)shi|"
+    r"\b(?:shenzhen|changsha|wenzhou|jinhua|yangjiang|yiwu|zhejiang|guangdong)\b|"
+    r"\b(?:network technology|biotechnology|information technology|e-commerce|shuaishuai technologies)\b)",
+    re.I,
+)
+INDIVIDUAL_TM_RE = re.compile(r"^[A-Z]{2,15},\s*[A-Z][A-Za-z\s-]{1,20}$")
+WY_MAILDROP_RE = re.compile(r"(?:109 E 17th St.*Cheyenne|30 N Gould St.*Sheridan)", re.I)
+SHELL_TM_RE = re.compile(r"\b(?:media llc|marketing llc|global sourcing limited)\b", re.I)
+
+
+def parse_sp_profile(sp_html: str) -> dict[str, Any]:
+    bname = ""
+    bn_m = re.search(
+        r"Business Name:\s*</span>\s*(?:<span[^>]*>)?\s*([^<]+)",
+        sp_html,
+        re.S | re.I,
+    )
+    if bn_m:
+        bname = clean_html_text(bn_m.group(1))
+    else:
+        idx = sp_html.find("Business Name")
+        if idx != -1:
+            blk = clean_html_text(re.sub(r"<[^>]+>", "\n", sp_html[idx : idx + 400]))
+            parts = [ln.strip() for ln in blk.splitlines() if ln.strip() and "Business Name" not in ln]
+            if parts:
+                bname = parts[0]
+
+    addr_lines: list[str] = []
+    idx = sp_html.find("Business Address:")
+    if idx != -1:
+        chunk = sp_html[idx : idx + 1500]
+        end_m = re.search(r'class="a-declarative"|Detailed Seller Information|Customer Service', chunk)
+        if end_m:
+            chunk = chunk[: end_m.start()]
+        raw_lines = re.sub(r"<[^>]+>", "\n", chunk)
+        for ln in raw_lines.splitlines():
+            ln = clean_html_text(ln)
+            if ln and "Business Address" not in ln:
+                addr_lines.append(ln)
+
+    country = ""
+    for ln in reversed(addr_lines):
+        if re.fullmatch(r"[A-Z]{2}", ln):
+            country = ln
+            break
+        if "TAIWAN" in ln.upper():
+            country = "TW"
+            break
+    return {
+        "business_name": bname,
+        "address_lines": addr_lines,
+        "seller_country": country,
+    }
+
+
+def lookup_justia_trademark(brand: str, serper_key: str) -> dict[str, Any]:
+    hits = serper_search(f'site:trademarks.justia.com "{brand}"', serper_key, num=3)
+    brand_low = brand.lower().split()[0]
+    for h in hits:
+        title = h.get("title", "")
+        snippet = h.get("snippet", "")
+        combo = f"{title} :: {snippet}"
+        if brand_low not in combo.lower():
+            continue
+        owner = ""
+        # Prefer full untruncated owner from snippet: "... is a trademark of <OWNER>. Filed in ..."
+        sn_m = re.search(
+            r"is a trademark(?: application)? of\s+(.+?)(?:\.\s*Filed in|\.\s*Registered|\s*-\s*Registration|$)",
+            snippet,
+            re.I,
+        )
+        if sn_m:
+            owner = sn_m.group(1).strip().rstrip(".")
+        else:
+            ti_m = re.search(
+                r"Trademark(?: Application)? of\s+([^-–:|]+?)(?:\s*-\s*Registration|\s*\.\.\.|$)",
+                title,
+                re.I,
+            )
+            if ti_m:
+                owner = ti_m.group(1).strip().rstrip(".")
+        yr_m = re.search(r"Filed in [A-Za-z]+\s+\d+\s+\((\d{4})\)", snippet)
+        year = int(yr_m.group(1)) if yr_m else None
+        if owner:
+            return {"tm_owner": owner, "tm_year": year}
+    return {"tm_owner": "", "tm_year": None}
+
+
+def evaluate_seller_gate(
+    seller_info: dict[str, Any], tm_info: dict[str, Any], cat_info: dict[str, Any]
+) -> tuple[bool, list[str]]:
+    flags: list[str] = []
+    country = seller_info.get("seller_country", "")
+    bname = seller_info.get("business_name", "")
+    addr_joined = " ".join(seller_info.get("address_lines", []))
+    tm_owner = tm_info.get("tm_owner", "")
+    tm_year = tm_info.get("tm_year") or 0
+    has_retail = bool(cat_info.get("tcin") or cat_info.get("bb_sku"))
+
+    if country in ("CN", "HK"):
+        flags.append("cn_hk_fba_seller")
+
+    if CN_HUB_RE.search(bname) or CN_HUB_RE.search(tm_owner):
+        flags.append("cn_tech_or_pinyin_shell")
+
+    if (
+        INDIVIDUAL_TM_RE.match(tm_owner)
+        and tm_year >= 2016
+        and country not in ("TW", "JP", "DE", "US", "FR", "CH", "GB")
+        and not has_retail
+    ):
+        flags.append("individual_fba_trademark")
+
+    if WY_MAILDROP_RE.search(addr_joined) or (
+        SHELL_TM_RE.search(tm_owner) and (country in ("CN", "HK") or not cat_info.get("tcin"))
+    ):
+        flags.append("dropship_or_sourcing_shell")
+
+    return bool(flags), flags
+
+
+def audit_sellers(catalog: dict[str, Any], secrets: dict[str, str]) -> dict[str, Any]:
+    cache_path = CACHE_DIR / "sellers.json"
+    sellers = json.loads(cache_path.read_text()) if cache_path.exists() else {}
+    px = secrets.get("WEBSHARE_PROXY", "")
+    proxies = {"http": px, "https": px} if px else None
+    skey = secrets["SERPER_API_KEY"]
+
+    def audit_one(prod: dict[str, Any]) -> tuple[str, dict[str, Any]]:
+        slug = prod["slug"]
+        if slug in sellers and "seller_flagged" in sellers[slug]:
+            return slug, sellers[slug]
+
+        cat_info = catalog.get(slug, {})
+        asins = cat_info.get("asins", [])
+        seller_id = ""
+        seller_asin = ""
+        sp_data: dict[str, Any] = {"business_name": "", "address_lines": [], "seller_country": ""}
+
+        for asin in asins[:3]:
+            if seller_id:
+                break
+            for _ in range(2):
+                try:
+                    r = requests.get(
+                        f"https://www.amazon.com/dp/{asin}",
+                        headers=HEADERS,
+                        proxies=proxies,
+                        timeout=10,
+                    )
+                    if r.status_code == 200 and len(r.text) > 40000:
+                        sids = list(dict.fromkeys(re.findall(r"seller=([A-Z0-9]{10,16})", r.text)))
+                        if sids:
+                            seller_id = sids[0]
+                            seller_asin = asin
+                        break
+                except Exception:
+                    pass
+
+        if seller_id:
+            for _ in range(2):
+                try:
+                    sp = requests.get(
+                        f"https://www.amazon.com/sp?ie=UTF8&seller={seller_id}",
+                        headers=HEADERS,
+                        proxies=proxies,
+                        timeout=10,
+                    )
+                    if sp.status_code == 200 and len(sp.text) > 10000:
+                        sp_data = parse_sp_profile(sp.text)
+                        break
+                except Exception:
+                    pass
+
+        tm_data = lookup_justia_trademark(prod["brand"], skey)
+        flagged, flags = evaluate_seller_gate(sp_data, tm_data, cat_info)
+
+        channel = "3P FBA Seller" if seller_id else "Amazon 1P / Retail"
+        parts = []
+        if sp_data.get("business_name"):
+            cc_lbl = f" ({sp_data['seller_country']})" if sp_data.get("seller_country") else ""
+            parts.append(f"{sp_data['business_name']}{cc_lbl}")
+        else:
+            parts.append(channel)
+        if tm_data.get("tm_owner"):
+            yr_lbl = f" ({tm_data['tm_year']})" if tm_data.get("tm_year") else ""
+            parts.append(f"TM: {tm_data['tm_owner']}{yr_lbl}")
+
+        return slug, {
+            "brand": prod["brand"],
+            "channel": channel,
+            "seller_id": seller_id,
+            "seller_asin": seller_asin,
+            "business_name": sp_data.get("business_name", ""),
+            "address_lines": sp_data.get("address_lines", []),
+            "seller_country": sp_data.get("seller_country", ""),
+            "tm_owner": tm_data.get("tm_owner", ""),
+            "tm_year": tm_data.get("tm_year"),
+            "seller_flagged": flagged,
+            "seller_flags": flags,
+            "seller_summary": sanitize_quote(" · ".join(parts)),
+        }
+
+    all_prods = [p for cat in CATALOG_SPEC for p in cat["products"]]
+    lock = threading.Lock()
+    with ThreadPoolExecutor(5) as ex:
+        for slug, res in ex.map(audit_one, all_prods):
+            with lock:
+                sellers[slug] = res
+                status_tag = "FLAGGED" if res["seller_flagged"] else "OK     "
+                print(
+                    f"  [seller] {slug:24s} -> {status_tag} {res['seller_flags']} | "
+                    f"{res['seller_summary'][:90]}"
+                )
+
+    cache_path.write_text(json.dumps(sellers, indent=2, ensure_ascii=False))
+    return sellers
+
+
 PASS1_PROMPT = """Each numbered line is one buyer review of a consumer kitchen/coffee tool (in any language). For each review return:
 - "s": one of:
   - "best_ever": says or clearly implies this is the best or among the best of this product category they have owned/used, beats other brands/models they tried, or is a buy-it-for-life / endgame upgrade
@@ -1036,6 +1286,7 @@ def is_strict(rid: str, labels: dict[str, Any], scopes: dict[str, Any]) -> bool:
 def score_and_export(
     catalog: dict[str, Any],
     reviews_by_prod: dict[str, Any],
+    sellers_by_prod: dict[str, Any],
     labels: dict[str, Any],
     scopes: dict[str, Any],
 ) -> dict[str, Any]:
@@ -1050,6 +1301,7 @@ def score_and_export(
         for prod in cat["products"]:
             slug = prod["slug"]
             rev_bundle = reviews_by_prod.get(slug, {})
+            sel = sellers_by_prod.get(slug, {})
             meta = rev_bundle.get("meta", {})
             raw_revs = rev_bundle.get("reviews", [])
             labelled = [r for r in raw_revs if r["id"] in labels]
@@ -1140,11 +1392,13 @@ def score_and_export(
                 rated = [r["rating"] for r in raw_revs if r.get("rating")]
                 amz_stars = round(sum(rated) / len(rated), 2) if rated else 0.0
 
+            seller_flagged = bool(sel.get("seller_flagged"))
             cat_rows.append(
                 {
                     "category": cat["category"],
                     "category_title": cat["category_title"],
                     "slug": slug,
+                    "brand": prod["brand"],
                     "name": prod["name"],
                     "tier": prod["tier"],
                     "asins": catalog.get(slug, {}).get("asins", []),
@@ -1163,17 +1417,32 @@ def score_and_export(
                     "failure_share": round(failure_share, 4),
                     "top_defects": top_defects,
                     "disappointed_share": round(disappointed_share, 4),
+                    "seller_flagged": seller_flagged,
+                    "seller_status": "flagged_slop_seller" if seller_flagged else "verified_or_1p",
+                    "seller_flags": sel.get("seller_flags", []),
+                    "seller_country": sel.get("seller_country", ""),
+                    "business_name": sel.get("business_name", ""),
+                    "tm_owner": sel.get("tm_owner", ""),
+                    "tm_year": sel.get("tm_year"),
+                    "seller_summary": sel.get("seller_summary", ""),
                     "best_quote": best_quote,
                     "flaw_quote": flaw_quote,
                 }
             )
 
-        # Assign Amazon Rank (stars desc, then ratings desc) and Summa Cura Non-Slop Rank (wilson_low desc)
+        # Assign Amazon Rank, Review-Only Rank, and Seller-Gated Summa Cura Rank
         amz_sorted = sorted(cat_rows, key=lambda r: (-r["amz_stars"], -r["amz_ratings"], -r["strict_share"]))
         for idx, r in enumerate(amz_sorted, 1):
             r["amz_rank"] = idx
 
-        sc_sorted = sorted(cat_rows, key=lambda r: (-r["wilson_low"], -r["strict_share"], r["failure_share"]))
+        rev_sorted = sorted(cat_rows, key=lambda r: (-r["wilson_low"], -r["strict_share"], r["failure_share"]))
+        for idx, r in enumerate(rev_sorted, 1):
+            r["review_only_rank"] = idx
+
+        sc_sorted = sorted(
+            cat_rows,
+            key=lambda r: (1 if r["seller_flagged"] else 0, -r["wilson_low"], -r["strict_share"], r["failure_share"]),
+        )
         for idx, r in enumerate(sc_sorted, 1):
             r["nonslop_rank"] = idx
             r["rank_shift"] = r["amz_rank"] - r["nonslop_rank"]
@@ -1186,10 +1455,20 @@ def score_and_export(
             [r["amz_stars"] + r["amz_ratings"] * 1e-8 for r in noncraft_rows],
         )
         auc_strict = roc_auc([r["strict_share"] for r in craft_rows], [r["strict_share"] for r in noncraft_rows])
-        auc_wilson = roc_auc([r["wilson_low"] for r in craft_rows], [r["wilson_low"] for r in noncraft_rows])
+        auc_rev_wilson = roc_auc([r["wilson_low"] for r in craft_rows], [r["wilson_low"] for r in noncraft_rows])
+        auc_gated_wilson = roc_auc(
+            [(0.0 if r["seller_flagged"] else 1.0) + r["wilson_low"] for r in craft_rows],
+            [(0.0 if r["seller_flagged"] else 1.0) + r["wilson_low"] for r in noncraft_rows],
+        )
 
         amz_top4_noncraft = sum(1 for r in amz_sorted[:4] if r["tier"] != "craft")
+        rev_top4_noncraft = sum(1 for r in rev_sorted[:4] if r["tier"] != "craft")
         sc_top4_noncraft = sum(1 for r in sc_sorted[:4] if r["tier"] != "craft")
+
+        amz_top4_slop = sum(1 for r in amz_sorted[:4] if r["tier"] == "slop")
+        rev_top4_slop = sum(1 for r in rev_sorted[:4] if r["tier"] == "slop")
+        sc_top4_slop = sum(1 for r in sc_sorted[:4] if r["tier"] == "slop")
+
         split_half = spearman_corr(even_shares, odd_shares)
 
         categories_out.append(
@@ -1200,9 +1479,16 @@ def score_and_export(
                 "metrics": {
                     "auc_amz_stars": round(auc_amz, 3),
                     "auc_strict_share": round(auc_strict, 3),
-                    "auc_wilson_low": round(auc_wilson, 3),
+                    "auc_wilson_low": round(auc_rev_wilson, 3),
+                    "auc_review_only_wilson": round(auc_rev_wilson, 3),
+                    "auc_seller_gated_wilson": round(auc_gated_wilson, 3),
                     "amz_top4_intrusion": amz_top4_noncraft,
+                    "review_only_top4_intrusion": rev_top4_noncraft,
                     "nonslop_top4_intrusion": sc_top4_noncraft,
+                    "amz_top4_slop": amz_top4_slop,
+                    "review_only_top4_slop": rev_top4_slop,
+                    "nonslop_top4_slop": sc_top4_slop,
+                    "sellers_flagged": sum(1 for r in sc_sorted if r["seller_flagged"]),
                     "split_half_spearman": round(split_half, 3),
                     "clean_reviews_sum": sum(r["clean_reviews"] for r in sc_sorted),
                 },
@@ -1218,6 +1504,7 @@ def score_and_export(
         "total_products": len(all_rows),
         "total_clean_reviews": sum(r["clean_reviews"] for r in all_rows),
         "total_promo_dropped": sum(r["promo_dropped"] for r in all_rows),
+        "total_sellers_flagged": sum(1 for r in all_rows if r["seller_flagged"]),
         "auc_amz_stars": round(
             roc_auc(
                 [r["amz_stars"] + r["amz_ratings"] * 1e-8 for r in craft_all],
@@ -1233,13 +1520,29 @@ def score_and_export(
             roc_auc([r["wilson_low"] for r in craft_all], [r["wilson_low"] for r in noncraft_all]),
             3,
         ),
+        "auc_review_only_wilson": round(
+            roc_auc([r["wilson_low"] for r in craft_all], [r["wilson_low"] for r in noncraft_all]),
+            3,
+        ),
+        "auc_seller_gated_wilson": round(
+            roc_auc(
+                [(0.0 if r["seller_flagged"] else 1.0) + r["wilson_low"] for r in craft_all],
+                [(0.0 if r["seller_flagged"] else 1.0) + r["wilson_low"] for r in noncraft_all],
+            ),
+            3,
+        ),
         "amz_top4_intrusions_total": sum(c["metrics"]["amz_top4_intrusion"] for c in categories_out),
+        "review_only_top4_intrusions_total": sum(c["metrics"]["review_only_top4_intrusion"] for c in categories_out),
         "nonslop_top4_intrusions_total": sum(c["metrics"]["nonslop_top4_intrusion"] for c in categories_out),
+        "amz_top4_slop_total": sum(c["metrics"]["amz_top4_slop"] for c in categories_out),
+        "review_only_top4_slop_total": sum(c["metrics"]["review_only_top4_slop"] for c in categories_out),
+        "nonslop_top4_slop_total": sum(c["metrics"]["nonslop_top4_slop"] for c in categories_out),
     }
 
     # Export CSV
     csv_cols = [
-        "category", "nonslop_rank", "amz_rank", "rank_shift", "slug", "name", "tier",
+        "category", "nonslop_rank", "review_only_rank", "amz_rank", "rank_shift", "slug", "brand", "name", "tier",
+        "seller_status", "seller_country", "seller_flags", "business_name", "tm_owner", "tm_year",
         "amz_stars", "amz_ratings", "reviews_total", "clean_reviews", "promo_dropped_pct",
         "strict_count", "strict_share", "wilson_low", "loose_share",
         "upgrade_longevity_share", "shallow_hype_share", "failure_share",
@@ -1250,6 +1553,7 @@ def score_and_export(
         w.writeheader()
         for r in all_rows:
             row_copy = {k: r.get(k) for k in csv_cols}
+            row_copy["seller_flags"] = "; ".join(r.get("seller_flags", []))
             row_copy["top_defects"] = "; ".join(r.get("top_defects", []))
             row_copy["asins"] = ";".join(r.get("asins", []))
             w.writerow(row_copy)
@@ -1271,42 +1575,51 @@ def main() -> None:
     print("\n== 2. Harvesting Amazon US star counts + multi-marketplace & retailer reviews ==")
     reviews_by_prod = harvest_reviews(catalog, secrets)
 
+    print("\n== 2.5 Auditing Amazon Seller Profiles & USPTO Trademarks ==")
+    sellers_by_prod = audit_sellers(catalog, secrets)
+
     low_yield = [s for s, d in reviews_by_prod.items() if len(d.get("reviews", [])) < 20]
     print(f"Products with <20 reviews: {len(low_yield)} -> {low_yield}")
 
     print("\n== 3. Running Two-Pass LLM Review Classification ==")
     labels, scopes = run_llm_passes(reviews_by_prod, secrets)
 
-    print("\n== 4. Computing Wilson Scores, ROC AUCs & Reliability ==")
-    payload = score_and_export(catalog, reviews_by_prod, labels, scopes)
+    print("\n== 4. Computing Wilson Scores, Seller Gate, ROC AUCs & Reliability ==")
+    payload = score_and_export(catalog, reviews_by_prod, sellers_by_prod, labels, scopes)
 
     p = payload["pooled"]
     print(
         f"\nPOOLED ({p['total_products']} products, {p['total_clean_reviews']} clean reviews, "
-        f"{p['total_promo_dropped']} promo dropped):"
+        f"{p['total_promo_dropped']} promo dropped, {p['total_sellers_flagged']} sellers gated):"
     )
     print(
         f"  ROC AUC -> Amazon Stars: {p['auc_amz_stars']:.3f} | "
-        f"Strict Share: {p['auc_strict_share']:.3f} | Wilson Low: {p['auc_wilson_low']:.3f}"
+        f"Review-Only Wilson: {p['auc_review_only_wilson']:.3f} | "
+        f"Seller-Gated Wilson: {p['auc_seller_gated_wilson']:.3f}"
     )
     print(
-        f"  Top-4 Non-Craft Intrusions (out of 12) -> Amazon: {p['amz_top4_intrusions_total']} | "
-        f"Summa Cura Wilson: {p['nonslop_top4_intrusions_total']}"
+        f"  Top-4 Slop (of 12)     -> Amazon: {p['amz_top4_slop_total']} | "
+        f"Review-Only: {p['review_only_top4_slop_total']} | Seller-Gated: {p['nonslop_top4_slop_total']}"
+    )
+    print(
+        f"  Top-4 Non-Craft (of 12)-> Amazon: {p['amz_top4_intrusions_total']} | "
+        f"Review-Only: {p['review_only_top4_intrusions_total']} | Seller-Gated: {p['nonslop_top4_intrusions_total']}"
     )
     for c in payload["categories"]:
         m = c["metrics"]
         print(
-            f"\n[{c['category_title']}] AUC Amz={m['auc_amz_stars']:.3f} vs Wilson={m['auc_wilson_low']:.3f} "
-            f"| Top4 Intrusion Amz={m['amz_top4_intrusion']} -> SC={m['nonslop_top4_intrusion']} "
-            f"| Split-Half r={m['split_half_spearman']:.3f}"
+            f"\n[{c['category_title']}] AUC Amz={m['auc_amz_stars']:.3f} -> RevOnly={m['auc_review_only_wilson']:.3f} "
+            f"-> SellerGated={m['auc_seller_gated_wilson']:.3f} | "
+            f"Top4 Slop {m['amz_top4_slop']}->{m['review_only_top4_slop']}->{m['nonslop_top4_slop']} | "
+            f"Gated={m['sellers_flagged']}"
         )
         for r in c["rows"]:
+            gate_lbl = "GATED" if r["seller_flagged"] else "OK   "
             print(
                 f"  SC#{r['nonslop_rank']:2d} (Amz#{r['amz_rank']:2d}, {r['rank_shift']:+2d}) "
-                f"[{r['tier']:5s}] {r['name'][:38]:38s} "
+                f"[{r['tier']:5s}|{gate_lbl}] {r['name'][:34]:34s} "
                 f"n={r['clean_reviews']:3d} strict={r['strict_share']:5.1%} low={r['wilson_low']:5.1%} "
-                f"hype={r['shallow_hype_share']:4.0%} fail={r['failure_share']:4.0%} "
-                f"amz={r['amz_stars']:.1f}*"
+                f"fail={r['failure_share']:4.0%} amz={r['amz_stars']:.1f}* | {r['seller_summary'][:45]}"
             )
 
 
