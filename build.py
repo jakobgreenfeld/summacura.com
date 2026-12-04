@@ -1499,6 +1499,150 @@ def build_eligibility_page(data: dict) -> str:
     )
 
 
+def build_nonslop_pilot_page(bench_data: dict, lists: list[dict], season: str) -> str:
+    """Internal lab preview: Non-Slop Review Parsing Pilot (noindex, excluded from sitemap)."""
+    pooled = bench_data["pooled"]
+    base_head = head_html(
+        "Non-Slop Review Parsing Pilot (3 Categories) | SUMMA CURA Lab",
+        "Empirical 3-category pilot applying Worth a Journey's two-pass buyer review classification to consumer products.",
+        "/lab/nonslop-pilot/",
+    ).replace(
+        "<meta name=\"viewport\"",
+        "<meta name=\"robots\" content=\"noindex,nofollow\">\n  <meta name=\"viewport\"",
+        1,
+    )
+
+    extra_css = """<style>
+.pilot-hero { padding: 36px 0 28px; border-bottom: 2px solid var(--ink); }
+.pilot-hero h1 { margin-top: 8px; font-size: clamp(32px, 4.4vw, 52px); font-weight: 500; line-height: 1.06; }
+.pilot-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 26px; }
+.pilot-stat { padding: 16px 18px; background: var(--panel); border-top: 2px solid var(--ink); }
+.pilot-stat small { display: block; font: 500 10px/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.pilot-stat strong { display: block; margin-top: 6px; font-size: 28px; font-weight: 500; line-height: 1.1; }
+.pilot-stat span { display: block; margin-top: 4px; font-size: 14.5px; color: var(--muted); }
+.cat-block { margin-top: 48px; }
+.cat-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px 24px; padding-bottom: 12px; border-bottom: 2px solid var(--ink); }
+.cat-head h2 { font-size: 28px; font-weight: 500; }
+.cat-meta { font: 500 11px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.pilot-table-wrap { overflow-x: auto; margin-top: 10px; }
+.pilot-table { width: 100%; border-collapse: collapse; font-size: 15.5px; }
+.pilot-table th { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--ink); font: 600 10px/1.2 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.pilot-table td { padding: 12px 8px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.tier-pill { display: inline-block; padding: 2px 7px; font: 500 10px/1.3 var(--mono); text-transform: uppercase; letter-spacing: .06em; border: 1px solid var(--rule); }
+.tier-craft { border-color: #1F4734; color: #1F4734; background: rgba(31,71,52,0.08); }
+.tier-mid { border-color: #8A6A2B; color: #74551B; background: rgba(138,106,43,0.08); }
+.tier-slop { border-color: var(--accent); color: var(--accent); background: rgba(142,47,27,0.08); }
+.shift-up { color: #1F4734; font-family: var(--mono); font-size: 12px; font-weight: 500; }
+.shift-down { color: var(--accent); font-family: var(--mono); font-size: 12px; font-weight: 500; }
+.quote-line { margin-top: 5px; font-size: 14px; line-height: 1.38; color: var(--muted); }
+.quote-line b { color: var(--ink); font-weight: 500; }
+@media (max-width: 820px) { .pilot-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>"""
+    base_head = base_head.replace("</head>", extra_css + "\n</head>", 1)
+
+    cat_sections = []
+    for cat in bench_data["categories"]:
+        m = cat["metrics"]
+        rows_html = []
+        for r in cat["rows"]:
+            shift = r["rank_shift"]
+            shift_cls = "shift-up" if shift > 0 else ("shift-down" if shift < 0 else "")
+            shift_txt = f"+{shift}" if shift > 0 else str(shift)
+            defects_txt = ", ".join(r.get("top_defects", [])) or "none flagged"
+            quotes_html = ""
+            if r.get("best_quote"):
+                quotes_html += f'<div class="quote-line"><b>Strict praise:</b> “{esc(r["best_quote"])}”</div>'
+            if r.get("flaw_quote"):
+                quotes_html += f'<div class="quote-line"><b>Defect signal:</b> “{esc(r["flaw_quote"])}”</div>'
+            rows_html.append(
+                f"<tr>"
+                f"<td style='font-family:var(--mono);font-weight:500;'>N° {r['nonslop_rank']}</td>"
+                f"<td style='font-family:var(--mono);'>#{r['amz_rank']} <span class='{shift_cls}'>({shift_txt})</span></td>"
+                f"<td><strong>{esc(r['name'])}</strong> <span class='tier-pill tier-{esc(r['tier'])}'>{esc(r['tier'])}</span>{quotes_html}</td>"
+                f"<td style='font-family:var(--mono);white-space:nowrap;'>{r['amz_stars']:.1f}★ <small style='color:var(--muted)'>({r['amz_ratings']:,})</small></td>"
+                f"<td style='font-family:var(--mono);'>{r['clean_reviews']}<br><small style='color:var(--muted)'>-{r['promo_dropped']} promo</small></td>"
+                f"<td style='font-family:var(--mono);'><strong>{r['wilson_low']*100:.1f}%</strong><br><small style='color:var(--muted)'>{r['strict_share']*100:.1f}% ({r['strict_count']}/{r['clean_reviews']})</small></td>"
+                f"<td style='font-family:var(--mono);'>{r['shallow_hype_share']*100:.0f}%</td>"
+                f"<td style='font-family:var(--mono);'>{r['failure_share']*100:.0f}%<br><small style='color:var(--muted)'>{esc(defects_txt)}</small></td>"
+                f"</tr>"
+            )
+
+        cat_sections.append(
+            f"""<section class="cat-block" id="{esc(cat['category'])}">
+  <div class="cat-head">
+    <div>
+      <h2>{esc(cat['category_title'])}</h2>
+      <p style="color:var(--muted);font-style:italic;margin-top:2px;">{esc(cat['subtitle'])}</p>
+    </div>
+    <div class="cat-meta">
+      AUC Stars: {m['auc_amz_stars']:.3f} → Wilson: {m['auc_wilson_low']:.3f} ·
+      Top-4 Non-Craft: {m['amz_top4_intrusion']} → {m['nonslop_top4_intrusion']} ·
+      Split-Half r={m['split_half_spearman']:.2f}
+    </div>
+  </div>
+  <div class="pilot-table-wrap">
+    <table class="pilot-table">
+      <thead>
+        <tr>
+          <th>SC</th>
+          <th>Amz (Δ)</th>
+          <th>Product &amp; Buyer Evidence</th>
+          <th>Amazon</th>
+          <th>Clean n</th>
+          <th>Wilson Low (Strict)</th>
+          <th>Hype %</th>
+          <th>Failure % &amp; Top Defects</th>
+        </tr>
+      </thead>
+      <tbody>
+        {"".join(rows_html)}
+      </tbody>
+    </table>
+  </div>
+</section>"""
+        )
+
+    return (
+        base_head
+        + f"""<body>
+{header_html()}
+<main class="wrap">
+  <section class="pilot-hero">
+    <p class="eyebrow">Lab Experiment · Non-Indexed Research Prototype</p>
+    <h1>Non-Slop Product Review Parsing Pilot</h1>
+    <p class="lead-p">Testing Worth a Journey’s two-pass review classification and 95% Wilson lower bound across <strong>{pooled['total_products']} products</strong> ({pooled['total_clean_reviews']:,} clean buyer reviews, {pooled['total_promo_dropped']} promotional/Vine reviews dropped) in 3 categories.</p>
+    <div class="pilot-stats">
+      <div class="pilot-stat">
+        <small>Pooled Craft AUC (Amazon ★)</small>
+        <strong>{pooled['auc_amz_stars']:.3f}</strong>
+        <span>Nearly random coin-flip on stars alone</span>
+      </div>
+      <div class="pilot-stat">
+        <small>Pooled Craft AUC (Strict / Wilson)</small>
+        <strong>{pooled['auc_strict_share']:.3f} / {pooled['auc_wilson_low']:.3f}</strong>
+        <span>Strict enduring craft share separates tiers</span>
+      </div>
+      <div class="pilot-stat">
+        <small>Promo / Vine Reviews Filtered</small>
+        <strong>{pooled['total_promo_dropped']}</strong>
+        <span>Up to 65% of retailer feeds on mass SKUs</span>
+      </div>
+      <div class="pilot-stat">
+        <small>Classifier</small>
+        <strong>Haiku 4.5</strong>
+        <span>2-pass strict object &amp; comparison scope</span>
+      </div>
+    </div>
+  </section>
+  {"".join(cat_sections)}
+</main>
+{footer_html(lists, season)}
+</body>
+</html>
+"""
+    )
+
+
 def build_about_page(data: dict) -> str:
     season = data["season"]
     lists = data["lists"]
@@ -1617,6 +1761,17 @@ def main() -> None:
 
     (DIST / "llms.txt").write_text(build_llms_txt(data), encoding="utf-8")
     (DIST / "favicon.svg").write_text(build_favicon_svg(), encoding="utf-8")
+
+    # Optional non-indexed Lab Pilot page (excluded from sitemap.xml)
+    pilot_json = ROOT / "data" / "bench_nonslop" / "results.json"
+    if pilot_json.exists():
+        bench_data = json.loads(pilot_json.read_text(encoding="utf-8"))
+        pilot_html = build_nonslop_pilot_page(bench_data, lists, season)
+        lab_dir = DIST / "lab" / "nonslop-pilot"
+        lab_dir.mkdir(parents=True, exist_ok=True)
+        (lab_dir / "index.html").write_text(pilot_html, encoding="utf-8")
+        if (ROOT / "proposals_static").exists():
+            (ROOT / "proposals_static" / "nonslop-pilot.html").write_text(pilot_html, encoding="utf-8")
     (DIST / "404.html").write_text(
         head_html("Page Not Found | SUMMA CURA", "Page not found.", "/404.html")
         + f'<body>{header_html()}<main class="wrap"><article class="about-page"><h1>404 — Page not found</h1><p class="lead-p"><a href="/coffee-roasters/">Explore The World’s 100 Best Specialty Coffee Roasters →</a></p></article></main>{footer_html(lists, season)}</body></html>',
