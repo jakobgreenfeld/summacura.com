@@ -6,7 +6,7 @@ Read **`PLAYBOOK.md`** before planning or modifying code. It specifies the unran
 - `PLAYBOOK.md` - Editorial thesis, four No-Hedging criteria, field-scout discovery recipe, copperplate pipeline, and seal licensing model.
 - `data/laureates.json` - Verified unranked laureates across two wings (`larder` and `workshop`).
 - `tools/scout_artisans.py` - Field-scout roster harvester (`--harvest`) and live maker-domain / stockist auditor (`--audit`).
-- `tools/illustrate_laureates.py` - Copperplate etching generator (`gpt-image-2` + `neutralise_to_webp` for `#261B14` ink on `#FFFFFF` blended onto `#F5F1E6`).
+- `tools/illustrate_laureates.py` - Copperplate etching generator (`gpt-image-2` + `neutralise_to_webp` for `#261B14` ink on `#FFFFFF` multiplied onto the `#DEDBD5` grey card paper).
 - `build.py` & `verify.py` - Zero-dependency Python 3 stdlib compiler (`./dist`) and strict HTML/SVG/link/banned-term verifier.
 - `render.yaml` - Render Static Site config (`python3 build.py`, publish `./dist`).
 
@@ -17,3 +17,6 @@ Read **`PLAYBOOK.md`** before planning or modifying code. It specifies the unran
 4. **Never Commit Raw Caches:** Keep `data/raw_cache/`, `data/**/illus_raw/`, `data/**/refs/`, and `dist/` gitignored.
 5. **Always Verify Before Pushing:** Run `python3 build.py && python3 verify.py` and confirm exit code `0`.
 6. **Deploy:** Render auto-deploys on `git push origin main`.
+
+## Design system (poster style, 2026-12-17)
+Modeled on an editorial architect poster: grey card paper `#DEDBD5` with grain, ink `#16120E`, EB Garamond roman with italic emphasis, Inter Tight only for the giant fitted display word (`giant_html`). Everything sits on one vertical axis at 50% (`.axis`). No colour accents, boxes, buttons, caps labels or eyebrows. Each laureate needs `mark` (the italic word in its name, also the giant word); `native` holds verified native-script names; `*phrase*` in `desc` renders as italics.

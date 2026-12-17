@@ -63,6 +63,7 @@ REQUIRED_FIELDS = (
     "king_name",
     "king_spec",
     "king_price",
+    "mark",
 )
 
 
@@ -97,6 +98,11 @@ def main() -> None:
         for field in REQUIRED_FIELDS:
             if not str(e.get(field, "")).strip():
                 errors.append(f"{slug}: missing required field '{field}'")
+
+        if e.get("mark") and e["mark"] not in e["name"]:
+            errors.append(f"{slug}: display mark '{e['mark']}' is not part of the name")
+        if e.get("desc", "").count("*") % 2:
+            errors.append(f"{slug}: unbalanced *italic* markers in desc")
 
         if e.get("wing") not in ("larder", "workshop"):
             errors.append(f"{slug}: invalid wing '{e.get('wing')}'")

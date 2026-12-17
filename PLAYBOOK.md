@@ -37,7 +37,7 @@ Every laureate receives a monochrome copperplate engraving of its flagship objec
 
 1. Fetch a clean product reference photo via Serper Images into `data/raw_cache/refs/<slug>.png`.
 2. Call OpenAI `/v1/images/edits` (or `/v1/images/generations` fallback) using `model="gpt-image-2"`, `quality="medium"`, `size="1536x1024"`, and the 19th-century Manufactum copperplate prompt (`#261B14` espresso-sepia ink on pure `#FFFFFF` paper, no hands, no clutter, landscape `3:2`).
-3. Run `neutralise_to_webp` to lock paper margins to `#FFFFFF` and ink to `#261B14`, resize to `<= 900x600` WebP, and blend onto `#F5F1E6` cotton rag paper via CSS `mix-blend-mode: multiply`.
+3. Run `neutralise_to_webp` to lock paper margins to `#FFFFFF` and ink to `#261B14`, resize to `<= 900x600` WebP, and multiply onto the `#DEDBD5` grey card paper via CSS `mix-blend-mode: multiply`.
 
 ---
 
