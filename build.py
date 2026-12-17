@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 SUMMA CURA (summacura.com) static site compiler.
-Compiles data/laureates.json + static/illus/laureates/ into ./dist using Python 3 stdlib only.
+Compiles data/laureates.json + data/photos.json + static/photos/ into ./dist using Python 3 stdlib only.
 
 Design: a printed poster on grey card stock. One serif family (EB Garamond) set roman with
 italic emphasis, one grotesk (Inter Tight) used only for the giant fitted display word, ink on
@@ -22,7 +22,8 @@ from urllib.parse import quote, urlsplit, urlunsplit
 
 ROOT = Path(__file__).resolve().parent
 DATA_PATH = ROOT / "data" / "laureates.json"
-STATIC_ILLUS = ROOT / "static" / "illus" / "laureates"
+STATIC_PHOTOS = ROOT / "static" / "photos"
+PHOTOS = json.loads((ROOT / "data" / "photos.json").read_text(encoding="utf-8"))
 DIST = ROOT / "dist"
 SITE_URL = "https://summacura.com"
 TODAY = date.today().isoformat()
@@ -30,8 +31,8 @@ TODAY = date.today().isoformat()
 PAPER = "#DEDBD5"
 INK = "#16120E"
 
-HOME_PLATE = "nagatani-en"
-HOME_THUMB = "conservas-codesa"
+HOME_PLATE = "teruyasu-fujiwara"
+HOME_THUMB = "yamachiku"
 
 WING_META = {
     "larder": {
@@ -205,8 +206,11 @@ img { display: block; max-width: 100%; height: auto; }
 .mast nav { display: flex; flex-wrap: wrap; gap: 4px 1.5em; }
 .mast nav a:hover, .mast nav a[aria-current] { font-style: italic; }
 
-/* Plates: copperplate etchings printed onto the paper */
-.plate { mix-blend-mode: multiply; aspect-ratio: 3 / 2; width: 100%; object-fit: contain; }
+/* Photographs: black-and-white prints of each workshop, 4:5 */
+.photo { aspect-ratio: 4 / 5; width: 100%; object-fit: cover; background: #C9C5BD; }
+.fig { position: relative; }
+.credit { position: absolute; left: 100%; bottom: 0; margin-left: 6px; writing-mode: vertical-rl; transform: rotate(180deg); font-size: 12px; line-height: 1; white-space: nowrap; }
+.credit a:hover { text-decoration: underline; }
 
 /* Poster */
 .poster { padding-top: clamp(8px, 1.4vw, 20px); }
@@ -223,7 +227,8 @@ h1, .h1 { font-size: var(--title); line-height: .96; letter-spacing: -.018em; fo
 .body { margin-top: clamp(28px, 3.4vw, 56px); }
 .body::after { content: ""; display: block; clear: both; }
 .body .float { float: left; width: calc(50% + var(--m) / 2); height: 5.12em; display: flex; justify-content: flex-end; align-items: flex-start; gap: 8px; padding-right: var(--m); }
-.body .float img, .body .float svg { height: 5.12em; width: auto; mix-blend-mode: multiply; }
+.body .float img { height: 5.12em; width: auto; }
+.body .float img[src$=".svg"] { mix-blend-mode: multiply; }
 .vcap { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 12.5px; line-height: 1.05; text-align: right; height: 5.12em; overflow: hidden; }
 .body p { line-height: 1.28; }
 .body p + p { margin-top: .6em; }
@@ -379,10 +384,19 @@ def footer_html(laureates: list[dict], season: str) -> str:
 """
 
 
+def photo_fig(e: dict, loading: str, link: bool = False) -> str:
+    p = PHOTOS[e["slug"]]
+    img = f'<img class="photo" src="/photos/{esc(e["slug"])}.webp" alt="{esc(e["name"])}, {esc(e["city"])}" width="1200" height="1500" {loading}>'
+    if link:
+        img = f'<a href="/laureates/{esc(e["slug"])}/">{img}</a>'
+    credit = f'<figcaption class="credit">Photograph: <a href="{esc(p["page"])}" target="_blank" rel="noopener">{esc(p["credit"])}</a></figcaption>'
+    return f'<figure class="fig">{img}{credit}</figure>'
+
+
 def card_html(e: dict) -> str:
     return (
         f'<li class="card"><a href="/laureates/{esc(e["slug"])}/">'
-        f'<img class="plate" src="/illus/laureates/{esc(e["slug"])}.webp" alt="{esc(e["king_name"])}, {esc(e["name"])}" width="900" height="600" loading="lazy">'
+        f'<img class="photo" src="/photos/{esc(e["slug"])}.webp" alt="{esc(e["name"])}, {esc(e["city"])}" width="1200" height="1500" loading="lazy">'
         f'<h3>{name_html(e)}</h3>'
         f'</a>'
         f'<p><em>{esc(e["craft"])}</em>, {esc(e["city"])}</p>'
@@ -458,7 +472,7 @@ def build_home(data: dict) -> str:
 <main>
   <section class="frame poster">
     <div class="axis poster-top">
-      <a class="fig" href="/laureates/{esc(plate['slug'])}/"><img class="plate" src="/illus/laureates/{esc(plate['slug'])}.webp" alt="{esc(plate['king_name'])}, {esc(plate['name'])}" width="900" height="600" fetchpriority="high"></a>
+      {photo_fig(plate, 'fetchpriority="high"', link=True)}
       <p class="label">Unranked <em>Distinction</em></p>
       <div class="head">
         <h1>Summa <em>Cura</em></h1>
@@ -466,7 +480,7 @@ def build_home(data: dict) -> str:
       </div>
     </div>
     <div class="body">
-      <a class="float" href="/laureates/{esc(thumb['slug'])}/"><span class="vcap">{esc(thumb['king_name'].split(' Serie')[0])}<br><em>{esc(thumb['city'])}</em></span><img src="/illus/laureates/{esc(thumb['slug'])}.webp" alt="" width="900" height="600"></a>
+      <a class="float" href="/laureates/{esc(thumb['slug'])}/"><span class="vcap">{esc(thumb['name'])}<br><em>{esc(thumb['city'])}</em></span><img src="/photos/{esc(thumb['slug'])}.webp" alt="" width="1200" height="1500"></a>
       <p>Summa Cura is an unranked distinction for independent workshops and growers that give a whole house to <em>one material, one crop or one tool</em>. The {esc(season)} edition names {NUM_WORDS.get(len(laureates), len(laureates)).lower()} laureates in {NUM_WORDS.get(n_countries, n_countries).lower()} countries: {NUM_WORDS.get(n_l, n_l).lower()} food houses in <a class="u" href="/larder/"><em>The Larder</em></a> and {NUM_WORDS.get(n_w, n_w).lower()} toolmakers in <a class="u" href="/workshop/"><em>The Workshop</em></a>. Each one owns its orchard, vat room, kiln or forge, keeps at least nine tenths of its catalog in that single craft, and sells a flagship object you can order today. No house can apply or pay to be listed, and every link goes straight to the maker or a named <em>specialist stockist</em>, with no affiliate codes.</p>
     </div>
     {giant_html("Summa Cura")}
@@ -508,7 +522,7 @@ def build_wing_page(wing: str, laureates: list[dict], season: str) -> str:
         articles.append(
             f"""<article class="frame entry" id="{esc(e['slug'])}">
     <div class="axis poster-top">
-      <a class="fig" href="/laureates/{esc(e['slug'])}/"><img class="plate" src="/illus/laureates/{esc(e['slug'])}.webp" alt="{esc(e['king_name'])}, {esc(e['name'])}" width="900" height="600" loading="lazy"></a>
+      {photo_fig(e, 'loading="lazy"', link=True)}
       <p class="label">{craft_label(e)}</p>
       <div class="head">
         <h2><a href="/laureates/{esc(e['slug'])}/">{name_html(e)}</a></h2>
@@ -583,7 +597,7 @@ def build_entry_page(entry: dict, laureates: list[dict], season: str) -> str:
 <main>
   <article class="frame poster">
     <div class="axis poster-top">
-      <figure class="fig"><img class="plate" src="/illus/laureates/{esc(entry['slug'])}.webp" alt="{esc(entry['king_name'])}, {esc(entry['name'])}" width="900" height="600" fetchpriority="high"></figure>
+      {photo_fig(entry, 'fetchpriority="high"')}
       <p class="label">{craft_label(entry)}</p>
       <div class="head">
         <h1>{name_html(entry)}</h1>
@@ -839,8 +853,7 @@ def main() -> None:
         else:
             child.unlink()
 
-    if STATIC_ILLUS.exists():
-        shutil.copytree(STATIC_ILLUS, DIST / "illus" / "laureates")
+    shutil.copytree(STATIC_PHOTOS, DIST / "photos")
 
     (DIST / "index.html").write_text(build_home(data), encoding="utf-8")
 

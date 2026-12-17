@@ -1,12 +1,12 @@
 # CLAUDE.md - SUMMA CURA (`summacura.com`)
 
-Read **`PLAYBOOK.md`** before planning or modifying code. It specifies the unranked **Summa Cura** craft distinction, field-scout sourcing, No-Hedging audit rules, and copperplate illustration pipeline.
+Read **`PLAYBOOK.md`** before planning or modifying code. It specifies the unranked **Summa Cura** craft distinction, field-scout sourcing, No-Hedging audit rules, and photograph pipeline.
 
 ## Key Files
-- `PLAYBOOK.md` - Editorial thesis, four No-Hedging criteria, field-scout discovery recipe, copperplate pipeline, and seal licensing model.
+- `PLAYBOOK.md` - Editorial thesis, four No-Hedging criteria, field-scout discovery recipe, photograph pipeline, and seal licensing model.
 - `data/laureates.json` - Verified unranked laureates across two wings (`larder` and `workshop`).
 - `tools/scout_artisans.py` - Field-scout roster harvester (`--harvest`) and live maker-domain / stockist auditor (`--audit`).
-- `tools/illustrate_laureates.py` - Copperplate etching generator (`gpt-image-2` + `neutralise_to_webp` for `#261B14` ink on `#FFFFFF` multiplied onto the `#DEDBD5` grey card paper).
+- `tools/photograph_laureates.py` + `data/photos.json` - Real maker/workshop photographs turned into black-and-white 4:5 prints (`static/photos/`), each credited to its source page. No AI-generated images on the site.
 - `build.py` & `verify.py` - Zero-dependency Python 3 stdlib compiler (`./dist`) and strict HTML/SVG/link/banned-term verifier.
 - `render.yaml` - Render Static Site config (`python3 build.py`, publish `./dist`).
 

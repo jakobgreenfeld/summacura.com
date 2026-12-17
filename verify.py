@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verification suite for SUMMA CURA: laureates, etchings, SVG seals, links, and copy rules."""
+"""Verification suite for SUMMA CURA: laureates, photographs, SVG seals, links, and copy rules."""
 
 from __future__ import annotations
 
@@ -120,9 +120,9 @@ def main() -> None:
         if not (DIST / "laureates" / slug / "index.html").exists():
             errors.append(f"Missing monograph page: laureates/{slug}/index.html")
 
-        illus = DIST / "illus" / "laureates" / f"{slug}.webp"
+        illus = DIST / "photos" / f"{slug}.webp"
         if not illus.exists() or illus.stat().st_size < 5000:
-            errors.append(f"Missing or tiny etching plate: {illus}")
+            errors.append(f"Missing or tiny photograph: {illus}")
 
         badge = DIST / "badges" / f"{slug}.svg"
         if not badge.exists():
@@ -180,7 +180,7 @@ def main() -> None:
     n_work = sum(1 for x in laureates if x["wing"] == "workshop")
     print(
         f"OK: {len(laureates)} unranked laureates ({n_larder} larder, {n_work} workshop) "
-        f"with copperplate etchings and SVG seals, zero broken links, zero affiliate params, zero banned terms."
+        f"with black-and-white photographs and SVG seals, zero broken links, zero affiliate params, zero banned terms."
     )
 
 
