@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 SUMMA CURA (summacura.com) static site compiler.
-Compiles data/laureates.json + data/photos.json + static/photos/ into ./dist using Python 3 stdlib only.
+Compiles data/laureates.json + data/scenes.json + static/photos/ into ./dist using Python 3 stdlib only.
 
 Design: a printed poster on grey card stock. One serif family (EB Garamond) set roman with
 italic emphasis, one grotesk (Inter Tight) used only for the giant fitted display word, ink on
@@ -23,7 +23,7 @@ from urllib.parse import quote, urlsplit, urlunsplit
 ROOT = Path(__file__).resolve().parent
 DATA_PATH = ROOT / "data" / "laureates.json"
 STATIC_PHOTOS = ROOT / "static" / "photos"
-PHOTOS = json.loads((ROOT / "data" / "photos.json").read_text(encoding="utf-8"))
+SCENES = json.loads((ROOT / "data" / "scenes.json").read_text(encoding="utf-8"))
 DIST = ROOT / "dist"
 SITE_URL = "https://summacura.com"
 TODAY = date.today().isoformat()
@@ -208,9 +208,6 @@ img { display: block; max-width: 100%; height: auto; }
 
 /* Photographs: black-and-white prints of each workshop, 4:5 */
 .photo { aspect-ratio: 4 / 5; width: 100%; object-fit: cover; background: #C9C5BD; }
-.fig { position: relative; }
-.credit { position: absolute; left: 100%; bottom: 0; margin-left: 6px; writing-mode: vertical-rl; transform: rotate(180deg); font-size: 12px; line-height: 1; white-space: nowrap; }
-.credit a:hover { text-decoration: underline; }
 
 /* Poster */
 .poster { padding-top: clamp(8px, 1.4vw, 20px); }
@@ -385,18 +382,17 @@ def footer_html(laureates: list[dict], season: str) -> str:
 
 
 def photo_fig(e: dict, loading: str, link: bool = False) -> str:
-    p = PHOTOS[e["slug"]]
-    img = f'<img class="photo" src="/photos/{esc(e["slug"])}.webp" alt="{esc(e["name"])}, {esc(e["city"])}" width="1200" height="1500" {loading}>'
+    alt = SCENES[e["slug"]].split(";")[0].rstrip(".")
+    img = f'<img class="photo" src="/photos/{esc(e["slug"])}.webp" alt="{esc(alt)}" width="1200" height="1500" {loading}>'
     if link:
         img = f'<a href="/laureates/{esc(e["slug"])}/">{img}</a>'
-    credit = f'<figcaption class="credit">Photograph: <a href="{esc(p["page"])}" target="_blank" rel="noopener">{esc(p["credit"])}</a></figcaption>'
-    return f'<figure class="fig">{img}{credit}</figure>'
+    return f'<figure class="fig">{img}</figure>'
 
 
 def card_html(e: dict) -> str:
     return (
         f'<li class="card"><a href="/laureates/{esc(e["slug"])}/">'
-        f'<img class="photo" src="/photos/{esc(e["slug"])}.webp" alt="{esc(e["name"])}, {esc(e["city"])}" width="1200" height="1500" loading="lazy">'
+        f'<img class="photo" src="/photos/{esc(e["slug"])}.webp" alt="" width="1200" height="1500" loading="lazy">'
         f'<h3>{name_html(e)}</h3>'
         f'</a>'
         f'<p><em>{esc(e["craft"])}</em>, {esc(e["city"])}</p>'

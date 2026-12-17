@@ -31,13 +31,13 @@ Open-web product searches return SEO-heavy DTC brands and Amazon private labels.
 
 ---
 
-## 4. Photographs (`tools/photograph_laureates.py`)
+## 4. Images (`tools/generate_plates.py`)
 
-Every laureate is shown with a real photograph of its maker, workshop or flagship object, never a generated image. `data/photos.json` records each picture's source image URL, the page it came from (credited under the photo as "Photograph: <domain>"), and its crop focus.
+Every laureate gets one original black-and-white documentary-style image of its craft, generated from text alone with `gpt-image-2` (no reference photos, so nothing is derived from anyone else's pictures). `data/scenes.json` holds one scene per laureate, written from the entry's description: hands, material and workshop for that exact craft.
 
-1. Find candidates with Serper Images, querying the house name with its town and craft, and the native-script name for Japanese houses. Prefer, in order: the maker at work or in portrait, the workshop itself, then the flagship object.
-2. Keep only pictures whose source page is about that house (the maker's own site, a stockist's producer page, or a press feature naming it).
-3. Run `python3 tools/photograph_laureates.py [slug ...]`: it crops to 4:5 around `focus` (or, with `fit`, places a product shot whole on its own ground), converts to a black-and-white print with grain in ink `#16120E` and paper `#ECE9E2`, and writes `static/photos/<slug>.webp` at 1200x1500. Originals are cached in `data/raw_cache/photos/`.
+1. Rules in every prompt: 35mm Tri-X look, available light, vertical; people only as hands, forearms or backs, never faces (so no image passes as a portrait of a real maker); no text, labels or logos (so no garbled lettering and no trademarks).
+2. Run `python3 tools/generate_plates.py` (missing only) or `--redo <slug>`; raw PNGs land in `data/raw_cache/gen/`.
+3. The same run crops to 4:5, tones to ink `#16120E` and paper `#ECE9E2` with grain, and writes `static/photos/<slug>.webp` at 1200x1500. Look at every result; regenerate any with text, faces, extra fingers or the wrong tool.
 
 ## 5. Zero-Affiliate Economics (`/workshops/`)
 
