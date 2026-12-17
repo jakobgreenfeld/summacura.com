@@ -1,0 +1,653 @@
+{
+  "season": "2026/27",
+  "laureates": [
+    {
+      "slug": "papa-dei-boschi",
+      "name": "Papa dei Boschi",
+      "short_arc": "PAPA DEI BOSCHI",
+      "wing": "larder",
+      "craft": "Hazelnut Grower & Roaster",
+      "shelf": "Orchard & Press",
+      "city": "Lequio Berria",
+      "country": "Italy",
+      "region": "Europe",
+      "place": "Lequio Berria, Piedmont, Italy",
+      "founded": "3rd Generation",
+      "url": "https://www.papadeiboschi.com/",
+      "catalog_scope": "5 hazelnut items only",
+      "desc": "After nearly two decades as a food engineer at Ferrero, José Noé returned to his family's Alta Langa slopes in Lequio Berria to grow Tonda Gentile Trilobata hazelnuts exclusively. He spaces his trees wide so they live past a century instead of exhausting at twenty-five, and sells only whole roasted nuts, chopped nuts, flour, 100% pure paste, and gianduia creams.",
+      "king_name": "Pasta di Nocciola Piemonte IGP",
+      "king_spec": "100% roasted Tonda Gentile hazelnuts · 200g jar",
+      "king_price": "€11 to €13 / 200g (€7.50 roasted nuts)",
+      "stockists": [
+        {
+          "name": "Maître Philippe & Filles",
+          "url": "https://www.maitrephilippe.de/en/products/reines-piemonteser-haselnuss-mus"
+        },
+        {
+          "name": "Dinses Culinarium",
+          "url": "https://www.dinsesculinarium.de/papa-dei-boschi/"
+        },
+        {
+          "name": "Manufactum",
+          "url": "https://www.manufactum.de/echtes-piemontesisches-haselnussmus-a204941/"
+        }
+      ],
+      "illus_noun": "single glass jar of pure Piedmontese hazelnut paste (Pasta di Nocciola) with a simple paper label beside four whole peeled roasted hazelnuts"
+    },
+    {
+      "slug": "pastificio-faella",
+      "name": "Pastificio Faella",
+      "short_arc": "PASTIFICIO FAELLA",
+      "wing": "larder",
+      "craft": "Bronze-Die Pasta Maker",
+      "shelf": "Grain, Pasta & Sea",
+      "city": "Gragnano",
+      "country": "Italy",
+      "region": "Europe",
+      "place": "Gragnano, Campania, Italy",
+      "founded": "Est. 1907",
+      "url": "https://pastificiofaella.it/",
+      "catalog_scope": "Bronze-die semolina pasta only",
+      "desc": "Operating in the heart of Gragnano since 1907, Pastificio Faella mixes Italian durum wheat semolina with local Lattari mountain spring water and extrudes every shape through rough bronze dies. Instead of industrial high-heat flash drying, the pasta dries slowly at low temperatures for roughly fifty hours to preserve aroma and surface bite.",
+      "king_name": "Spaghetti di Gragnano IGP",
+      "king_spec": "Durum wheat semolina and water · 500g / 1kg bag",
+      "king_price": "€3.20 / 500g direct",
+      "stockists": [
+        {
+          "name": "Gustiamo",
+          "url": "https://www.gustiamo.com/italian-food-producers/pasta-faella/"
+        }
+      ],
+      "illus_noun": "classic tall craft paper bag of Gragnano spaghetti beside a small bundle of dry bronze-die spaghetti strands"
+    },
+    {
+      "slug": "oka-naosaburo-shoten",
+      "name": "Oka Naosaburo Shoten",
+      "short_arc": "OKA NAOSABURO",
+      "wing": "larder",
+      "craft": "Cedar-Vat Soy Sauce Brewer",
+      "shelf": "Fermentation & Vat",
+      "city": "Omama, Gunma",
+      "country": "Japan",
+      "region": "Asia",
+      "place": "Omama, Gunma, Japan",
+      "founded": "Est. 1787",
+      "url": "https://nihonichi-shoyu.co.jp/",
+      "catalog_scope": "Kioke-brewed shoyu & tamari only",
+      "desc": "Founded in 1787 in Gunma Prefecture, Oka Naosaburo Shoten ferments whole domestic Japanese soybeans and wheat in century-old kioke cedar vats using ambient brewery microbes. The house produces no fast chemically hydrolyzed sauces, bottling only slow wooden-barrel shoyu and tamari.",
+      "king_name": "Nihonichi Kioke Shoyu",
+      "king_spec": "Whole soybeans, wheat, salt · 300ml / 720ml bottle",
+      "king_price": "$14 to $24 / bottle",
+      "stockists": [
+        {
+          "name": "The Japanese Pantry",
+          "url": "https://thejapanesepantry.com/blogs/our-producers/oka-naosaburo-shoten"
+        }
+      ],
+      "illus_noun": "traditional tall glass Japanese soy sauce bottle with a vertical paper calligraphy label and foil neck wrap beside a small porcelain dipping dish"
+    },
+    {
+      "slug": "yamaroku-shoyu",
+      "name": "Yamaroku Shoyu",
+      "short_arc": "YAMAROKU SHOYU",
+      "wing": "larder",
+      "craft": "Cedar-Vat Shoyu Brewer & Cooper",
+      "shelf": "Fermentation & Vat",
+      "city": "Shōdoshima",
+      "country": "Japan",
+      "region": "Asia",
+      "place": "Shōdoshima, Kagawa, Japan",
+      "founded": "5th Generation",
+      "url": "https://yama-roku.net/",
+      "catalog_scope": "Wooden-vat soy sauces only",
+      "desc": "Fifth-generation brewer Yasuo Yamamoto ferments soy sauce inside 150-year-old kioke cedar vats on Shōdoshima Island, including his signature four-year double-brewed Tsuru Bishiho. When Japan's last commercial cedar-vat cooperage announced closure, Yamamoto apprenticed himself to build new kioke barrels in-house so wooden-vat brewing could survive.",
+      "king_name": "Tsuru Bishiho Saishikomi Shoyu",
+      "king_spec": "Double-fermented 4 years in cedar vats · 500ml",
+      "king_price": "$38 to $45 / 500ml (€22 / 145ml)",
+      "stockists": [
+        {
+          "name": "Piccantino",
+          "url": "https://www.piccantino.com/yamaroku-shoyu"
+        }
+      ],
+      "illus_noun": "dark glass bottle of Yamaroku Tsuru Bishiho soy sauce with a black and gold Japanese label beside a small ceramic tasting dish"
+    },
+    {
+      "slug": "wadaman",
+      "name": "Wadaman",
+      "short_arc": "WADAMAN OSAKA",
+      "wing": "larder",
+      "craft": "Fifth-Generation Sesame Roaster",
+      "shelf": "Orchard & Press",
+      "city": "Osaka",
+      "country": "Japan",
+      "region": "Asia",
+      "place": "Osaka, Japan",
+      "founded": "Est. 1883",
+      "url": "https://www.wadaman.com/",
+      "catalog_scope": "Roasted sesame, oil & paste only",
+      "desc": "Roasting sesame in Osaka since 1883, Wadaman devotes its entire workshop to a single seed. Master roasters sort, roast in small batches by sound and aroma, and stone-mill seeds into single-ingredient neri-goma paste with no added oil, sugar, or emulsifiers.",
+      "king_name": "Stone-Milled Neri-Goma Paste",
+      "king_spec": "100% roasted sesame seeds · 80g pouch / 1kg tub",
+      "king_price": "$14 to $16 / 80g",
+      "stockists": [
+        {
+          "name": "The Japanese Pantry",
+          "url": "https://thejapanesepantry.com/blogs/our-producers/wadaman"
+        }
+      ],
+      "illus_noun": "minimalist Japanese kraft pouch or jar of stone-milled sesame paste beside a small wooden spoon and a pinch of sesame seeds"
+    },
+    {
+      "slug": "delfino-battista",
+      "name": "Delfino Battista",
+      "short_arc": "DELFINO BATTISTA",
+      "wing": "larder",
+      "craft": "Anchovy Salter & Colatura Cellar",
+      "shelf": "Grain, Pasta & Sea",
+      "city": "Cetara",
+      "country": "Italy",
+      "region": "Europe",
+      "place": "Cetara, Campania, Italy",
+      "founded": "Est. 1950",
+      "url": "https://delfinobattistasrl.it/",
+      "catalog_scope": "Cetara anchovies, tuna & colatura",
+      "desc": "In the Amalfi fishing village of Cetara since 1950, the Battista family cures freshly landed Gulf of Salerno anchovies in sea salt under weighted chestnut barrels called terzigni. Over months of pressing, the pure amber liquid that rises is drawn off through a bung hole as Colatura di Alici DOP, with zero heat or industrial shortcuts.",
+      "king_name": "Colatura di Alici di Cetara DOP",
+      "king_spec": "Anchovies and sea salt only · 100ml glass bottle",
+      "king_price": "€7 to €10 / 100ml",
+      "stockists": [
+        {
+          "name": "Dinses Culinarium",
+          "url": "https://www.dinsesculinarium.de/delfino-battista-colatura-di-alici-di-cetara"
+        }
+      ],
+      "illus_noun": "slender 100ml clear glass apothecary bottle of amber Colatura di Alici with a cork stopper and small traditional paper label"
+    },
+    {
+      "slug": "la-nicchia",
+      "name": "La Nicchia",
+      "short_arc": "LA NICCHIA",
+      "wing": "larder",
+      "craft": "Single-Island Caper Grower",
+      "shelf": "Orchard & Press",
+      "city": "Pantelleria",
+      "country": "Italy",
+      "region": "Europe",
+      "place": "Pantelleria, Sicily, Italy",
+      "founded": "Est. 1949",
+      "url": "https://www.lanicchia.com/",
+      "catalog_scope": "Pantelleria capers & island preserves",
+      "desc": "Since 1949, La Nicchia has cultivated and preserved wild-rooted Pantelleria capers grown in dry volcanic stone terraces without irrigation. Unlike vinegar-brined industrial capers that mask texture and aroma, their IGP buds are hand-picked every morning in summer and cured solely in dry Sicilian sea salt.",
+      "king_name": "Capperi di Pantelleria IGP al Sale",
+      "king_spec": "Pantelleria capers and sea salt · 90g jar",
+      "king_price": "€11 to €13 / 90g",
+      "stockists": [
+        {
+          "name": "Gustiamo",
+          "url": "https://www.gustiamo.com/italian-food-producers/pantelleria-capers/"
+        }
+      ],
+      "illus_noun": "classic glass preserving jar of sea-salt-cured Pantelleria capers with a metal lid and minimalist paper label beside five salted caper buds"
+    },
+    {
+      "slug": "acetaia-san-giacomo",
+      "name": "Acetaia San Giacomo",
+      "short_arc": "SAN GIACOMO",
+      "wing": "larder",
+      "craft": "Battery-Aged Balsamic Vinegar Maker",
+      "shelf": "Fermentation & Vat",
+      "city": "Novellara",
+      "country": "Italy",
+      "region": "Europe",
+      "place": "Novellara, Emilia-Romagna, Italy",
+      "founded": "Est. 1994",
+      "url": "https://acetaiasangiacomo.com/",
+      "catalog_scope": "Cooked grape-must vinegars only",
+      "desc": "Andrea Bezzecchi runs an attic vinegar cellar near Reggio Emilia dedicated solely to vinegars fermented from organic local grape must. His DOP Traditional Balsamic has one ingredient, cooked over open flame and aged at least twelve to twenty-five years through progressive batteries of oak, chestnut, cherry, ash, mulberry, and juniper casks, never diluted with wine vinegar or caramel.",
+      "king_name": "Aceto Balsamico Tradizionale DOP",
+      "king_spec": "100% cooked local grape must, 12 to 25 years · 100ml",
+      "king_price": "€46 to €95 / 100ml",
+      "stockists": [
+        {
+          "name": "Gustiamo",
+          "url": "https://www.gustiamo.com/italian-food-producers/acetaia-san-giacomo/"
+        }
+      ],
+      "illus_noun": "iconic tulip-shaped square-base 100ml Reggio Emilia glass bottle of Traditional Balsamic Vinegar with a wax seal and small porcelain tasting spoon"
+    },
+    {
+      "slug": "conservas-codesa",
+      "name": "Conservas Codesa",
+      "short_arc": "CONSERVAS CODESA",
+      "wing": "larder",
+      "craft": "Cantabrian Anchovy Salter",
+      "shelf": "Grain, Pasta & Sea",
+      "city": "Santoña",
+      "country": "Spain",
+      "region": "Europe",
+      "place": "Santoña, Cantabria, Spain",
+      "founded": "Est. 1976",
+      "url": "https://codesa.es/",
+      "catalog_scope": "Cantabrian tinned fish only",
+      "desc": "Working in the port of Santoña since 1976, Conservas Codesa packs spring-caught Cantabrian bocarte anchovies cured for up to a year in sea salt. Every fillet is hand-trimmed and wiped by sobadoras using cotton cloths rather than hot water or enzymes, then packed in olive oil by the tin.",
+      "king_name": "Anchoas del Cantábrico Serie Limitada",
+      "king_spec": "Spring-catch Cantabrian anchovies in olive oil · 115g",
+      "king_price": "€19 to €27 / tin",
+      "stockists": [
+        {
+          "name": "Coalla Gourmet",
+          "url": "https://coallagourmet.com/en/cantabrian-anchovies/12861-codesa-anchoas-serie-limitada-8-filetes-115-grs-8413411200297"
+        }
+      ],
+      "illus_noun": "rectangular gourmet tin can of Spanish Cantabrian anchovies with its key-opener lid slightly rolled back beside a small silver cocktail fork"
+    },
+    {
+      "slug": "tenuta-pianogrillo",
+      "name": "Tenuta Pianogrillo",
+      "short_arc": "TENUTA PIANOGRILLO",
+      "wing": "larder",
+      "craft": "Single-Varietal Olive Grower & Mill",
+      "shelf": "Orchard & Press",
+      "city": "Chiaramonte Gulfi",
+      "country": "Italy",
+      "region": "Europe",
+      "place": "Chiaramonte Gulfi, Sicily, Italy",
+      "founded": "Family Estate",
+      "url": "https://www.pianogrillo.it/",
+      "catalog_scope": "Estate olive oil & Monti Iblei harvests",
+      "desc": "Lorenzo Piccione tends ancient dry-farmed Tonda Iblea olive trees in the Monti Iblei hills of southeastern Sicily, harvesting early and milling within hours in his estate press. His flagship Particella 34 isolates olives from a single hillside parcel so the oil expresses unblended green tomato leaf and herb character.",
+      "king_name": "Particella 34 Extra Virgin Olive Oil",
+      "king_spec": "100% single-parcel Tonda Iblea olives · 500ml",
+      "king_price": "€22 to €38 / 500ml",
+      "stockists": [
+        {
+          "name": "Gustiamo",
+          "url": "https://www.gustiamo.com/italian-food-producers/pianogrillo-ev-olive-oil/"
+        }
+      ],
+      "illus_noun": "dark tall 500ml olive oil bottle with a crisp minimalist typographic estate label beside a small sprig of olive leaves and three olives"
+    },
+    {
+      "slug": "tim-wendelboe",
+      "name": "Tim Wendelboe",
+      "short_arc": "TIM WENDELBOE",
+      "wing": "larder",
+      "craft": "Single-Origin Coffee Roaster",
+      "shelf": "Roasting",
+      "city": "Oslo",
+      "country": "Norway",
+      "region": "Europe",
+      "place": "Oslo, Norway",
+      "founded": "Est. 2007",
+      "url": "https://timwendelboe.no/",
+      "catalog_scope": "Filter-roast whole beans from <12 farms",
+      "desc": "Operating a single roastery and espresso bar in Oslo's Grünerløkka district since 2007, Tim Wendelboe works directly with fewer than a dozen long-term partner farms, co-funding soil and varietal research at Finca Tamana in Colombia. Every bag is roasted ultra-light for clarity with zero wholesale dark-roast blends or lifestyle side businesses.",
+      "king_name": "Finca Tamana Washed Caturra",
+      "king_spec": "100% washed single-estate Colombia · 250g whole bean",
+      "king_price": "NOK 230 (€22) / 250g",
+      "stockists": [
+        {
+          "name": "Tim Wendelboe Direct",
+          "url": "https://timwendelboe.no/products/finca-tamana-caturra"
+        }
+      ],
+      "illus_noun": "clean rectangular kraft coffee bag beside a ribbed ceramic pour-over dripper and three roasted coffee beans"
+    },
+    {
+      "slug": "sey-coffee",
+      "name": "SEY Coffee",
+      "short_arc": "SEY COFFEE",
+      "wing": "larder",
+      "craft": "Micro-Lot Light Coffee Roaster",
+      "shelf": "Roasting",
+      "city": "Brooklyn",
+      "country": "United States",
+      "region": "North America",
+      "place": "Brooklyn, New York, United States",
+      "founded": "Est. 2017",
+      "url": "https://www.seycoffee.com/",
+      "catalog_scope": "Single-producer washed micro-lots only",
+      "desc": "Roasting under skylights in Bushwick on a Loring S35 convection roaster, Lance Schnorenberg and Tobin Polk publish exact farm-gate prices on every lot card. They roast exclusively high-elevation, lightly developed single-producer micro-lots and ship whole beans worldwide.",
+      "king_name": "Single-Producer Washed Micro-Lot",
+      "king_spec": "High-elevation washed seasonal lot · 250g box",
+      "king_price": "$24 / 250g box",
+      "stockists": [
+        {
+          "name": "SEY Direct",
+          "url": "https://www.seycoffee.com/collections/coffee"
+        }
+      ],
+      "illus_noun": "clean minimalist square-edged 250g coffee box beside a hand-thrown handleless stoneware tasting cup and roasted beans"
+    },
+    {
+      "slug": "yamachiku",
+      "name": "Yamachiku",
+      "short_arc": "YAMACHIKU",
+      "wing": "workshop",
+      "craft": "Wild-Bamboo Chopstick Workshop",
+      "shelf": "Wood, Fiber & Clay",
+      "city": "Nankan, Kumamoto",
+      "country": "Japan",
+      "region": "Asia",
+      "place": "Nankan, Kumamoto, Japan",
+      "founded": "Est. 1963",
+      "url": "https://www.yamachiku.co.jp/",
+      "catalog_scope": "Bamboo chopsticks exclusively",
+      "desc": "Since 1963 in Nankan, Kumamoto, the Yamasaki family has made one object: chopsticks carved from sustainably thinned local wild Moso bamboo. While most peers outsourced production abroad or diversified into general housewares, Yamachiku employs local bamboo cutters and shapes every pair in-house down to its millimeter-tapered tip.",
+      "king_name": "Wild Moso Bamboo Table Chopsticks",
+      "king_spec": "Unbleached Japanese Moso bamboo · 23cm pair",
+      "king_price": "$16 to $38 / pair",
+      "stockists": [
+        {
+          "name": "The Japanese Pantry",
+          "url": "https://thejapanesepantry.com/collections/chopsticks-yamachiku"
+        },
+        {
+          "name": "Rikumo",
+          "url": "https://rikumo.com/collections/yamachiku"
+        }
+      ],
+      "illus_noun": "single pair of finely tapered natural bamboo chopsticks resting neatly on a small ceramic chopstick rest"
+    },
+    {
+      "slug": "ernest-wright",
+      "name": "Ernest Wright",
+      "short_arc": "ERNEST WRIGHT",
+      "wing": "workshop",
+      "craft": "Hand-Assembled Scissor & Shear Maker",
+      "shelf": "Blade & Forge",
+      "city": "Sheffield",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "place": "Sheffield, England, United Kingdom",
+      "founded": "Est. 1902",
+      "url": "https://www.ernestwright.co.uk/",
+      "catalog_scope": "Hand-set scissors and shears only",
+      "desc": "Making scissors in Sheffield since 1902, Ernest Wright relies on master putter-togethers to grind, temper, set, and tension every pair by hand so the blades meet cleanly from pivot to tip. Their heavy Turton kitchen shears are drop-forged in steel and disassemble or re-sharpen for decades instead of ending up in kitchen drawers broken at the rivet.",
+      "king_name": "Turton 8-Inch Kitchen Scissors",
+      "king_spec": "Drop-forged Sheffield steel, hand-set · 20cm",
+      "king_price": "£105 / $150 to $168",
+      "stockists": [
+        {
+          "name": "Bernal Cutlery",
+          "url": "https://bernalcutlery.com/collections/ernest-wright"
+        },
+        {
+          "name": "Dictum",
+          "url": "https://www.dictum.com/en/ernest-wright-ltd."
+        }
+      ],
+      "illus_noun": "heavy-duty Sheffield forged steel Turton kitchen shears with traditional finger loops, slightly open at a three-quarter angle"
+    },
+    {
+      "slug": "tajika",
+      "name": "Tajika Haruo Ironworks",
+      "short_arc": "TAJIKA IRONWORKS",
+      "wing": "workshop",
+      "craft": "Fourth-Generation Scissor Forge",
+      "shelf": "Blade & Forge",
+      "city": "Ono, Hyōgo",
+      "country": "Japan",
+      "region": "Asia",
+      "place": "Ono, Hyōgo, Japan",
+      "founded": "Est. 1928",
+      "url": "https://tajika.takeji-hasami.com/",
+      "catalog_scope": "Hand-forged scissors & clippers only",
+      "desc": "Founded in 1928 by Takeji Tajika in Ono City, a historic Banshu hardware town, the Tajika family forge shapes carbon-steel blades with laminated iron handles by hand. Even their household scissors are left raw-forged or wrapped in copper and rattan, balanced so cleanly they cut heavy paper and linen without wrist strain.",
+      "king_name": "Copper-Handled Household Scissors",
+      "king_spec": "Hand-forged carbon steel & copper handles · 17cm",
+      "king_price": "€95 to €156 / $115 to $175",
+      "stockists": [
+        {
+          "name": "Kohezi",
+          "url": "https://www.kohezi.com/collections/tajika"
+        },
+        {
+          "name": "Analogue Life",
+          "url": "https://www.analoguelife.com/en/brands/tajika"
+        }
+      ],
+      "illus_noun": "Japanese hand-forged iron scissors with distinctive slender hammered copper finger loops resting slightly open"
+    },
+    {
+      "slug": "nagatani-en",
+      "name": "Nagatani-en",
+      "short_arc": "NAGATANI-EN",
+      "wing": "workshop",
+      "craft": "Eighth-Generation Iga-yaki Potter",
+      "shelf": "Wood, Fiber & Clay",
+      "city": "Iga, Mie",
+      "country": "Japan",
+      "region": "Asia",
+      "place": "Iga, Mie, Japan",
+      "founded": "Est. 1832",
+      "url": "https://www.igamono.co.jp/",
+      "catalog_scope": "Iga clay donabe cookware only",
+      "desc": "Firing clay pots in Iga, Mie Prefecture since 1832 across eight generations, Nagatani-en digs coarse ancient Lake Biwa seabed clay rich in fossilized organic matter. When fired, that clay turns naturally porous for slow far-infrared heat retention; their double-lid Kamado-san rice donabe requires no timer or pressure valve to cook rice evenly.",
+      "king_name": "Kamado-san Double-Lid Clay Rice Pot",
+      "king_spec": "Porous Iga-yaki clay, 3-go size · hand-glazed",
+      "king_price": "$165 to $240",
+      "stockists": [
+        {
+          "name": "Toiro Kitchen",
+          "url": "https://toirokitchen.com/collections/nagatani-en"
+        }
+      ],
+      "illus_noun": "round glazed Japanese Iga-yaki clay Kamado-san donabe rice pot with its heavy domed ceramic lid and inner steam lid resting beside it"
+    },
+    {
+      "slug": "fuukidou",
+      "name": "Fuukidou",
+      "short_arc": "FUUKIDOU NIIGATA",
+      "wing": "workshop",
+      "craft": "Hand-Hammered Copperware Atelier",
+      "shelf": "Blade & Forge",
+      "city": "Tsubame, Niigata",
+      "country": "Japan",
+      "region": "Asia",
+      "place": "Tsubame, Niigata, Japan",
+      "founded": "Est. 1945",
+      "url": "http://www.fuukidou.co.jp/",
+      "catalog_scope": "Tsuiki raised copper cookware & kettles",
+      "desc": "Established in 1945 by Tomiji Fujii in metalworking town Tsubame and led today by third-generation master Takeshi Fujii, Fuukidou practices tsuiki: raising vessels from a single flat sheet of thick copper using hundreds of hammer blows over wooden and iron stakes. No parts are spun on machines or stamped in presses.",
+      "king_name": "Hand-Hammered Copper Pot with Spout",
+      "king_spec": "Heavy single-sheet tsuiki copper, tin-lined · 3.6 qt",
+      "king_price": "$599 to $706",
+      "stockists": [
+        {
+          "name": "The Japanese Pantry",
+          "url": "https://thejapanesepantry.com/blogs/our-producers/fuukidou"
+        }
+      ],
+      "illus_noun": "traditional Japanese hand-hammered copper pot with a hammered spout and riveted iron side handle showing fine planishing hammer marks"
+    },
+    {
+      "slug": "schroeckenfux",
+      "name": "Sensenwerk Schröckenfux",
+      "short_arc": "SCHRÖCKENFUX",
+      "wing": "workshop",
+      "craft": "Water-Forge Scythe Smithy",
+      "shelf": "Blade & Forge",
+      "city": "Roßleithen",
+      "country": "Austria",
+      "region": "Europe",
+      "place": "Roßleithen, Upper Austria",
+      "founded": "Est. 1540",
+      "url": "https://www.schroeckenfux.at/",
+      "catalog_scope": "Hand-forged scythes & sickles only",
+      "desc": "Forging blades along the Pießling river in Upper Austria since 1540, Sensenwerk Schröckenfux remains one of Europe's last true scythe works. Blades are drawn out under water-powered trip hammers, tempered in oil, and cold-peened to a razor-thin edge rather than stamped from sheet steel.",
+      "king_name": "Hand-Forged Rasierschnitt Scythe Blade",
+      "king_spec": "Hammer-drawn Austrian carbon steel · 60cm to 75cm",
+      "king_price": "€65 to €95 / blade",
+      "stockists": [
+        {
+          "name": "Scythe Supply",
+          "url": "https://www.scythesupply.com/blades.html"
+        },
+        {
+          "name": "Dictum",
+          "url": "https://www.dictum.com/en/company/manufacturer-brands/schroeckenfux/"
+        }
+      ],
+      "illus_noun": "curved Austrian hand-forged scythe blade with hammered heel tang resting beside a small steel peening anvil and hammer"
+    },
+    {
+      "slug": "teruyasu-fujiwara",
+      "name": "Teruyasu Fujiwara",
+      "short_arc": "TERUYASU FUJIWARA",
+      "wing": "workshop",
+      "craft": "Fourth-Generation Bladesmith",
+      "shelf": "Blade & Forge",
+      "city": "Meguro, Tokyo",
+      "country": "Japan",
+      "region": "Asia",
+      "place": "Meguro, Tokyo, Japan",
+      "founded": "Est. 1870",
+      "url": "https://www.teruyasu.net/",
+      "catalog_scope": "Hand-forged kitchen knives only",
+      "desc": "Tracing its lineage back to swordsmiths in 1870, the Fujiwara workshop in Tokyo's Meguro ward still laminates and heat-treats Shirogami #1 and Aogami Super carbon steel in-house. Every Maboroshi blade features Fujiwara's rough kurouchi hammer finish and unmistakable finger notch, tuned for extreme edge hardness and thin behind-the-edge geometry.",
+      "king_name": "Maboroshi Shirogami #1 Gyuto 210mm",
+      "king_spec": "White #1 carbon core, stainless cladding · HRC 64-65",
+      "king_price": "$350 to $520",
+      "stockists": [
+        {
+          "name": "Knifewear",
+          "url": "https://knifewear.com/collections/teruyasu-fujiwara"
+        }
+      ],
+      "illus_noun": "210mm Japanese Maboroshi gyuto chef knife with dark forged kurouchi blade finish, finger notch at the heel, and octagonal wooden handle"
+    },
+    {
+      "slug": "pallares-solsona",
+      "name": "Pallarès Solsona",
+      "short_arc": "PALLARÈS SOLSONA",
+      "wing": "workshop",
+      "craft": "Carbon-Steel Knife & Tool Forge",
+      "shelf": "Blade & Forge",
+      "city": "Solsona",
+      "country": "Spain",
+      "region": "Europe",
+      "place": "Solsona, Catalonia, Spain",
+      "founded": "Est. 1917",
+      "url": "https://www.pallaressolsona.com/ca/",
+      "catalog_scope": "Working knives, shears & garden tools",
+      "desc": "Founded in 1917 by Lluís and Carles Pallarès in the Pyrenean town of Solsona, this family workshop is the last surviving cutlery house of a centuries-old Catalan guild. They still stamp, grind, and hand-sharpen thin XC75 carbon-steel blades pinned into turned Mediterranean boxwood handles for everyday kitchens and gardens.",
+      "king_name": "Boxwood Carbon-Steel Kitchen Knife",
+      "king_spec": "XC75 high-carbon steel, local boxwood handle · 10cm to 16cm",
+      "king_price": "€30 to €50",
+      "stockists": [
+        {
+          "name": "Bernal Cutlery",
+          "url": "https://bernalcutlery.com/collections/pallares"
+        }
+      ],
+      "illus_noun": "slender Catalan carbon-steel kitchen knife with pinned natural boxwood handle and brass rivets at a slight three-quarter angle"
+    },
+    {
+      "slug": "kamenoko-tawashi",
+      "name": "Kamenoko Tawashi Nishio Shoten",
+      "short_arc": "KAMENOKO TAWASHI",
+      "wing": "workshop",
+      "craft": "Palm-Fiber Scrub Brush Maker",
+      "shelf": "Wood, Fiber & Clay",
+      "city": "Takinogawa, Tokyo",
+      "country": "Japan",
+      "region": "Asia",
+      "place": "Takinogawa, Tokyo, Japan",
+      "founded": "Est. 1907",
+      "url": "https://www.kamenoko-tawashi.co.jp/",
+      "catalog_scope": "Natural palm & hemp scrub brushes",
+      "desc": "Invented in Tokyo in 1907 by Shozaemon Nishio, the Kamenoko Tawashi has stayed virtually unchanged for more than a century. Workers wind crisp Sri Lankan coconut and palm fibers tightly around galvanized wire by hand to make turtle-shaped scrub brushes that clean cast iron and root vegetables without scratching or shedding plastic.",
+      "king_name": "Kamenoko Tawashi No. 1 Palm Brush",
+      "king_spec": "Natural palm fiber & twisted wire · 10.5 x 8 cm",
+      "king_price": "€6 to €12 ($8 to $12)",
+      "stockists": [
+        {
+          "name": "Bento&co",
+          "url": "https://en.bentoandco.com/products/kamenoko-tawashi-scrubbing-brush"
+        }
+      ],
+      "illus_noun": "single oval turtle-shaped Japanese Kamenoko Tawashi natural palm-fiber scrubbing brush bound with twisted wire and a hanging loop"
+    },
+    {
+      "slug": "kanaami-tsuji",
+      "name": "Kanaami-Tsuji",
+      "short_arc": "KANAAMI-TSUJI KYOTO",
+      "wing": "workshop",
+      "craft": "Hand-Woven Wire Tool Workshop",
+      "shelf": "Wood, Fiber & Clay",
+      "city": "Kyoto",
+      "country": "Japan",
+      "region": "Asia",
+      "place": "Kyoto, Japan",
+      "founded": "Est. 1985",
+      "url": "https://kanaamitsuji.net/",
+      "catalog_scope": "Hand-knitted wire kitchenware only",
+      "desc": "Founded by master wire-weaver Kenichi Tsuji in Kyoto in 1985, Kanaami-Tsuji keeps alive a thousand-year kyo-kanaami technique of twisting fine stainless steel and copper wire into diamond latticework completely by hand. Without stamps or welding rigs, two generations weave tea strainers, tofu ladles, and ceramic-base stove toasters made to last a lifetime.",
+      "king_name": "Hand-Woven Copper Tea Strainer",
+      "king_spec": "Hand-knitted pure copper wire mesh · classic handle",
+      "king_price": "€50 to €80 (£45 to £70)",
+      "stockists": [
+        {
+          "name": "Postcard Teas",
+          "url": "https://www.postcardteas.com/site/product/kanaami-tsuji-infuserstrainer-copper-with-metal-handle/"
+        }
+      ],
+      "illus_noun": "traditional Kyoto hand-woven copper wire tea strainer with intricate hexagonal wire knitting and twisted double-wire handle"
+    },
+    {
+      "slug": "leinenweberei-vieboeck",
+      "name": "Leinenweberei Vieböck",
+      "short_arc": "LEINENWEBEREI VIEBÖCK",
+      "wing": "workshop",
+      "craft": "Mühlviertel Flax Linen Mill",
+      "shelf": "Wood, Fiber & Clay",
+      "city": "Helfenberg",
+      "country": "Austria",
+      "region": "Europe",
+      "place": "Helfenberg, Upper Austria",
+      "founded": "Est. 1832",
+      "url": "https://www.vieboeck.at/",
+      "catalog_scope": "Woven European flax & hemp textiles",
+      "desc": "Weaving linen in the Upper Austrian Mühlviertel since 1832, the Vieböck family mill still finishes wet-spun European flax yarn on historic shuttle looms. Their unbleached kitchen towels dry glassware lint-free for decades and soften with every boiling wash instead of wearing thin like cotton blends.",
+      "king_name": "Mühlviertel Unbleached Flax Tea Towel",
+      "king_spec": "100% organic European wet-spun linen · 50 x 70 cm",
+      "king_price": "€18 to €23",
+      "stockists": [
+        {
+          "name": "Manufactum",
+          "url": "https://www.manufactum.de/leinenweberei-vieboeck-c200593/"
+        }
+      ],
+      "illus_noun": "neatly folded thick unbleached Austrian flax linen kitchen towel with a woven selvedge stripe and hanging loop"
+    },
+    {
+      "slug": "lie-nielsen",
+      "name": "Lie-Nielsen Toolworks",
+      "short_arc": "LIE-NIELSEN",
+      "wing": "workshop",
+      "craft": "Heirloom Hand-Plane & Saw Foundry",
+      "shelf": "Blade & Forge",
+      "city": "Warren, Maine",
+      "country": "United States",
+      "region": "North America",
+      "place": "Warren, Maine, United States",
+      "founded": "Est. 1981",
+      "url": "https://www.lie-nielsen.com/",
+      "catalog_scope": "Cast-bronze & iron woodworking tools",
+      "desc": "Founded in Warren, Maine in 1981 by Thomas Lie-Nielsen, this independent foundry revived classic Stanley Bedrock hand-plane geometry in stress-relieved manganese bronze and ductile iron. Every body is precision-milled in Maine, fitted with thick A2 cryogenically treated blades, and sold directly from the workshop with zero discount-chain distribution.",
+      "king_name": "No. 4 Bronze Smooth Plane",
+      "king_spec": "Manganese bronze body, A2 steel blade, cherry tote · 4.65 lb",
+      "king_price": "$390 to $545 direct",
+      "stockists": [
+        {
+          "name": "Lie-Nielsen Direct",
+          "url": "https://www.lie-nielsen.com/products/no-4-smooth-plane"
+        }
+      ],
+      "illus_noun": "classic No. 4 manganese bronze woodworking smoothing hand plane with turned cherry wood knob and rear tote handle"
+    }
+  ]
+}

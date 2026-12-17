@@ -1,18 +1,26 @@
 #!/usr/bin/env python3
-"""Verification suite for SUMMA CURA Specimen Ledger & Copperplate Etchings."""
+"""Verification suite for SUMMA CURA: laureates, etchings, SVG seals, links, and copy rules."""
+
+from __future__ import annotations
 
 import json
 import re
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent
-DATA = json.loads((ROOT / "data" / "lists.json").read_text(encoding="utf-8"))
+DATA_PATH = ROOT / "data" / "laureates.json"
 DIST = ROOT / "dist"
 
 BANNED_TERMS = (
+    "\u2014",
+    "\u2013",
     "SummaCura",
+    "N° ",
+    "Ranked ",
+    "World Standing",
     "Upgrade Graph",
     "Upgrade Terminal",
     "MMXXVI",
@@ -32,82 +40,123 @@ BANNED_TERMS = (
     "never mixing",
     "TOP 60",
     "With the honest catch",
+    "Wilson lower",
+    "Amazon seller",
+)
+
+AFFILIATE_PARAMS = ("tag", "aff", "ref", "affid", "affiliate", "irclickid", "clickid", "ranMID", "ranSiteID")
+REQUIRED_FIELDS = (
+    "slug",
+    "name",
+    "short_arc",
+    "wing",
+    "craft",
+    "shelf",
+    "city",
+    "country",
+    "region",
+    "place",
+    "founded",
+    "url",
+    "catalog_scope",
+    "desc",
+    "king_name",
+    "king_spec",
+    "king_price",
 )
 
 
 def main() -> None:
-    errors = []
-    required_files = [
-        DIST / "index.html",
-        DIST / "lists" / "index.html",
-        DIST / "workshops" / "index.html",
-        DIST / "about" / "index.html",
-        DIST / "eligibility" / "index.html",
-        DIST / "llms.txt",
-        DIST / "favicon.svg",
-        DIST / "robots.txt",
-        DIST / "sitemap.xml",
-        DIST / "404.html",
-    ]
-    for f in required_files:
-        if not f.exists():
-            errors.append(f"Missing output file: {f}")
+    errors: list[str] = []
+    data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
+    laureates = data["laureates"]
 
-    total_entries = 0
-    for lst in DATA["lists"]:
-        lpath = DIST / lst["slug"] / "index.html"
-        if not lpath.exists():
-            errors.append(f"Missing list page: {lpath}")
+    for f in (
+        "index.html",
+        "larder/index.html",
+        "workshop/index.html",
+        "criteria/index.html",
+        "workshops/index.html",
+        "about/index.html",
+        "llms.txt",
+        "favicon.svg",
+        "robots.txt",
+        "sitemap.xml",
+        "404.html",
+    ):
+        if not (DIST / f).exists():
+            errors.append(f"Missing output file: {DIST / f}")
 
-        ranks = [e["rank"] for e in lst["entries"]]
-        expected = list(range(1, 101))
-        if ranks != expected:
-            errors.append(f"Expected 1..100 contiguous ranks in {lst['slug']}, got {len(ranks)} items")
+    seen: set[str] = set()
+    for e in laureates:
+        slug = e["slug"]
+        if slug in seen:
+            errors.append(f"Duplicate laureate slug: {slug}")
+        seen.add(slug)
 
-        seen_slugs = set()
-        for e in lst["entries"]:
-            total_entries += 1
-            if e["slug"] in seen_slugs:
-                errors.append(f"Duplicate slug '{e['slug']}' in {lst['slug']}")
-            seen_slugs.add(e["slug"])
+        for field in REQUIRED_FIELDS:
+            if not str(e.get(field, "")).strip():
+                errors.append(f"{slug}: missing required field '{field}'")
 
-            q_str = e["url"].split("?", 1)[1] if "?" in e["url"] else ""
-            if any(bad in q_str for bad in ("tag=", "utm_", "ref=", "aff=")):
-                errors.append(f"Affiliate/tracking param in raw data URL: {e['url']}")
+        if e.get("wing") not in ("larder", "workshop"):
+            errors.append(f"{slug}: invalid wing '{e.get('wing')}'")
+        if len(e.get("short_arc", "")) > 24:
+            errors.append(f"{slug}: short_arc exceeds 24 chars ({len(e['short_arc'])})")
 
-            epath = DIST / lst["slug"] / e["slug"] / "index.html"
-            if not epath.exists():
-                errors.append(f"Missing entry page: {epath}")
+        urls_to_check = [e["url"]] + [s["url"] for s in e.get("stockists", [])]
+        for u in urls_to_check:
+            if not u.startswith("http"):
+                errors.append(f"{slug}: invalid outbound URL '{u}'")
+            q = urlsplit(u).query
+            if any(re.search(rf"(?:^|&){p}=", q) for p in AFFILIATE_PARAMS + ("utm_source",)):
+                errors.append(f"{slug}: tracking or affiliate param in raw data URL: {u}")
 
-            illus_path = DIST / "illus" / lst["slug"] / f"{e['slug']}.webp"
-            if not illus_path.exists() or illus_path.stat().st_size < 5000:
-                errors.append(f"Missing or tiny etching plate: {illus_path}")
+        if not (DIST / "laureates" / slug / "index.html").exists():
+            errors.append(f"Missing monograph page: laureates/{slug}/index.html")
 
-            badge_path = DIST / "badges" / lst["slug"] / f"{e['slug']}.svg"
-            if not badge_path.exists():
-                errors.append(f"Missing standalone SVG seal: {badge_path}")
-            else:
-                try:
-                    ET.parse(badge_path)
-                except Exception as exc:
-                    errors.append(f"Invalid SVG in {badge_path}: {exc}")
+        illus = DIST / "illus" / "laureates" / f"{slug}.webp"
+        if not illus.exists() or illus.stat().st_size < 5000:
+            errors.append(f"Missing or tiny etching plate: {illus}")
 
-    attr_re = re.compile(r'(?:href|src)="(/[^"#?]*)"')
+        badge = DIST / "badges" / f"{slug}.svg"
+        if not badge.exists():
+            errors.append(f"Missing standalone SVG seal: {badge}")
+        else:
+            try:
+                ET.parse(badge)
+            except Exception as exc:
+                errors.append(f"Invalid SVG in {badge}: {exc}")
+
+    attr_re = re.compile(r'(?:href|src)="(/[^"#?]*)')
+    ext_re = re.compile(r'href="(https?://[^"]+)"')
     for html_file in DIST.rglob("*.html"):
         txt = html_file.read_text(encoding="utf-8")
         for term in BANNED_TERMS:
             if term in txt:
-                errors.append(f"Banned term '{term}' found in {html_file}")
+                errors.append(f"Banned term {term!r} found in {html_file}")
         for m in attr_re.finditer(txt):
             rel = m.group(1)
-            if rel == "/":
-                target = DIST / "index.html"
-            elif rel.endswith("/"):
-                target = DIST / rel.lstrip("/") / "index.html"
-            else:
-                target = DIST / rel.lstrip("/")
+            if rel.startswith("//"):
+                continue
+            target = (
+                DIST / "index.html"
+                if rel == "/"
+                else (DIST / rel.lstrip("/") / "index.html" if rel.endswith("/") else DIST / rel.lstrip("/"))
+            )
             if not target.exists():
                 errors.append(f"Broken internal reference '{rel}' in {html_file}")
+        for m in ext_re.finditer(txt):
+            q = urlsplit(m.group(1).replace("&amp;", "&")).query
+            if any(re.search(rf"(?:^|&){p}=", q) for p in AFFILIATE_PARAMS):
+                errors.append(f"Affiliate parameter in outbound link {m.group(1)} in {html_file}")
+
+    for txt_file in list(DIST.rglob("*.svg")) + [DIST / "llms.txt"]:
+        if not txt_file.exists():
+            continue
+        txt = txt_file.read_text(encoding="utf-8")
+        for term in BANNED_TERMS:
+            if term in txt:
+                errors.append(f"Banned term {term!r} found in {txt_file}")
 
     for xml_file in (DIST / "sitemap.xml", DIST / "favicon.svg"):
         try:
@@ -116,13 +165,16 @@ def main() -> None:
             errors.append(f"Invalid XML in {xml_file}: {exc}")
 
     if errors:
-        for err in errors[:30]:
+        for err in errors[:40]:
             print("ERROR:", err, file=sys.stderr)
+        print(f"{len(errors)} error(s)", file=sys.stderr)
         sys.exit(1)
 
+    n_larder = sum(1 for x in laureates if x["wing"] == "larder")
+    n_work = sum(1 for x in laureates if x["wing"] == "workshop")
     print(
-        f"OK — verified {len(DATA['lists'])} edition(s), {total_entries} ranked workshops, "
-        f"100 monochrome sepia etchings, 100 SVG seals, and zero broken internal links/assets."
+        f"OK: {len(laureates)} unranked laureates ({n_larder} larder, {n_work} workshop) "
+        f"with copperplate etchings and SVG seals, zero broken links, zero affiliate params, zero banned terms."
     )
 
 

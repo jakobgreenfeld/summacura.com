@@ -9,14 +9,23 @@ services:
       - www.summacura.com
     routes:
       - type: redirect
+        source: /coffee-roasters/*
+        destination: /larder/
+      - type: redirect
+        source: /lists/*
+        destination: /
+      - type: redirect
+        source: /eligibility/*
+        destination: /criteria/
+      - type: redirect
         source: /watchmakers/*
-        destination: /lists/
+        destination: /
       - type: redirect
         source: /shoemakers/*
-        destination: /lists/
+        destination: /
       - type: redirect
         source: /literary-presses/*
-        destination: /lists/
+        destination: /
     headers:
       - path: /*
         name: X-Frame-Options

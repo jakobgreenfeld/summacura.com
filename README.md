@@ -1,14 +1,14 @@
-# summacura.com — SUMMA CURA
+# summacura.com - SUMMA CURA
 
-Static Manufactum-style Specimen Ledger & Monochrome Copperplate Guide for **SUMMA CURA** (*With the Highest Care*). Deployed on Render Static Sites (`python3 build.py`, publish directory: `dist`).
+Static specimen ledger and monochrome copperplate guide for **SUMMA CURA** (*With the Highest Care*), an unranked craft distinction recognizing independent single-craft workshops and single-crop food producers. Deployed on Render Static Sites (`python3 build.py`, publish directory: `dist`).
 
 ## Structure
 
-- `data/lists.json` — Inaugural 2026/27 edition: **The World’s 100 Best Specialty Coffee Roasters** (`100` verified independent roasteries across `28` countries, each anchored by its signature seasonal lot, origin, and shipping ledger).
-- `static/illus/coffee-roasters/*.webp` — `100` monochrome espresso-sepia copperplate etchings drawn from each workshop’s real coffee packaging and paper-normalised for seamless CSS `multiply` blending onto `#F5F1E6` cotton rag paper.
-- `build.py` — Zero-dependency Python 3 compiler rendering `/`, `/coffee-roasters/`, `100` workshop pages (`/coffee-roasters/<slug>/`), `100` standalone vector workshop seals (`/badges/coffee-roasters/<slug>.svg`), `/workshops/`, `/lists/`, `/eligibility/`, `/about/`, `/llms.txt`, `sitemap.xml`, `robots.txt`, and `favicon.svg` into `./dist`.
-- `verify.py` — Validates contiguous `1..100` ranks, all `100` `.webp` copperplate etchings, all `100` `.svg` seals, internal `href`/`src` links across every HTML page, XML/SVG syntax, and banned-slop copy rules.
-- `tools/` — Empirical multi-roaster purveyor sweep, HTTP liveness + storefront probe, copperplate etching pipeline (`illustrate_100.py`), and dataset compiler (`compile_roasters_data.py`).
+- `data/laureates.json` - Verified unranked laureates across two wings: **The Larder** (12 food and drink producers) and **The Workshop** (12 tool, cutlery, clay, brush, copper, and linen workshops).
+- `static/illus/laureates/*.webp` - Monochrome espresso-sepia (`#261B14`) copperplate etchings of each laureate's flagship object on pure white (`#FFFFFF`) margins for CSS `multiply` blending onto `#F5F1E6` cotton rag paper.
+- `build.py` - Python 3 standard-library compiler rendering `/`, `/larder/`, `/workshop/`, `/laureates/<slug>/`, `/badges/<slug>.svg`, `/criteria/`, `/workshops/`, `/about/`, `/llms.txt`, `sitemap.xml`, `robots.txt`, and `favicon.svg` into `./dist`.
+- `verify.py` - Validates laureate schema, all `.webp` copperplate plates, all `.svg` seals, internal `href`/`src` links across every HTML page, XML/SVG syntax, zero affiliate params, and banned copy rules (including zero em/en dashes and zero rank badges).
+- `tools/` - Field-scout roster harvester and maker-domain auditor (`scout_artisans.py`), plus copperplate etching generator (`illustrate_laureates.py`).
 
 ## Commands
 
