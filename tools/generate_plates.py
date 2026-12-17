@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Generate one original black-and-white documentary image per laureate.
+"""Generate one original black-and-white object study of each laureate's flagship.
 
 Text-only generation (no reference photos), so every image is new and owned by us.
-data/scenes.json maps slug -> a scene of hands, material and workshop for that craft.
+data/objects.json maps slug -> a description of the flagship object.
 Raw output: data/raw_cache/gen/<slug>.png. Final print: static/photos/<slug>.webp (1200x1500, 4:5).
 
 Usage:
@@ -26,7 +26,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import scout_artisans as S  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-SCENES = ROOT / "data" / "scenes.json"
+OBJECTS = ROOT / "data" / "objects.json"
 RAW = ROOT / "data" / "raw_cache" / "gen"
 OUT = ROOT / "static" / "photos"
 W, H = 1200, 1500
@@ -34,22 +34,21 @@ INK = np.array([22, 18, 14], dtype=np.float32)
 PAPER = np.array([236, 233, 226], dtype=np.float32)
 
 STYLE = (
-    "Black-and-white documentary photograph for a craft monograph, shot on 35mm Kodak Tri-X film and printed on matte "
-    "fibre paper. Available light only, deep blacks, soft highlights, natural film grain, shallow depth of field, candid "
-    "and unposed, vertical composition. Scene: {scene} "
-    "People appear only as hands, forearms or backs cropped by the frame; no faces. "
-    "Absolutely no text, letters, numbers, logos, labels, signs or brand marks anywhere. No colour."
+    "Black-and-white large-format 8x10 view-camera photograph in the manner of an Irving Penn or Bernd and Hilla Becher object study. "
+    "One single object, {obj}, standing alone, dead centre, shot straight-on at eye level, on a plain seamless pale grey paper backdrop. "
+    "Flat, even north-window daylight, small soft contact shadow, everything sharp front to back at f/45, deadpan and documentary, "
+    "no styling, no props, no hands, no drama. Fine grain, full tonal range, neutral grey (not sepia). No text, no labels, no logos."
 )
 
 
-def generate(slug: str, scene: str, key: str) -> str:
+def generate(slug: str, obj: str, key: str) -> str:
     err = ""
     for _ in range(3):
         try:
             r = requests.post(
                 "https://api.openai.com/v1/images/generations",
                 headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
-                json={"model": "gpt-image-2", "prompt": STYLE.format(scene=scene), "quality": "high", "size": "1024x1536"},
+                json={"model": "gpt-image-2", "prompt": STYLE.format(obj=obj), "quality": "high", "size": "1024x1536"},
                 timeout=400,
             )
             j = r.json()
@@ -82,17 +81,17 @@ def print_tone(im: Image.Image, seed: int) -> Image.Image:
 
 
 def main() -> None:
-    scenes = json.loads(SCENES.read_text(encoding="utf-8"))
+    objects = json.loads(OBJECTS.read_text(encoding="utf-8"))
     args = sys.argv[1:]
     if "--print" not in args:
         redo = set(a for a in args if not a.startswith("--"))
-        todo = [s for s in scenes if s in redo or (not redo and not (RAW / f"{s}.png").exists())]
+        todo = [s for s in objects if s in redo or (not redo and not (RAW / f"{s}.png").exists())]
         key = S.load_secrets()["OPENAI_KEY_MAIN"]
         with cf.ThreadPoolExecutor(8) as ex:
-            for line in ex.map(lambda s: generate(s, scenes[s], key), todo):
+            for line in ex.map(lambda s: generate(s, objects[s], key), todo):
                 print(line, flush=True)
     OUT.mkdir(parents=True, exist_ok=True)
-    for i, slug in enumerate(sorted(scenes)):
+    for i, slug in enumerate(sorted(objects)):
         src = RAW / f"{slug}.png"
         if src.exists():
             print_tone(Image.open(src).convert("RGB"), seed=i).save(OUT / f"{slug}.webp", quality=80, method=6)

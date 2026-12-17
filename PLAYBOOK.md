@@ -33,11 +33,12 @@ Open-web product searches return SEO-heavy DTC brands and Amazon private labels.
 
 ## 4. Images (`tools/generate_plates.py`)
 
-Every laureate gets one original black-and-white documentary-style image of its craft, generated from text alone with `gpt-image-2` (no reference photos, so nothing is derived from anyone else's pictures). `data/scenes.json` holds one scene per laureate, written from the entry's description: hands, material and workshop for that exact craft.
+Every laureate gets one original black-and-white object study of its flagship, generated from text alone with `gpt-image-2` (no reference photos, so nothing is derived from anyone else's pictures). `data/objects.json` describes each flagship object.
 
-1. Rules in every prompt: 35mm Tri-X look, available light, vertical; people only as hands, forearms or backs, never faces (so no image passes as a portrait of a real maker); no text, labels or logos (so no garbled lettering and no trademarks).
+1. The look is a deadpan large-format still life (Irving Penn, Bernd and Hilla Becher): one object, dead centre, straight-on, plain pale grey backdrop, flat daylight, sharp throughout. No hands, no people, no props, no mood lighting, no sepia, no text, labels or logos.
 2. Run `python3 tools/generate_plates.py` (missing only) or `--redo <slug>`; raw PNGs land in `data/raw_cache/gen/`.
-3. The same run crops to 4:5, tones to ink `#16120E` and paper `#ECE9E2` with grain, and writes `static/photos/<slug>.webp` at 1200x1500. Look at every result; regenerate any with text, faces, extra fingers or the wrong tool.
+3. The same run crops to 4:5, tones to ink `#16120E` and paper `#ECE9E2` with grain, and writes `static/photos/<slug>.webp` at 1200x1500. Look at every result and regenerate any object that is the wrong shape or carries text.
+4. Never use third-party photographs (maker sites, press, shops): they are copyrighted.
 
 ## 5. Zero-Affiliate Economics (`/workshops/`)
 

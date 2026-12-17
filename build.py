@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 SUMMA CURA (summacura.com) static site compiler.
-Compiles data/laureates.json + data/scenes.json + static/photos/ into ./dist using Python 3 stdlib only.
+Compiles data/laureates.json + data/objects.json + static/photos/ into ./dist using Python 3 stdlib only.
 
 Design: a printed poster on grey card stock. One serif family (EB Garamond) set roman with
 italic emphasis, one grotesk (Inter Tight) used only for the giant fitted display word, ink on
@@ -23,7 +23,7 @@ from urllib.parse import quote, urlsplit, urlunsplit
 ROOT = Path(__file__).resolve().parent
 DATA_PATH = ROOT / "data" / "laureates.json"
 STATIC_PHOTOS = ROOT / "static" / "photos"
-SCENES = json.loads((ROOT / "data" / "scenes.json").read_text(encoding="utf-8"))
+OBJECTS = json.loads((ROOT / "data" / "objects.json").read_text(encoding="utf-8"))
 DIST = ROOT / "dist"
 SITE_URL = "https://summacura.com"
 TODAY = date.today().isoformat()
@@ -382,7 +382,7 @@ def footer_html(laureates: list[dict], season: str) -> str:
 
 
 def photo_fig(e: dict, loading: str, link: bool = False) -> str:
-    alt = SCENES[e["slug"]].split(";")[0].rstrip(".")
+    alt = OBJECTS[e["slug"]].split(":")[0].split(",")[0]
     img = f'<img class="photo" src="/photos/{esc(e["slug"])}.webp" alt="{esc(alt)}" width="1200" height="1500" {loading}>'
     if link:
         img = f'<a href="/laureates/{esc(e["slug"])}/">{img}</a>'
